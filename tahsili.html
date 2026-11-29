@@ -1908,6 +1908,11 @@ function printStrugglers(L,bySk,topSk){const T=teacherP();let b='<h1>تقرير 
 {const _rtb3=renderTeacherBody;renderTeacherBody=function(){_rtb3();const b=document.getElementById('tbody');if(!b)return;const y=scrollY;const ref=b.children[2]||null;b.insertBefore(strugglersCard(),ref);b.insertBefore(h('section',{class:'card panel',style:'flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px'},h('span',{style:'font-size:2rem'},'📺'),h('div',{style:'flex:1;min-width:180px'},h('b',{},'شاشة العرض للإدارة'),h('p',{class:'small muted',style:'margin:0'},'إحصائيات حيّة ملوّنة للعرض على البروجكتر')),h('button',{class:'btn pri',onclick:()=>location.hash='admin/screen'},'افتحيها')),ref);scrollTo({top:y});};}
 {const _rec=record;record=function(){const r=_rec();try{for(const id in r.ch){const x=S.ch[id];if(x&&x.done)r.ch[id].dn=x.done;}}catch(e){}return r;};}
 {const _rfr=restoreFromRec;restoreFromRec=function(r,silent){const ok=_rfr(r,silent);try{if(ok&&r&&r.ch)for(const id in r.ch){if(r.ch[id]&&r.ch[id].dn&&QS[id]){chs(id).done=r.ch[id].dn;}}if(ok)save();}catch(e){}return ok;};}
+/* ---- switching student on the same device starts clean; teacher deletions clear the device too ---- */
+function wipeLocal(){const keep={sound:S.sound,pCls:S.pCls,pName:S.pName,pWho:S.pWho,resetSeen:S.resetSeen};S={name:'',cls:'',pts:0,sound:true,first:Date.now(),days:[dayKey()],sess:[],sc:0,tt:0,ch:{},badges:[],readTs:0,best:{}};Object.assign(S,keep);openSession();EX=null;try{localStorage.removeItem(KEYX);}catch(e){}}
+{const _sm2=setMe;setMe=function(n,c){if(S.name&&S.cls&&(norm(S.name)!==norm(n)||normCls(S.cls)!==normCls(c)))wipeLocal();_sm2(n,c);};}
+async function checkResets(){try{const d=await sbRpc('tah_kv_get',{keys:['resets']});const L=(d&&d.resets)||[];const me=myK();const hit=L.filter(x=>x&&x.k===me&&x.t>(S.resetSeen||0));if(hit.length&&S.name){const t=Math.max(...hit.map(x=>x.t));if((S.first||0)<t){wipeLocal();S.resetSeen=t;save();route();}else{S.resetSeen=t;save();}}}catch(e){}}
+{const _cp=cloudPull;cloudPull=async function(){await checkResets();return _cp();};}
 
 renderXP();renderSnd();route();save();initCloud();checkBadges();
 </script>
