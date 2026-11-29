@@ -414,7 +414,8 @@ body::before{content:'';position:fixed;inset:-20%;z-index:-2;pointer-events:none
 .brand .logo{animation:logoPulse 3s ease-in-out infinite;box-shadow:0 0 18px #a78bfa}
 @keyframes logoPulse{50%{transform:rotate(-8deg) scale(1.08);box-shadow:0 0 28px #f0abfc}}
 .tab[aria-current="true"]{background:linear-gradient(135deg,rgb(255 255 255/.25),rgb(255 255 255/.08))!important;box-shadow:0 0 0 1px rgb(255 255 255/.25),0 6px 16px rgb(0 0 0/.25)!important}
-.card{background:rgb(255 255 255/.86)!important;backdrop-filter:blur(10px);border:1px solid rgb(255 255 255/.9)!important;box-shadow:0 2px 6px rgb(60 20 140/.06),0 18px 40px rgb(60 20 140/.12)!important;transition:transform .25s,box-shadow .25s}
+.card:where(:not([style*="background"]):not(.hero,.motiv,.myhonor,.mtier,.sn-hero,.stat,.pr-card)){background:rgb(255 255 255/.86)!important;backdrop-filter:blur(10px)}
+.card{border:1px solid rgb(255 255 255/.9);box-shadow:0 2px 6px rgb(60 20 140/.06),0 18px 40px rgb(60 20 140/.12)!important;transition:transform .25s,box-shadow .25s}
 .card.panel:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgb(60 20 140/.08),0 26px 50px rgb(60 20 140/.18)!important}
 .hero{background:linear-gradient(125deg,#4c1d95,#7c3aed 30%,#db2777 65%,#f59e0b)!important;background-size:200% 200%!important;animation:heroFlow 12s ease infinite;box-shadow:0 24px 60px rgb(124 58 237/.45)!important}
 @keyframes heroFlow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
@@ -483,6 +484,7 @@ body::before{content:'';position:fixed;inset:-20%;z-index:-2;pointer-events:none
 .sn-hero h2{color:#fff;font-size:1.45rem}.sn-hero p{opacity:.92}
 .sn-hero .btn{background:#fff!important;color:#6d28d9!important;border:0!important;font-weight:800}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+.ch-hero .planet{background:none!important;border:0!important;box-shadow:none!important}.ch-hero .planet:hover{transform:none!important}
 </style>
 <div id="root" dir="rtl" lang="ar">
 <header class="bar"><div class="bar-in">
