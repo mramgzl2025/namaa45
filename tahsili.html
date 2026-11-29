@@ -668,7 +668,7 @@ function waBtn(label,text,extra){const a=h('a',{class:'btn wa '+(extra||''),href
 const OK_LINES=['إجابة صحيحة! أنتِ نجمة يا {n} 🌟','رائعة! عقلك يعمل كالصاروخ 🚀','برافو! خطوة جديدة نحو القمة ✨','ممتازة يا {n}! استمري 💜','واو! هذا هو الفهم الحقيقي 🎯','أحسنتِ! مستقبلك مشرق ☀️','صح! المجرة تصفق لكِ 👏'];
 const OK2_LINES=['المحاولة الثانية أجمل! هكذا يتعلم العلماء 💪','صحيح هذه المرة! لم تستسلمي 👏','رائع! الإصرار سر التفوق ⭐'];
 const NO_LINES=['لا بأس يا {n}، الخطأ أول طريق الإتقان 🌱','قريبة جداً! فكري مرة أخرى 💪','ركّزي بهدوء… أنتِ قادرة 🤍','سَنا معك! اقرئي السؤال من جديد 🔍'];
-const TIPS=['أثناء التدريب اضغطي «💡 تلميح» أو اضغطي عليّ، وسأساعدك دون أن أكشف الإجابة 🤖','اقرئي السؤال حتى آخره قبل أن تختاري، فكلمة «ليس» أو «عدا» تغيّر الإجابة كلها 🔍','ابدئي بوضع «التدريب التفاعلي»، ثم اختبري نفسك في «اختبار الفصل» 🎯','الأسئلة التي تخطئين فيها تُحفظ في «مراجعة أخطائي» حتى تتقنيها 🛠️','جربي «تحدي البرق» ⚡ لتسرعي في الإجابة قبل يوم الاختبار','كل نجمة في الفصل = درجة أعلى: ⭐ 50% · ⭐⭐ 75% · ⭐⭐⭐ 90%','اختبري فصلاً واحداً كل يوم، وخلال أسبوع تنهين المجرة كاملة 🌌'];
+const TIPS=['أثناء التدريب اضغطي «💡 تلميح» أو اضغطي عليّ، وسأساعدك دون أن أكشف الإجابة 🤖','اقرئي السؤال حتى آخره قبل أن تختاري، فكلمة «ليس» أو «عدا» تغيّر الإجابة كلها 🔍','تدرّبي على الفصول، ثم اختبري نفسك في «الاختبار التحصيلي التجريبي» 🎓','الأسئلة التي تخطئين فيها تُحفظ في «مراجعة أخطائي» حتى تتقنيها 🛠️','جربي «تحدي البرق» ⚡ لتسرعي في الإجابة قبل يوم الاختبار','كل نجمة في الفصل = درجة أعلى: ⭐ 50% · ⭐⭐ 75% · ⭐⭐⭐ 90%','اختبري فصلاً واحداً كل يوم، وخلال أسبوع تنهين المجرة كاملة 🌌'];
 
 /* ===================== STATE ===================== */
 const KEY='tahsili-mustaqbali-v1';
@@ -853,7 +853,7 @@ function viewHome(){const T=teacherP();
  const pl=CH.slice(0,8).map((c,i)=>{const a=i/8*Math.PI*2;const x=50+44*Math.cos(a),y=50+44*Math.sin(a);return '<span class="pl" style="left:calc('+x+'% - 7.5%);top:calc('+y+'% - 7.5%);border-color:'+c.c+'">'+c.e+'</span>';}).join('');
  app.append(h('section',{class:'card hero'},
   h('div',{},h('div',{class:'eyebrow'},(S.name?greet()+' يا '+first()+' · ':'')+'أحياء 1 · الصف الأول الثانوي'),h('h1',{},'تحصيلي مستقبلي'),
-   h('p',{class:'sub'},'رحلة عبر 8 كواكب، لكل فصل من كتاب أحياء 1 اختباره الخاص من ملف التحصيلي ('+TOTALQ+' سؤالاً). تدرّبي واختبري نفسك واجمعي النجوم والأوسمة، وشاهدي مستواكِ يرتفع 🚀'),
+   h('p',{class:'sub'},'رحلة عبر 8 كواكب بأسئلة التحصيلي ('+TOTALQ+' سؤالاً): أنهي تدريب كل فصل ليُفتح لكِ الفصل التالي، واختبري نفسك في الاختبار التحصيلي التجريبي وتحدي البرق ⚡ واجمعي النجوم والأوسمة 🚀'),
    h('div',{class:'tbadge'},h('span',{class:'av'},T.e),h('div',{},h('span',{},T.r),h('b',{},T.n))),
    h('div',{class:'cta'},S.name?[h('button',{class:'btn white lg',html:ic('rocket')+'تابعي رحلتك',onclick:()=>location.hash='map'}),h('button',{class:'btn glass',html:ic('chart')+'إنجازي',onclick:()=>location.hash='me'})]:h('button',{class:'btn white lg',html:'👇 ابدئي من هنا',onclick:()=>{const el=document.getElementById('start');if(el)el.scrollIntoView({behavior:'smooth'});}}))),
   h('div',{class:'orbit',html:'<div class="ring"></div><div class="ring r2"></div><div class="core">🚀</div>'+pl})));
@@ -862,7 +862,7 @@ function viewHome(){const T=teacherP();
   app.append(h('div',{class:'stats'},
    statBox('target','الإنجاز الكلي',o+'%','var(--pri)'),statBox('star','النقاط',S.pts,'var(--gold)'),statBox('map','فصول مُختبرة',tested+' / '+CORE.length,'var(--cyan)'),statBox('bolt','أيام متتالية',streak(),'var(--pink)')));
   const nextCh=CORE.find(c=>chBest(c.id)==null)||CORE.slice().sort((a,b)=>(chBest(a.id)||0)-(chBest(b.id)||0))[0];const nb=chBest(nextCh.id);
-  app.append(h('section',{class:'card panel',style:'border-inline-start:6px solid '+nextCh.c},h('div',{class:'row',style:'justify-content:space-between'},h('div',{},h('div',{class:'eyebrow'},'مهمتك التالية 🎯'),h('h3',{},nextCh.e+' الفصل '+nextCh.n+': '+nextCh.t),h('p',{class:'muted small'},nb==null?'لم تختبري هذا الفصل بعد، ابدئي بالتدريب ثم الاختبار':'أفضل درجة لكِ '+nb+'% — ارفعيها إلى '+(nb>=90?'100':nb>=75?'90':'75')+'% لتكسبي نجمة جديدة')),
+  app.append(h('section',{class:'card panel',style:'border-inline-start:6px solid '+nextCh.c},h('div',{class:'row',style:'justify-content:space-between'},h('div',{},h('div',{class:'eyebrow'},'مهمتك التالية 🎯'),h('h3',{},nextCh.e+' الفصل '+nextCh.n+': '+nextCh.t),h('p',{class:'muted small'},nb==null?'لم تتدرّبي على هذا الفصل بعد، ابدئي بالتدريب التفاعلي':'أفضل درجة لكِ '+nb+'% — ارفعيها إلى '+(nb>=90?'100':nb>=75?'90':'75')+'% لتكسبي نجمة جديدة')),
    h('button',{class:'btn pri',html:ic('play')+'ابدئي المهمة',onclick:()=>location.hash='ch/'+nextCh.id})),
    h('div',{class:'lvl'},h('span',{class:'e'},lv[2]),h('div',{style:'flex:1'},h('b',{},'مستواك: '+lv[1]),h('div',{class:'meter',html:'<i style="width:'+(nx?Math.round((S.pts-lv[0])/(nx[0]-lv[0])*100):100)+'%"></i>'}),h('span',{class:'small muted'},nx?'باقي '+(nx[0]-S.pts)+' نقطة على «'+nx[1]+'» '+nx[2]:'وصلتِ إلى أعلى مستوى! 👑')))));
   const msgs=(INBOX.items||[]).slice(-3).reverse();
@@ -982,7 +982,7 @@ function viewMap(){app.append(h('div',{class:'sec-h'},h('div',{},h('div',{class:
 
 /* ===================== CHAPTER ===================== */
 function viewChapter(id){const c=chById(id);if(!c){location.hash='map';return;}if(needId())return;
- {const lk=chLock(id);if(lk){app.append(h('section',{class:'card panel',style:'text-align:center;align-items:center;gap:12px;max-width:640px;margin:20px auto'},h('div',{style:'font-size:3.5rem'},'🔒'),h('h2',{},'الفصل '+c.n+': '+c.t+' مقفل'),h('p',{class:'muted'},'تنتقلين للفصل التالي بعد ما تنهين اختبار الفصل '+lk.n+' «'+lk.t+'». خطوة خطوة نوصل للتحصيلي 💪'),h('button',{class:'btn pri',html:lk.e+' اذهبي إلى الفصل '+lk.n,onclick:()=>location.hash='ch/'+lk.id})));return;}}
+ {const lk=chLock(id);if(lk){app.append(h('section',{class:'card panel',style:'text-align:center;align-items:center;gap:12px;max-width:640px;margin:20px auto'},h('div',{style:'font-size:3.5rem'},'🔒'),h('h2',{},'الفصل '+c.n+': '+c.t+' مقفل'),h('p',{class:'muted'},'تنتقلين للمرحلة التالية بعد ما تنهين تدريب الفصل '+lk.n+' «'+lk.t+'». خطوة خطوة نوصل للتحصيلي 💪'),h('button',{class:'btn pri',html:lk.e+' اذهبي إلى الفصل '+lk.n,onclick:()=>location.hash='ch/'+lk.id})));return;}}
  const x=chs(id);const b=chBest(id);const l=chLast(id);const wrongN=Object.values(x.wrong).filter(v=>v>0).length;const qs=QS[id];
  app.append(h('button',{class:'btn soft sm',style:'align-self:flex-start',html:ic('right')+'رحلة الفصول',onclick:()=>location.hash='map'}));
  app.append(h('section',{class:'card ch-hero',style:'--pc:'+c.c},h('div',{class:'planet',style:'--pc:'+c.c+';border:0;box-shadow:none;padding:0;background:none'},h('span',{class:'orb'},c.e)),
@@ -991,7 +991,7 @@ function viewChapter(id){const c=chById(id);if(!c){location.hash='map';return;}i
  const mins=Math.max(5,qs.length);
  const modes=[
   ['learn','🎓','التدريب التفاعلي','سؤال بسؤال مع التصحيح الفوري والشرح · بلا وقت','var(--cyan-soft)',true],
-  ['test','🏁','اختبار الفصل','كل أسئلة الفصل · '+mins+' دقيقة · الدرجة الرسمية التي تراها معلمتك','var(--pri-soft)',true],
+  
   ['wrong','🛠️','مراجعة أخطائي',wrongN?wrongN+' سؤالاً تنتظر إتقانك':'ستظهر هنا الأسئلة التي تخطئين فيها','var(--gold-soft)',wrongN>0],
   ['blitz','⚡','تحدي البرق','90 ثانية · أجيبي أكبر عدد ممكن · أفضل رقم: '+(x.blitz||0),'var(--pink-soft)',true]];
  app.append(h('h2',{},'اختاري مهمتك'),h('div',{class:'modes'},modes.map(([k,e,t,d,bg,on])=>h('button',{class:'mode',disabled:!on,onclick:()=>startExam(id,k)},h('span',{class:'mi',style:'background:'+bg},e),h('b',{},t),h('span',{class:'muted small'},d)))));
@@ -1078,9 +1078,9 @@ function testStage(c){const X=EX;const it=X.items[X.cur];const q=it.q;const n=X.
   h('div',{class:'row',style:'justify-content:space-between'},h('div',{class:'row'},h('button',{class:'btn sm',disabled:X.cur===0,html:ic('right')+'السابق',onclick:()=>{X.cur--;route(true);}}),h('button',{class:'btn sm',disabled:X.cur===n-1,html:'التالي'+ic('left'),onclick:()=>{X.cur++;route(true);}})),submit),confirmBox,
   h('details',{},h('summary',{class:'small muted',style:'cursor:pointer'},'خريطة الأسئلة'),h('div',{class:'navdots'},X.items.map((x,k)=>h('button',{class:(x.a!=null?'ans':'')+(k===X.cur?' cur':''),onclick:()=>{X.cur=k;route(true);}},k+1)))),quitBtn()));}
 
-function blitzStage(c){const X=EX;if(X.cur>=X.items.length){X.items=X.items.concat(shuffle(QS[X.id]).map(mkQ));}const it=X.items[X.cur];const q=it.q;
+function blitzStage(c){const X=EX;if(X.cur>=X.items.length){X.items=X.items.concat(shuffle(QS[X.id]||CORE.flatMap(c=>QS[c.id])).map(mkQ));}const it=X.items[X.cur];const q=it.q;
  const tEl=timerEl(()=>finishExam());
- const opts=h('div',{class:'opts'},it.o.map((o,j)=>h('button',{class:'opt',html:'<span class="k">'+LET[j]+'</span><span>'+ltrize(o.t)+'</span>',onclick:e=>{if(it.a!=null)return;it.a=j;const ok=o.k===q.a;it.ok=ok;const x=chs(X.id);if(ok){X.score++;comboHit(true);beep('ok');x.seen[q.id]=1;}else{comboHit(false);beep('no');x.wrong[q.id]=(x.wrong[q.id]||0)+1;x.seen[q.id]=0;}
+ const opts=h('div',{class:'opts'},it.o.map((o,j)=>h('button',{class:'opt',html:'<span class="k">'+LET[j]+'</span><span>'+ltrize(o.t)+'</span>',onclick:e=>{if(it.a!=null)return;it.a=j;const ok=o.k===q.a;it.ok=ok;const x=chs(q.ch||X.id);if(ok){X.score++;comboHit(true);beep('ok');x.seen[q.id]=1;}else{comboHit(false);beep('no');x.wrong[q.id]=(x.wrong[q.id]||0)+1;x.seen[q.id]=0;}
   e.currentTarget.classList.add(ok?'right':'wrong');later(()=>{X.cur++;route(true);},ok?250:650);}})));
  app.append(h('section',{class:'card stage',style:'--pc:'+c.c},examTop(c,'تحدي البرق ⚡',[comboBar(),h('span',{class:'chip c-ok',style:'font-size:1rem'},'⚡ '+X.score),tEl]),...qBody(q),opts,quitBtn()));}
 
@@ -1090,7 +1090,7 @@ function finishExam(){const X=EX;if(!X||X.done)return;X.done=true;const x0=X.spe
  else{X.items.forEach(it=>{if(it.ok!=null){n++;if(it.ok)c++;}});}
  const s=n?Math.round(c/n*100):0;const prevBest=X.special?null:chBest(X.id);
  if(X.special){CORE.forEach(cc=>{const xx=S.ch[cc.id];if(xx)Object.keys(xx.wrong).forEach(k=>{if(!xx.wrong[k])delete xx.wrong[k];});});
-  S.sp=S.sp||{};const rec={t0:X.t0,t1,c,n,s};if(X.special==='mock'){S.sp.mock=(S.sp.mock||[]).concat([rec]).slice(-15);}else S.sp[X.special]=rec;}
+  S.sp=S.sp||{};const rec={t0:X.t0,t1,c,n,s};if(X.special==='mock'){S.sp.mock=(S.sp.mock||[]).concat([rec]).slice(-15);}else if(X.special==='blitz'){const o=S.sp.blitz||{best:0,n:0};X.rec=c>(o.best||0);S.sp.blitz={best:Math.max(o.best||0,c),last:c,n:(o.n||0)+1,t:t1};}else S.sp[X.special]=rec;if(X.mode==='test'){const per={};X.items.forEach(it=>{const k=it.q.ch;per[k]=per[k]||{c:0,n:0};per[k].n++;if(it.ok)per[k].c++;});for(const k in per){const xx=chs(k);xx.att.push({m:'test',mx:1,t0:X.t0,t1,c:per[k].c,n:per[k].n,s:Math.round(per[k].c/per[k].n*100)});if(xx.att.length>40)xx.att=xx.att.slice(-40);}}}
  else{const x=x0;Object.keys(x.wrong).forEach(k=>{if(!x.wrong[k])delete x.wrong[k];});
  x.att.push({m:X.mode,t0:X.t0,t1,c,n,s});if(x.att.length>40)x.att=x.att.slice(-40);
  if(X.mode==='blitz'&&c>(x.blitz||0)){X.rec=true;x.blitz=c;}}
@@ -1775,7 +1775,7 @@ function snCmd(k){
   if(!m.done)t+='\n\nما اختبرتِ أي فصل للحين، ابدئي بالفصل الأول 🚀';
   return snBot(t,[m.weakest&&!chLock(m.weakest)?h('button',{onclick:()=>{snToggle();startExam(m.weakest,'learn');}},'🛠️ قوّي أضعف فصل'):null].filter(Boolean));}
  if(k==='plan'){const next=CORE.find(c=>chBest(c.id)==null&&!chLock(c.id));const steps=[];
-  if(next)steps.push('١) تدرّبي على الفصل '+next.n+' «'+next.t+'» بالتدريب التفاعلي (١٠ دقائق) 🎓','٢) اختبري نفسك في «اختبار الفصل» 🏁');
+  if(next)steps.push('١) تدرّبي على الفصل '+next.n+' «'+next.t+'» بالتدريب التفاعلي (١٠ دقائق) 🎓','٢) اختبري نفسك في «الاختبار التحصيلي التجريبي» 🎓');
   else if(m.weakest)steps.push('١) راجعي «أخطائي» في فصل «'+chById(m.weakest).t+'» 🛠️','٢) أعيدي اختبار الفصل لترفعي درجتك 🏁');
   steps.push((steps.length+1)+') سوّي «تحدي البرق» ⚡ مرة وحدة للسرعة','🎯 الهدف: نجمة جديدة اليوم!');
   return snBot('🗓️ خطتك لليوم (٢٠ دقيقة بس):\n'+steps.join('\n'),[next?h('button',{onclick:()=>{snToggle();location.hash='ch/'+next.id;}},'🚀 ابدئي الحين'):null].filter(Boolean));}}
@@ -1809,6 +1809,28 @@ viewGate=function(){const s1=!!(S.name&&S.cls);
   h('div',{class:'grid g3'},ADMINS.map((a,i)=>h('button',{class:'btn lg',style:'justify-content:flex-start;background:'+ADM_COL[i]+';border:0;color:#fff',onclick:()=>{S.admin=true;S.adminWho=i;save();location.hash='admin/'+i;}},a[2]+' '+a[1]+' — '+a[0])))));};
 {const _rtb=renderTeacherBody;renderTeacherBody=function(){_rtb();const b=document.getElementById('tbody');if(!b)return;const y=scrollY;const L=NOTES.slice(-12).reverse();
  b.prepend(h('section',{class:'card panel',style:'border:2px solid var(--pink)'},h('h3',{},'💌 رسائل الإدارة لكِ'+(L.length?' ('+NOTES.length+')':'')),L.length?L.map(x=>{const A=ADMINS[x.w]||ADMINS[0];return h('div',{class:'fb info'},h('span',{style:'font-size:1.5rem'},A[2]),h('div',{},h('b',{},A[1]+' '+A[0]),h('span',{class:'x',style:'white-space:pre-wrap'},String(x.x).replace(/^💌[^\n]*\n\n/,'')),h('span',{class:'x small muted'},fmtT(x.t))));}):h('p',{class:'muted small'},'لا توجد رسائل بعد. عندما تكتب لكِ المديرة أو الوكيلات تظهر رسائلهن هنا.')));scrollTo({top:y});};}
+/* ===================== TAHSILI-ONLY MODE: no chapter tests ===================== */
+/* stages: each chapter opens after finishing the previous chapter's full training */
+function chDone(id){const x=S.ch[id];return !!(x&&x.done);}
+chLock=function(id){if(OWNER||S.admin)return null;const i=CORE.findIndex(c=>c.id===id);if(i<=0)return null;const pv=CORE[i-1];return chDone(pv.id)?null:pv;};
+lockMsg=function(pv){return '🔒 أنهي تدريب الفصل '+pv.n+' «'+pv.t+'» كاملاً أولًا ليُفتح هذا الفصل';};
+{const _fe=finishExam;finishExam=function(){const X=EX;const was=X&&!X.done;_fe();try{if(was&&X.mode==='learn'&&!X.skill&&!X.special&&CORE.some(c=>c.id===X.id)&&X.items.every(it=>it.ok!=null)){const x=chs(X.id);if(!x.done){x.done=Date.now();save();flushSync();const i=CORE.findIndex(c=>c.id===X.id);const nx=CORE[i+1];setTimeout(()=>{cheer(nx?'🎉 فتحتِ مرحلة جديدة: الفصل '+nx.n+' «'+nx.t+'» '+nx.e:'👑 أنهيتِ كل مراحل أحياء ١!','big');confetti();},1600);}}}catch(e){}};}
+SPECIAL.blitz={id:'blitz',n:'',t:'تحدي البرق الشامل',e:'⚡',c:'#db2777',extra:true,d:''};
+const ALLQ=()=>CORE.flatMap(c=>QS[c.id]);
+function startMixBlitz(){if(needId())return;const items=shuffle(ALLQ()).map(mkQ);
+ EX={id:'blitz',special:'blitz',label:'تحدي البرق الشامل',mode:'blitz',items,cur:0,t0:Date.now(),lim:90000,done:false,score:0,combo:0,best:0};
+ COMBO=0;save();location.hash='exam';if(curTab==='exam')route();scrollTo({top:0});say('استعدي… ٩٠ ثانية وأسئلة من كل الفصول! انطلقي ⚡',3500);}
+{const _vsr=viewSpResult;viewSpResult=function(X,R,c){if(X.special!=='blitz')return _vsr(X,R,c);const b=(S.sp&&S.sp.blitz)||{};
+ app.append(h('section',{class:'card stage result',style:'--pc:'+c.c},h('div',{class:'eyebrow'},'⚡ تحدي البرق الشامل'),h('div',{style:'font-family:var(--display);font-size:4.4rem;font-weight:800;color:#f472b6;text-shadow:0 0 30px rgb(244 114 182/.6)'},'⚡ '+R.c),
+  h('h2',{},X.rec?'رقم قياسي جديد! 🏆':'أحسنتِ يا '+(first()||'بطلة')+' 🌟'),h('p',{class:'muted'},R.c+' إجابة صحيحة في ٩٠ ثانية · أفضل رقم لكِ: '+(b.best||R.c)),
+  h('div',{class:'row',style:'justify-content:center'},h('button',{class:'btn pri lg',html:ic('refresh')+'تحدٍّ جديد',onclick:()=>startMixBlitz()}),h('button',{class:'btn soft',onclick:()=>{EX=null;location.hash='tests';}},'صفحة الاختبارات'))));};}
+function blitzCard(){const b=(S.sp&&S.sp.blitz)||null;return h('section',{class:'card panel sp-card',style:'--pc:#db2777'},h('div',{class:'row',style:'gap:14px;align-items:flex-start'},h('span',{class:'sp-e'},'⚡'),h('div',{style:'flex:1;display:flex;flex-direction:column;gap:6px'},h('h3',{},'⚡ تحدي البرق الشامل'),h('p',{class:'small muted',style:'margin:0'},'٩٠ ثانية، أسئلة تحصيلي من كل الفصول، أجيبي أكبر عدد ممكن! تكسبين نقطتين لكل إجابة صحيحة.'),
+  b?h('div',{class:'row'},h('span',{class:'chip c-pink'},'أفضل رقم: ⚡ '+b.best),h('span',{class:'chip'},'آخر مرة: '+b.last),h('span',{class:'chip'},'المحاولات: '+b.n)):h('span',{class:'chip'},'لم تجرّبيه بعد'))),h('button',{class:'btn pri lg',html:'⚡ ابدئي التحدي',onclick:()=>startMixBlitz()}));}
+{const _vt=viewTests;viewTests=function(){_vt();try{const kids=[...app.children];const mock=kids.find(e=>e.textContent.includes('الاختبار التحصيلي التجريبي'));if(mock){app.insertBefore(mock,kids[1]||null);mock.after(blitzCard());}else app.append(blitzCard());}catch(e){app.append(blitzCard());}};}
+function tahsiliHomeCard(){return h('section',{class:'card panel',style:'border:1px solid rgb(244 114 182/.5)!important;background:linear-gradient(135deg,rgb(91 33 182/.85),rgb(157 23 77/.85))!important'},
+ h('div',{class:'row',style:'gap:14px'},h('span',{style:'font-size:3rem;filter:drop-shadow(0 0 16px #fff)'},'🎓'),h('div',{style:'flex:1;min-width:200px'},h('h2',{style:'font-size:1.45rem;color:#fff'},'تدرّبي على التحصيلي الحين'),h('p',{style:'color:#f5e9ff;margin:0'},'أسئلة مخلوطة من كل فصول أحياء ١ مثل الاختبار الحقيقي، أو تحدّي البرق السريع ⚡'))),
+ h('div',{class:'row'},h('button',{class:'btn white lg',html:'🎓 الاختبار التحصيلي التجريبي',onclick:()=>startSpecial('mock',30)}),h('button',{class:'btn gold lg',html:'⚡ تحدي البرق',onclick:()=>startMixBlitz()}),h('button',{class:'btn soft',onclick:()=>location.hash='tests'},'كل الاختبارات')));}
+{const _vh2=viewHome;viewHome=function(){_vh2();try{if(S.name){const st=document.getElementById('start');const ref=st?st.nextSibling:app.children[2];app.insertBefore(tahsiliHomeCard(),ref||null);}}catch(e){}};}
 
 renderXP();renderSnd();route();save();initCloud();checkBadges();
 </script>
