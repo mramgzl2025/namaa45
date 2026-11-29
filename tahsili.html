@@ -1653,7 +1653,7 @@ function parentMsgBox(n,c){const first=n.split(' ')[0];let who=S.pWho||'';
  app.insertBefore(card,ref);};}
 
 
-try{const m=(location.hash||'').match(/^#import=(TM1\.[A-Za-z0-9_-]+)/);if(m){history.replaceState(null,'',location.pathname+'#home');const r=decodeRec(m[1]);if(r){if(!S.name&&r.n){S.name=String(r.n);S.cls=String(r.c||'');}S.joined=true;S.joinClicked=true;save();restoreFromRec(r,false);}}}catch(e){}
+try{if(/^#import=/.test(location.hash||''))history.replaceState(null,'',location.pathname+'#home');}catch(e){}
 loadEX();/* ===================== SANA SMART ASSISTANT (offline, from the book) ===================== */
 try{document.documentElement.dataset.theme='light';}catch(e){}
 (function(){const c=document.createElement('canvas');c.id='stars';document.body.prepend(c);const x=c.getContext('2d');let W,H,P=[];
