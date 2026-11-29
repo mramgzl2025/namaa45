@@ -1913,6 +1913,13 @@ function wipeLocal(){const keep={sound:S.sound,pCls:S.pCls,pName:S.pName,pWho:S.
 {const _sm2=setMe;setMe=function(n,c){if(S.name&&S.cls&&(norm(S.name)!==norm(n)||normCls(S.cls)!==normCls(c)))wipeLocal();_sm2(n,c);};}
 async function checkResets(){try{const d=await sbRpc('tah_kv_get',{keys:['resets']});const L=(d&&d.resets)||[];const me=myK();const hit=L.filter(x=>x&&x.k===me&&x.t>(S.resetSeen||0));if(hit.length&&S.name){const t=Math.max(...hit.map(x=>x.t));if((S.first||0)<t){wipeLocal();S.resetSeen=t;save();route();}else{S.resetSeen=t;save();}}}catch(e){}}
 {const _cp=cloudPull;cloudPull=async function(){await checkResets();return _cp();};}
+/* ---- parents' messages to the teacher ---- */
+function famMsgsCard(){const L=((STANDINGS&&STANDINGS.family)||[]).filter(x=>x&&x.m&&x.k!=='w'&&(!tF.cls||normCls(x.c)===tF.cls)).sort((a,b)=>b.t-a.t);const sh=L.slice(0,15);
+ const who=x=>x.r==='أم'?['👩','والدة الطالبة']:x.r==='أب'?['👨','والد الطالبة']:['👨‍👩‍👧','أسرة الطالبة'];
+ return h('section',{class:'card panel',style:'border:1px solid rgb(251 191 36/.5)!important'},h('h3',{},'💌 رسائل أولياء الأمور'+(L.length?' ('+L.length+')':'')+(tF.cls?' · الشعبة '+tF.cls:'')),
+  sh.length?sh.map(x=>{const W=who(x);return h('div',{class:'fb warn'},h('span',{style:'font-size:1.5rem'},W[0]),h('div',{},h('b',{},W[1]+' '+String(x.n).split(' ').slice(0,3).join(' ')+' · الشعبة '+x.c),h('span',{class:'x',style:'white-space:pre-wrap'},x.m),h('span',{class:'x small muted'},fmtT(x.t))));}):h('p',{class:'muted small'},'لا توجد رسائل بعد. عندما يرسل لكِ أولياء الأمور رسالة شكر من «ركن ولي الأمر» تظهر هنا.'),
+  L.length>15?h('p',{class:'small muted'},'تظهر أحدث ١٥ رسالة.'):null);}
+{const _rtb4=renderTeacherBody;renderTeacherBody=function(){_rtb4();const b=document.getElementById('tbody');if(!b)return;const y=scrollY;b.insertBefore(famMsgsCard(),b.children[1]||null);scrollTo({top:y});};}
 
 renderXP();renderSnd();route();save();initCloud();checkBadges();
 </script>
