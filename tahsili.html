@@ -399,6 +399,90 @@ td.h{font-weight:700;text-align:center;font-variant-numeric:tabular-nums;border-
 .star-c b{font-size:1rem;overflow-wrap:anywhere;line-height:1.4}
 .star-c small{color:var(--muted)}
 .star-c .p{color:var(--gold);font-weight:700}
+
+/* ===== v3 LIVELY DESIGN ===== */
+:root{--pri:#6d28ff;--cyan:#0891b2;--pink:#e11d74;--gold:#d97706;--ink:#1e1446;--line:#e4dcff}
+body{background:#f4efff!important;background-image:none!important;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+ background:radial-gradient(40% 35% at 15% 20%,#c4b5fd 0,transparent 70%),radial-gradient(35% 30% at 85% 15%,#fbcfe8 0,transparent 70%),radial-gradient(40% 35% at 75% 85%,#a5f3fc 0,transparent 70%),radial-gradient(30% 30% at 20% 85%,#fde68a 0,transparent 70%);
+ animation:bgDrift 22s ease-in-out infinite alternate}
+@keyframes bgDrift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(3%,-2%) rotate(4deg)}100%{transform:translate(-3%,2%) rotate(-3deg)}}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.bar{background:linear-gradient(100deg,#1e0b4f,#3b0f8c 45%,#7a1fa2 75%,#b3125f)!important;box-shadow:0 8px 30px rgb(80 20 160/.35)!important}
+.bar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#ff4d6d,#ffbe0b,#3a86ff,#8338ec,#06d6a0,#ff4d6d);background-size:200% 100%;animation:rainbow 6s linear infinite}
+@keyframes rainbow{to{background-position:200% 0}}
+.brand .logo{animation:logoPulse 3s ease-in-out infinite;box-shadow:0 0 18px #a78bfa}
+@keyframes logoPulse{50%{transform:rotate(-8deg) scale(1.08);box-shadow:0 0 28px #f0abfc}}
+.tab[aria-current="true"]{background:linear-gradient(135deg,rgb(255 255 255/.25),rgb(255 255 255/.08))!important;box-shadow:0 0 0 1px rgb(255 255 255/.25),0 6px 16px rgb(0 0 0/.25)!important}
+.card{background:rgb(255 255 255/.86)!important;backdrop-filter:blur(10px);border:1px solid rgb(255 255 255/.9)!important;box-shadow:0 2px 6px rgb(60 20 140/.06),0 18px 40px rgb(60 20 140/.12)!important;transition:transform .25s,box-shadow .25s}
+.card.panel:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgb(60 20 140/.08),0 26px 50px rgb(60 20 140/.18)!important}
+.hero{background:linear-gradient(125deg,#4c1d95,#7c3aed 30%,#db2777 65%,#f59e0b)!important;background-size:200% 200%!important;animation:heroFlow 12s ease infinite;box-shadow:0 24px 60px rgb(124 58 237/.45)!important}
+@keyframes heroFlow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.hero h1{background:linear-gradient(90deg,#fff,#fde68a,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero .orbit .core{animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-10px) scale(1.04)}}
+.sec-h h2,main>h2{background:linear-gradient(90deg,#6d28ff,#db2777,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.btn{transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn.pri{background:linear-gradient(135deg,#7c3aed,#db2777)!important;border:0!important;color:#fff!important;box-shadow:0 8px 20px rgb(124 58 237/.35);position:relative;overflow:hidden}
+.btn.pri::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgb(255 255 255/.45),transparent);transform:skewX(-20deg);animation:btnShine 3.5s ease-in-out infinite}
+@keyframes btnShine{0%,60%{left:-60%}100%{left:130%}}
+.btn.gold{background:linear-gradient(135deg,#f59e0b,#ef4444)!important;border:0!important;box-shadow:0 8px 20px rgb(239 68 68/.3)}
+.stat{position:relative;overflow:hidden;color:#fff}
+.stats .stat:nth-child(5n+1){background:linear-gradient(135deg,#7c3aed,#a855f7)!important}
+.stats .stat:nth-child(5n+2){background:linear-gradient(135deg,#f59e0b,#f97316)!important}
+.stats .stat:nth-child(5n+3){background:linear-gradient(135deg,#0891b2,#06b6d4)!important}
+.stats .stat:nth-child(5n+4){background:linear-gradient(135deg,#db2777,#f43f5e)!important}
+.stats .stat:nth-child(5n+5){background:linear-gradient(135deg,#059669,#10b981)!important}
+.stat *{color:#fff!important}.stat .muted{opacity:.9}
+.stat::after{content:'';position:absolute;width:90px;height:90px;border-radius:50%;background:rgb(255 255 255/.15);top:-30px;left:-25px}
+.planet{background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 16%,#fff),#fff 70%)!important;border:2px solid color-mix(in srgb,var(--pc) 45%,#fff)!important}
+.planet:hover{transform:translateY(-6px) rotate(-1deg)!important;box-shadow:0 20px 40px color-mix(in srgb,var(--pc) 35%,transparent)!important}
+.planet .orb{animation:orbBob 3.6s ease-in-out infinite}
+.planet:nth-child(2n) .orb{animation-delay:-1.2s}.planet:nth-child(3n) .orb{animation-delay:-2.4s}
+@keyframes orbBob{50%{transform:translateY(-6px) rotate(8deg)}}
+.mode{border:2px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#a78bfa,#f472b6,#fbbf24) border-box!important}
+.mode:hover:not([disabled]){transform:translateY(-5px) scale(1.02)!important;box-shadow:0 18px 36px rgb(124 58 237/.25)!important}
+.opt{transition:transform .12s,border-color .15s,box-shadow .15s}
+.opt:hover:not([disabled]){transform:translateX(-4px);box-shadow:0 8px 20px rgb(124 58 237/.18)}
+.meter i{background:linear-gradient(90deg,#7c3aed,#db2777,#f59e0b)!important;background-size:200% 100%!important;animation:rainbow 3s linear infinite}
+.start,.goals,.msg-card{border-top:0!important}
+.motiv{background:linear-gradient(120deg,#0ea5e9,#6366f1 50%,#a855f7)!important;background-size:200% 200%!important;animation:heroFlow 10s ease infinite}
+.sana .bot{width:72px!important;height:72px!important;background:conic-gradient(from 0deg,#7c3aed,#db2777,#f59e0b,#06b6d4,#7c3aed)!important;box-shadow:0 0 0 4px #fff,0 10px 30px rgb(124 58 237/.55)!important;animation:float 3.4s ease-in-out infinite,botGlow 2.5s ease-in-out infinite!important}
+@keyframes botGlow{50%{box-shadow:0 0 0 4px #fff,0 0 36px rgb(219 39 119/.7)}}
+.sana .bot::after{content:'اسأليني';position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:#db2777;color:#fff;font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap;font-family:var(--body)}
+.sana .bot{position:relative}
+/* Sana chat */
+.sn-panel{position:fixed;bottom:100px;left:16px;z-index:95;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100vh - 140px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgb(40 10 100/.4);animation:snIn .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes snIn{from{transform:translateY(30px) scale(.9);opacity:0}}
+.sn-head{background:linear-gradient(120deg,#4c1d95,#7c3aed,#db2777);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.sn-head .av{width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.2);display:grid;place-items:center;font-size:1.6rem;animation:floaty 3s ease-in-out infinite}
+.sn-head b{font-family:var(--display);font-size:1.15rem;display:block;line-height:1.2}.sn-head small{opacity:.85;font-size:.78rem}
+.sn-head .x{margin-inline-start:auto;background:rgb(255 255 255/.18);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.1rem}
+.sn-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#faf7ff,#fff)}
+.sn-m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:.95rem;line-height:1.75;white-space:pre-wrap;animation:snPop .25s ease-out}
+@keyframes snPop{from{transform:scale(.9);opacity:0}}
+.sn-m.b{align-self:flex-start;background:#fff;border:1px solid #ede7ff;border-bottom-right-radius:6px;box-shadow:0 4px 12px rgb(60 20 140/.06)}
+.sn-m.u{align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-bottom-left-radius:6px}
+.sn-m .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sn-m .acts button{border:1.5px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;cursor:pointer}
+.sn-m .acts button:hover{background:#7c3aed;color:#fff}
+.sn-m .acts button.ok{background:#d1fae5;border-color:#10b981;color:#065f46}.sn-m .acts button.no{background:#ffe4e6;border-color:#f43f5e;color:#9f1239}
+.sn-typing{align-self:flex-start;background:#fff;border:1px solid #ede7ff;border-radius:18px;padding:12px 16px;display:flex;gap:5px}
+.sn-typing i{width:8px;height:8px;border-radius:50%;background:#a78bfa;animation:dot 1s infinite}.sn-typing i:nth-child(2){animation-delay:.15s}.sn-typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-6px);background:#db2777}}
+.sn-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid #f1ecff;scrollbar-width:none}
+.sn-chips button{flex:none;border:0;background:linear-gradient(135deg,#ede9fe,#fce7f3);color:#5b21b6;border-radius:999px;padding:6px 12px;font-weight:600;font-size:.85rem;cursor:pointer}
+.sn-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #f1ecff}
+.sn-in input{flex:1;border:2px solid #e9e3ff;border-radius:999px;padding:10px 16px;font:inherit;outline:none}.sn-in input:focus{border-color:#a78bfa}
+.sn-in button{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:1.2rem;cursor:pointer}
+.sn-hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:22px;border:0!important;color:#fff;background:linear-gradient(120deg,#312e81,#6d28d9 45%,#be185d)!important;position:relative;overflow:hidden}
+.sn-hero::before{content:'✨';position:absolute;font-size:7rem;opacity:.12;left:10px;top:-20px}
+.sn-hero .big{font-size:3.4rem;animation:floaty 3s ease-in-out infinite}
+.sn-hero h2{color:#fff;font-size:1.45rem}.sn-hero p{opacity:.92}
+.sn-hero .btn{background:#fff!important;color:#6d28d9!important;border:0!important;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 <div id="root" dir="rtl" lang="ar">
 <header class="bar"><div class="bar-in">
@@ -722,7 +806,7 @@ function viewHome(){const T=teacherP();
    h('div',{class:'lvl'},h('span',{class:'e'},lv[2]),h('div',{style:'flex:1'},h('b',{},'مستواك: '+lv[1]),h('div',{class:'meter',html:'<i style="width:'+(nx?Math.round((S.pts-lv[0])/(nx[0]-lv[0])*100):100)+'%"></i>'}),h('span',{class:'small muted'},nx?'باقي '+(nx[0]-S.pts)+' نقطة على «'+nx[1]+'» '+nx[2]:'وصلتِ إلى أعلى مستوى! 👑')))));
   const msgs=(INBOX.items||[]).slice(-3).reverse();
   if(msgs.length){app.append(h('section',{class:'card panel'},h('h3',{html:ic('msg')+' رسائل معلمتك'}),msgs.map(m=>h('div',{class:'fb info'},h('span',{style:'font-size:1.5rem'},m.s||'💌'),h('div',{},m.x,h('span',{class:'x small muted'},fmtT(m.t)))))));S.readTs=Math.max(S.readTs,...msgs.map(m=>m.t));save(true);}}
- if(!OWNER&&!S.admin){if((S.pts||0)<30)app.append(restoreCard(true));else app.append(h('details',{class:'card panel'},h('summary',{style:'cursor:pointer;font-weight:600'},'🔄 استرجاع نقاطي من رسالة التليجرام'),restoreCard(false)));}
+ 
  if(S.name&&!OWNER&&!S.admin)app.append(h('section',{class:'card panel',style:'border:2px solid #229ED9'},h('h3',{},'📤 أرسلي نتيجتك لمعلمتك'),h('p',{class:'small muted'},'بعد كل اختبار اضغطي الزر الأزرق، فتُنسخ نتيجتك ويفتح جروب النتائج، فالصقيها واضغطي «إرسال».'),tgSendBtn(true)));
  if(!OWNER&&S.name&&S.cls){const P=praiseFor(S.cls,S.name);if(P.length)app.append(h('section',{class:'card panel',style:'background:linear-gradient(135deg,var(--pink-soft),var(--cyan-soft))'},h('h2',{style:'font-size:1.35rem'},'🌟 تحفيز وتعليقات لكِ'),P.slice(-5).reverse().map(x=>{const A=whoOf(x);return h('div',{class:'fb info'},h('span',{style:'font-size:1.6rem'},x.e||'👏'),h('div',{},h('b',{},A[1]+' '+A[0]),x.x?h('span',{class:'x'},x.x):null,h('span',{class:'x small muted'},fmtT(x.t))));})));}
  {const cr=classRaceSec();if(cr)app.append(cr);}{const ss=standingsSec(5);if(ss)app.append(ss);}
@@ -1009,7 +1093,7 @@ function viewMe(){if(needId())return;const r=record();const m=metrics(r);const l
  app.append(h('section',{class:'card panel'},h('h3',{html:ic('star')+' أوسمتي'}),h('div',{class:'badges'},BADGES.map(([id,e,t,d])=>h('div',{class:'bdg'+(S.badges.includes(id)?'':' off'),title:d},h('span',{class:'e'},e),h('b',{class:'small'},t),h('span',{class:'small muted',style:'font-size:.72rem'},d))))));
  app.append(h('section',{class:'card panel'},h('h3',{html:ic('clock')+' أوقات دخولي وخروجي'}),h('div',{class:'row'},h('span',{class:'chip c-cyan'},'الوقت الكلي: '+dur(S.tt)),h('span',{class:'chip'},'مرات الدخول: '+S.sc),h('span',{class:'chip'},'أيام النشاط: '+S.days.length),h('span',{class:'chip'},'أول دخول: '+fmtT(S.first))),sessList(S.sess)));
  app.append(shareCard());
- if(!OWNER&&!S.admin)app.append(h('details',{class:'card panel'},h('summary',{style:'cursor:pointer;font-weight:600'},'🔄 استرجاع نقاطي من رسالة التليجرام'),restoreCard(false)));}
+}
 function sessList(ss){return h('div',{class:'sess'},(ss||[]).slice().reverse().map(s=>h('div',{},h('span',{html:ic('login')+' دخول '+fmtT(s[0])}),h('span',{html:ic('logout')+' خروج '+fmtH(s[1])}),h('b',{},dur(s[1]-s[0])))));}
 function heatTd(v){return h('td',{class:'h '+(v==null?'h0':v>=90?'h4':v>=75?'h3':v>=50?'h2':'h1')},v==null?'—':v+'%');}
 
@@ -1376,7 +1460,7 @@ function viewGate(){const stepH=(n,t,done)=>h('div',{class:'row'},h('span',{styl
  app.append(h('section',{class:'card hero',style:'grid-template-columns:1fr'},h('div',{},h('div',{class:'eyebrow'},'أحياء 1 · الصف الأول الثانوي'),h('h1',{},'تحصيلي مستقبلي 🚀'))));
  app.append(h('section',{class:'card panel',style:'background:linear-gradient(135deg,#ad2b66,#1f6c9a);color:#fff;border:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px'},h('span',{style:'font-size:2.6rem'},'🏫'),h('div',{style:'flex:1;min-width:200px'},h('h2',{style:'color:#fff;font-size:1.3rem'},'إدارة المدرسة؟'),h('p',{style:'opacity:.92'},'اطّلعي على نتائج الطالبات وحفّزي المتصدرات بعبارات جاهزة، بلا تسجيل.')),
   h('div',{style:'display:flex;flex-direction:column;gap:8px'},ADMINS.map((a,i)=>h('button',{class:'btn lg',style:'background:#fff;color:#ad2b66;border-color:#fff;font-weight:700;justify-content:flex-start',onclick:()=>{S.admin=true;S.adminWho=i;save();location.hash='admin/'+i;}},a[2]+' '+a[1]+' — '+a[0]+' ←')))));
- if(!OWNER){const rc=restoreCard(true);rc.querySelector('h3').textContent='🔄 دخلتِ الموقع سابقًا وأرسلتِ نتيجتك؟ استرجعي نقاطك هنا بدل البدء من الصفر';app.append(rc);}
+ 
  const st=h('section',{class:'card start'},h('h2',{},'🎓 أنتِ طالبة؟ خطوتان فقط (مرة واحدة)'),stepH('١','اختاري شعبتك واسمك',s1));
  if(!s1)st.append(idBlock());else st.append(h('div',{class:'row'},h('span',{class:'chip c-ok',style:'font-size:1rem'},'✓ '+S.name+' · '+S.cls),h('button',{class:'btn sm soft',onclick:()=>{S.name='';S.cls='';save();route();}},'لستِ أنتِ؟ غيّري')));
  st.append(stepH('٢','انضمي لجروب النتائج في تليجرام',false));
@@ -1568,7 +1652,72 @@ function parentMsgBox(n,c){const first=n.split(' ')[0];let who=S.pWho||'';
 
 
 try{const m=(location.hash||'').match(/^#import=(TM1\.[A-Za-z0-9_-]+)/);if(m){history.replaceState(null,'',location.pathname+'#home');const r=decodeRec(m[1]);if(r){if(!S.name&&r.n){S.name=String(r.n);S.cls=String(r.c||'');}S.joined=true;S.joinClicked=true;save();restoreFromRec(r,false);}}}catch(e){}
-loadEX();renderXP();renderSnd();route();save();initCloud();checkBadges();
+loadEX();/* ===================== SANA SMART ASSISTANT (offline, from the book) ===================== */
+try{document.documentElement.dataset.theme='light';}catch(e){}
+(function(){const c=document.createElement('canvas');c.id='stars';document.body.prepend(c);const x=c.getContext('2d');let W,H,P=[];
+ const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(70,Math.round(W*H/22000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,v:Math.random()*.3+.08,a:Math.random()*6,c:['#a78bfa','#f472b6','#fbbf24','#67e8f9'][Math.floor(Math.random()*4)]}));};rs();addEventListener('resize',rs);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ (function t(){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.a+=.03;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}x.globalAlpha=.35+.35*Math.sin(p.a);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}requestAnimationFrame(t);})();})();
+const SN_STOP=new Set('ما ماهو ماهي هو هي في من على عن الى إلى اشرحي اشرح لي ايش وش كيف لماذا ليش هل او أو و يا سنا سَنا عرفي عرف تعريف معنى ممكن ابي ابغى اريد أريد الذي التي يعني شنو مين متى اين وين كم بين الفرق مع عند كل هذا هذه ذلك تلك فيه فيها انا أنا انتي أنتِ'.split(' ').map(w=>norm(w)));
+const snStem=w=>{w=norm(w).replace(/[^ء-يa-z0-9]/gi,'');if(w.length>4&&w.startsWith('ال'))w=w.slice(2);if(w.length>4&&/^(وال|بال|فال|كال|لل)/.test(w))w=w.slice(w.startsWith('لل')?2:3);if(w.length>4&&/(ات|ين|ون|ية|يه)$/.test(w))w=w.slice(0,-2);if(w.length>3&&/[هة]$/.test(w))w=w.slice(0,-1);return w;};
+const snTok=s=>norm(s).split(/[\s،,.؟?!:؛()«»"'\/\-]+/).filter(w=>w&&!SN_STOP.has(w)).map(snStem).filter(w=>w.length>=3);
+let SN_DOCS=null;
+function snBuild(){SN_DOCS=[];for(const c of CH)for(const q of QS[c.id]){const body=q.q+' '+q.o[q.a]+' '+q.e;SN_DOCS.push({q,c,toks:new Set(snTok(body)),key:new Set(snTok(q.o[q.a]+' '+q.e))});}}
+function snSearch(text,n){if(!SN_DOCS)snBuild();const t=snTok(text);if(!t.length)return [];
+ const sc=SN_DOCS.map(d=>{let s=0;for(const w of t){if(d.key.has(w))s+=3;else if(d.toks.has(w))s+=1.5;else{for(const k of d.toks){if(k.length>3&&(k.startsWith(w)||w.startsWith(k))){s+=.8;break;}}}}return [s,d];}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
+ const out=[],seen=new Set();for(const [s,d] of sc){if(seen.has(d.q.e))continue;seen.add(d.q.e);out.push(d);if(out.length>=(n||3))break;}return out;}
+let SN_OPEN=false,SN_EL=null,SN_QUIZ=null;
+function snPanel(){if(SN_EL)return SN_EL;const body=h('div',{class:'sn-body'});const inp=h('input',{placeholder:'اكتبي سؤالك… مثل: ما هو الكايتين؟','aria-label':'سؤالك لسَنا'});
+ const send=()=>{const v=inp.value.trim();if(!v)return;inp.value='';snUser(v);snAnswer(v);};inp.onkeydown=e=>{if(e.key==='Enter')send();};
+ const chips=h('div',{class:'sn-chips'},[['🎯 اختبريني','quiz'],['📊 مستواي','level'],['🗓️ خطة اليوم','plan'],['💡 مصطلح عشوائي','term'],['💪 شجّعيني','cheer']].map(([t,k])=>h('button',{onclick:()=>{snUser(t);snCmd(k);}},t)));
+ SN_EL=h('div',{class:'sn-panel',role:'dialog','aria-label':'سَنا المساعدة الذكية'},h('div',{class:'sn-head'},h('span',{class:'av'},'🤖'),h('div',{},h('b',{},'سَنا — مساعدتك الذكية ✨'),h('small',{},'تجاوبك من كتاب أحياء ١ وبنك أسئلة التحصيلي')),h('button',{class:'x','aria-label':'إغلاق',onclick:snToggle},'✕')),body,chips,h('div',{class:'sn-in'},inp,h('button',{'aria-label':'إرسال',onclick:send},'➤')));
+ SN_EL._body=body;SN_EL._inp=inp;document.getElementById('root').append(SN_EL);
+ snBot('أهلاً'+(S.name?' يا '+first():'')+' 💜 أنا سَنا، مساعدتك الذكية في الأحياء.\nاسأليني عن أي مصطلح أو درس، أو اختاري من الأزرار تحت: أختبرك، أعرّفك بمستواك، أو أسوي لك خطة مذاكرة اليوم 🚀');return SN_EL;}
+function snToggle(){SN_OPEN=!SN_OPEN;if(SN_OPEN){snPanel().hidden=false;setTimeout(()=>SN_EL._inp.focus(),50);document.getElementById('say').hidden=true;}else if(SN_EL)SN_EL.hidden=true;}
+function snScroll(){const b=SN_EL._body;b.scrollTop=b.scrollHeight;}
+function snUser(t){snPanel();SN_EL._body.append(h('div',{class:'sn-m u'},t));snScroll();}
+function snBot(t,acts,delay){snPanel();const typing=h('div',{class:'sn-typing'},h('i'),h('i'),h('i'));SN_EL._body.append(typing);snScroll();
+ setTimeout(()=>{typing.remove();const m=h('div',{class:'sn-m b'},t);if(acts&&acts.length)m.append(h('div',{class:'acts'},acts));SN_EL._body.append(m);snScroll();},delay==null?650:delay);}
+function snPractice(d){const lk=chLock(d.c.id);return lk?null:h('button',{onclick:()=>{snToggle();if(d.q.sk)startExam(d.c.id,'skill:'+d.q.sk);else startExam(d.c.id,'learn');}},'🎓 تدرّبي على هذه المهارة');}
+function snAnswer(text){const n=norm(text);
+ if(/اختبر|سؤال سريع|امتحن/.test(n))return snCmd('quiz');if(/مستواي|مستوى|درجاتي|انجازي/.test(n))return snCmd('level');if(/خطه|خطة|اذاكر|مذاكره/.test(n))return snCmd('plan');if(/شجع|تعبت|ملل|زهق|خايف|خوف/.test(n))return snCmd('cheer');
+ if(/^(سلام|السلام|مرحبا|هلا|اهلا|صباح|مساء)/.test(n))return snBot('وعليكم السلام ورحمة الله 🌷 كيف أقدر أساعدك اليوم؟ اسأليني عن أي مصطلح في الأحياء.');
+ if(/شكرا|يعطيك|مشكوره/.test(n))return snBot('العفو يا بطلة 💜 أنا هنا متى ما احتجتيني!');
+ const m=n.match(/الفرق بين (.+?) و(.+)/);
+ if(m){const a=snSearch(m[1],1)[0],b=snSearch(m[2],1)[0];if(a||b){return snBot('🔍 خليني أوضّح لك الفرق:\n\n'+(a?'• '+m[1].trim()+': '+a.q.e+'\n\n':'')+(b&&(!a||b.q.e!==a.q.e)?'• '+m[2].trim()+': '+b.q.e:''),[a&&snPractice(a),b&&b!==a&&snPractice(b)].filter(Boolean));}}
+ const r=snSearch(text,3);
+ if(!r.length){const ex=['الكايتين','التبرعم','الفيروسات','الأشنات','الخلايا الطوقية','التسمية الثنائية','أنابيب ملبيجي','البلازموديوم'];return snBot('ما لقيت إجابة دقيقة لسؤالك 🤔\nجربي تكتبين كلمة من الدرس، مثل: '+shuffle(ex).slice(0,3).join('، ')+'.');}
+ const d=r[0];let t='💡 '+d.q.e+'\n\n📘 من '+d.c.e+' الفصل '+d.c.n+': '+d.c.t;
+ if(r[1]&&r[1].q.e!==d.q.e)t+='\n\n➕ وكمان: '+r[1].q.e;
+ snBot(t,[d.q.img?null:h('button',{onclick:()=>{snUser('اختبريني في هذا');snQuiz(d.q);}},'🎯 اختبريني فيه'),snPractice(d)].filter(Boolean));}
+function snPool(){const ok=CORE.filter(c=>!chLock(c.id));return ok.flatMap(c=>QS[c.id]).filter(q=>!q.img);}
+function snQuiz(q){if(!q){const L=snPool();q=L[Math.floor(Math.random()*L.length)];}const c=chById(q.ch);const order=q.fix?[0,1,2,3]:shuffle([0,1,2,3]);let done=false;
+ const btns=order.map((k,j)=>{const b=h('button',{onclick:()=>{if(done)return;done=true;const ok=k===q.a;btns.forEach((x,i)=>{if(order[i]===q.a)x.classList.add('ok');});if(!ok)b.classList.add('no');
+   if(ok){beep('ok');addPts(2);snBot('✅ صح عليكِ! '+pick(OK_LINES)+'\n💡 '+q.e,[h('button',{onclick:()=>{snUser('سؤال ثاني');snQuiz();}},'🎯 سؤال ثاني')]);}
+   else{beep('no');snBot('❌ الإجابة الصحيحة: '+q.o[q.a]+'\n💡 '+q.e+'\nلا تشيلين هم، الخطأ أول طريق الإتقان 🌱',[h('button',{onclick:()=>{snUser('سؤال ثاني');snQuiz();}},'🎯 سؤال ثاني')]);}}},LET[j]+') '+q.o[k]);return b;});
+ snBot('🎯 سؤال من '+c.e+' '+c.t+':\n'+q.q,btns);}
+function snCmd(k){
+ if(k==='quiz')return snQuiz();
+ if(k==='cheer'){const Q=quotesList();return snBot('💪 '+Q[Math.floor(Math.random()*Q.length)]+'\n\nتذكّري يا '+(first()||'بطلة')+': كل سؤال تحلّينه يقرّبك خطوة من حلمك ✨');}
+ if(k==='term'){const L=snPool();const q=L[Math.floor(Math.random()*L.length)];return snBot('💡 معلومة اليوم:\n'+q.e,[h('button',{onclick:()=>{snUser('اختبريني فيها');snQuiz(q);}},'🎯 اختبريني فيها')]);}
+ if(!S.name)return snBot('اختاري اسمك وشعبتك أول من الصفحة الرئيسية، وبعدها أعرّفك بمستواك وأسوي لك خطة 💜');
+ const r=record(),m=metrics(r);
+ if(k==='level'){const rows=[];for(const c of CORE)for(const s of skillsOf(c.id)){const st=skStats(c.id,s);if(st.tried)rows.push([st.p,s]);}rows.sort((a,b)=>a[0]-b[0]);
+  let t='📊 مستواك يا '+first()+':\n• الإنجاز الكلي: '+m.ach+'% ('+m.status[0]+')\n• فصول مُختبرة: '+m.done+' من '+CORE.length+'\n• نقاطك: '+S.pts;
+  if(m.weakest)t+='\n• أضعف فصل: '+chById(m.weakest).t+' ('+m.per[m.weakest].b+'%)';
+  if(rows.length)t+='\n• أضعف مهارة: '+SKILLS[rows[0][1]][0]+' ('+rows[0][0]+'%)';
+  if(!m.done)t+='\n\nما اختبرتِ أي فصل للحين، ابدئي بالفصل الأول 🚀';
+  return snBot(t,[m.weakest&&!chLock(m.weakest)?h('button',{onclick:()=>{snToggle();startExam(m.weakest,'learn');}},'🛠️ قوّي أضعف فصل'):null].filter(Boolean));}
+ if(k==='plan'){const next=CORE.find(c=>chBest(c.id)==null&&!chLock(c.id));const steps=[];
+  if(next)steps.push('١) تدرّبي على الفصل '+next.n+' «'+next.t+'» بالتدريب التفاعلي (١٠ دقائق) 🎓','٢) اختبري نفسك في «اختبار الفصل» 🏁');
+  else if(m.weakest)steps.push('١) راجعي «أخطائي» في فصل «'+chById(m.weakest).t+'» 🛠️','٢) أعيدي اختبار الفصل لترفعي درجتك 🏁');
+  steps.push((steps.length+1)+') سوّي «تحدي البرق» ⚡ مرة وحدة للسرعة','🎯 الهدف: نجمة جديدة اليوم!');
+  return snBot('🗓️ خطتك لليوم (٢٠ دقيقة بس):\n'+steps.join('\n'),[next?h('button',{onclick:()=>{snToggle();location.hash='ch/'+next.id;}},'🚀 ابدئي الحين'):null].filter(Boolean));}}
+document.getElementById('bot').onclick=()=>{if(curTab==='exam'&&HINT_NOW&&!SN_OPEN){HINT_NOW();return;}snToggle();};
+function snHeroCard(){return h('section',{class:'card sn-hero'},h('span',{class:'big'},'🤖'),h('div',{style:'flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px'},h('h2',{},'سَنا — مساعدتك الذكية ✨'),h('p',{},'اسأليها عن أي مصطلح في أحياء ١، تختبرك بأسئلة سريعة، تعرّفك بمستواك، وتسوي لك خطة مذاكرة يومية.')),h('button',{class:'btn lg',onclick:()=>{if(!SN_OPEN)snToggle();}},'💬 اسألي سَنا'));}
+{const _vh=viewHome;viewHome=function(){_vh();try{const ref=app.children[2]||null;app.insertBefore(snHeroCard(),ref);}catch(e){}};}
+
+renderXP();renderSnd();route();save();initCloud();checkBadges();
 </script>
 
 </body></html>
