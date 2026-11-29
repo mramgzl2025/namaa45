@@ -400,91 +400,147 @@ td.h{font-weight:700;text-align:center;font-variant-numeric:tabular-nums;border-
 .star-c small{color:var(--muted)}
 .star-c .p{color:var(--gold);font-weight:700}
 
-/* ===== v3 LIVELY DESIGN ===== */
-:root{--pri:#6d28ff;--cyan:#0891b2;--pink:#e11d74;--gold:#d97706;--ink:#1e1446;--line:#e4dcff}
-body{background:#f4efff!important;background-image:none!important;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:-20%;z-index:-2;pointer-events:none;
- background:radial-gradient(40% 35% at 15% 20%,#c4b5fd 0,transparent 70%),radial-gradient(35% 30% at 85% 15%,#fbcfe8 0,transparent 70%),radial-gradient(40% 35% at 75% 85%,#a5f3fc 0,transparent 70%),radial-gradient(30% 30% at 20% 85%,#fde68a 0,transparent 70%);
- animation:bgDrift 22s ease-in-out infinite alternate}
-@keyframes bgDrift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(3%,-2%) rotate(4deg)}100%{transform:translate(-3%,2%) rotate(-3deg)}}
+/* ===== v4 COSMIC NEON DESIGN ===== */
+:root,:root[data-theme="dark"]{--bg:#0b0723;--surface:#1a1442;--surface-2:#251d58;--ink:#f3f0ff;--muted:#b9b2e6;--line:#3a3080;
+ --pri:#a78bfa;--pri-ink:#140f36;--pri-soft:#2e2470;--cyan:#5eead4;--cyan-soft:#113b45;--pink:#f472b6;--pink-soft:#4a1838;--gold:#fbbf24;--gold-soft:#42300c;
+ --ok:#4ade80;--ok-soft:#123824;--bad:#fb7185;--bad-soft:#4a1520;color-scheme:dark}
+html,body{background:#07041a!important}
+body{background-image:none!important;color:var(--ink);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:-25%;z-index:-2;pointer-events:none;
+ background:radial-gradient(35% 30% at 18% 22%,rgb(124 58 237/.55) 0,transparent 70%),radial-gradient(30% 28% at 85% 18%,rgb(236 72 153/.45) 0,transparent 70%),radial-gradient(38% 32% at 72% 88%,rgb(6 182 212/.4) 0,transparent 70%),radial-gradient(28% 26% at 15% 85%,rgb(245 158 11/.32) 0,transparent 70%);
+ animation:bgDrift 26s ease-in-out infinite alternate;filter:blur(10px)}
+@keyframes bgDrift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(4%,-3%) rotate(6deg)}100%{transform:translate(-4%,3%) rotate(-5deg)}}
 #stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
-.bar{background:linear-gradient(100deg,#1e0b4f,#3b0f8c 45%,#7a1fa2 75%,#b3125f)!important;box-shadow:0 8px 30px rgb(80 20 160/.35)!important}
-.bar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#ff4d6d,#ffbe0b,#3a86ff,#8338ec,#06d6a0,#ff4d6d);background-size:200% 100%;animation:rainbow 6s linear infinite}
+main{gap:30px}
+/* top bar */
+.bar{background:rgb(12 8 38/.72)!important;backdrop-filter:blur(16px);box-shadow:0 10px 40px rgb(0 0 0/.45)!important;border-bottom:1px solid rgb(167 139 250/.2)}
+.bar::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#f472b6,#fbbf24,#5eead4,#a78bfa,#f472b6);background-size:200% 100%;animation:rainbow 5s linear infinite;box-shadow:0 0 14px #a78bfa}
 @keyframes rainbow{to{background-position:200% 0}}
-.brand .logo{animation:logoPulse 3s ease-in-out infinite;box-shadow:0 0 18px #a78bfa}
-@keyframes logoPulse{50%{transform:rotate(-8deg) scale(1.08);box-shadow:0 0 28px #f0abfc}}
-.tab[aria-current="true"]{background:linear-gradient(135deg,rgb(255 255 255/.25),rgb(255 255 255/.08))!important;box-shadow:0 0 0 1px rgb(255 255 255/.25),0 6px 16px rgb(0 0 0/.25)!important}
-.card:where(:not([style*="background"]):not(.hero,.motiv,.myhonor,.mtier,.sn-hero,.stat,.pr-card)){background:rgb(255 255 255/.86)!important;backdrop-filter:blur(10px)}
-.card{border:1px solid rgb(255 255 255/.9);box-shadow:0 2px 6px rgb(60 20 140/.06),0 18px 40px rgb(60 20 140/.12)!important;transition:transform .25s,box-shadow .25s}
-.card.panel:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgb(60 20 140/.08),0 26px 50px rgb(60 20 140/.18)!important}
-.hero{background:linear-gradient(125deg,#4c1d95,#7c3aed 30%,#db2777 65%,#f59e0b)!important;background-size:200% 200%!important;animation:heroFlow 12s ease infinite;box-shadow:0 24px 60px rgb(124 58 237/.45)!important}
-@keyframes heroFlow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-.hero h1{background:linear-gradient(90deg,#fff,#fde68a,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 4s linear infinite}
+.brand .logo{background:conic-gradient(from 0deg,#7c3aed,#ec4899,#f59e0b,#06b6d4,#7c3aed)!important;animation:spinSlow 8s linear infinite;box-shadow:0 0 20px rgb(236 72 153/.6)}
+.brand .logo{display:grid}
+@keyframes spinSlow{to{filter:hue-rotate(360deg)}}
+.tab{opacity:.8}.tab:hover{background:rgb(167 139 250/.14)!important}
+.tab[aria-current="true"]{background:linear-gradient(135deg,rgb(167 139 250/.35),rgb(236 72 153/.25))!important;box-shadow:0 0 0 1px rgb(255 255 255/.18),0 0 20px rgb(167 139 250/.45)!important;opacity:1}
+.xp{background:linear-gradient(135deg,rgb(251 191 36/.25),rgb(245 158 11/.12))!important;box-shadow:0 0 16px rgb(251 191 36/.35);color:#fde68a!important}
+/* cards: dark glass + neon edge */
+.card{background:linear-gradient(160deg,rgb(38 28 92/.78),rgb(18 13 52/.82))!important;border:1px solid rgb(167 139 250/.22)!important;backdrop-filter:blur(14px);
+ box-shadow:inset 0 1px 0 rgb(255 255 255/.07),0 20px 50px rgb(0 0 0/.45)!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;position:relative}
+.card.panel:hover{border-color:rgb(244 114 182/.45)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.08),0 0 0 1px rgb(244 114 182/.15),0 24px 60px rgb(124 58 237/.35)!important}
+.card[style*="background"]{backdrop-filter:none}
+h1,h2,h3{color:#fff}
+.sec-h h2,main>h2,.sec-h h2{background:linear-gradient(90deg,#c4b5fd,#f9a8d4,#fde68a,#c4b5fd);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;font-size:1.9rem!important;animation:shine 6s linear infinite;filter:drop-shadow(0 0 18px rgb(167 139 250/.35))}
+.panel h3{color:#fff}
+.eyebrow{color:#c4b5fd!important;letter-spacing:.2px}
 @keyframes shine{to{background-position:200% center}}
-.hero .orbit .core{animation:floaty 4s ease-in-out infinite}
+/* hero */
+.hero{background:linear-gradient(125deg,#3b0764,#6d28d9 28%,#be185d 62%,#ea580c)!important;background-size:220% 220%!important;animation:heroFlow 14s ease infinite;box-shadow:0 0 0 1px rgb(255 255 255/.12),0 30px 80px rgb(124 58 237/.55),0 0 120px rgb(236 72 153/.25)!important;border:0!important;min-height:300px}
+@keyframes heroFlow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.hero h1{background:linear-gradient(90deg,#fff,#fde68a 40%,#fff 60%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 4s linear infinite;filter:drop-shadow(0 4px 24px rgb(0 0 0/.35));font-size:clamp(2.6rem,7vw,4.4rem)!important}
+.hero .orbit .core{animation:floaty 4s ease-in-out infinite;box-shadow:0 0 60px rgb(253 230 138/.6)!important}
+.hero .orbit .pl{background:rgb(255 255 255/.92)!important;box-shadow:0 0 18px rgb(255 255 255/.6)!important}
+.hero-float{position:absolute;font-size:2rem;opacity:.35;pointer-events:none;animation:drift 12s ease-in-out infinite;z-index:0}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,-22px) rotate(20deg)}}
 @keyframes floaty{50%{transform:translateY(-10px) scale(1.04)}}
-.sec-h h2,main>h2{background:linear-gradient(90deg,#6d28ff,#db2777,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
-.btn{transition:transform .15s,box-shadow .2s,filter .2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
-.btn.pri{background:linear-gradient(135deg,#7c3aed,#db2777)!important;border:0!important;color:#fff!important;box-shadow:0 8px 20px rgb(124 58 237/.35);position:relative;overflow:hidden}
-.btn.pri::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgb(255 255 255/.45),transparent);transform:skewX(-20deg);animation:btnShine 3.5s ease-in-out infinite}
-@keyframes btnShine{0%,60%{left:-60%}100%{left:130%}}
-.btn.gold{background:linear-gradient(135deg,#f59e0b,#ef4444)!important;border:0!important;box-shadow:0 8px 20px rgb(239 68 68/.3)}
-.stat{position:relative;overflow:hidden;color:#fff}
-.stats .stat:nth-child(5n+1){background:linear-gradient(135deg,#7c3aed,#a855f7)!important}
-.stats .stat:nth-child(5n+2){background:linear-gradient(135deg,#f59e0b,#f97316)!important}
-.stats .stat:nth-child(5n+3){background:linear-gradient(135deg,#0891b2,#06b6d4)!important}
-.stats .stat:nth-child(5n+4){background:linear-gradient(135deg,#db2777,#f43f5e)!important}
-.stats .stat:nth-child(5n+5){background:linear-gradient(135deg,#059669,#10b981)!important}
-.stat *{color:#fff!important}.stat .muted{opacity:.9}
-.stat::after{content:'';position:absolute;width:90px;height:90px;border-radius:50%;background:rgb(255 255 255/.15);top:-30px;left:-25px}
-.planet{background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 16%,#fff),#fff 70%)!important;border:2px solid color-mix(in srgb,var(--pc) 45%,#fff)!important}
-.planet:hover{transform:translateY(-6px) rotate(-1deg)!important;box-shadow:0 20px 40px color-mix(in srgb,var(--pc) 35%,transparent)!important}
-.planet .orb{animation:orbBob 3.6s ease-in-out infinite}
+/* buttons */
+.btn{transition:transform .18s,box-shadow .25s,filter .2s;border-color:rgb(167 139 250/.3)}
+.btn:hover:not([disabled]){transform:translateY(-2px);filter:brightness(1.1)}
+.btn.soft{background:rgb(167 139 250/.14)!important;color:#ede9fe!important}
+.btn.pri,.btn.cls{background:linear-gradient(135deg,#8b5cf6,#ec4899)!important;border:0!important;color:#fff!important;box-shadow:0 0 0 1px rgb(255 255 255/.12),0 10px 26px rgb(236 72 153/.4);position:relative;overflow:hidden}
+.btn.pri::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgb(255 255 255/.5),transparent);transform:skewX(-20deg);animation:btnShine 3.2s ease-in-out infinite}
+@keyframes btnShine{0%,55%{left:-60%}100%{left:130%}}
+.btn.gold{background:linear-gradient(135deg,#f59e0b,#ef4444)!important;border:0!important;color:#fff!important;box-shadow:0 10px 26px rgb(245 158 11/.4)}
+.btn.white{background:#fff!important;color:#6d28d9!important;box-shadow:0 10px 30px rgb(255 255 255/.25)}
+/* stats */
+.stats{gap:14px}
+.stat{overflow:hidden;color:#fff;border:0!important}
+.stats .stat:nth-child(5n+1){background:linear-gradient(135deg,#7c3aed,#c026d3)!important;box-shadow:0 0 30px rgb(192 38 211/.35)!important}
+.stats .stat:nth-child(5n+2){background:linear-gradient(135deg,#f59e0b,#ef4444)!important;box-shadow:0 0 30px rgb(245 158 11/.35)!important}
+.stats .stat:nth-child(5n+3){background:linear-gradient(135deg,#0891b2,#2563eb)!important;box-shadow:0 0 30px rgb(6 182 212/.35)!important}
+.stats .stat:nth-child(5n+4){background:linear-gradient(135deg,#db2777,#f43f5e)!important;box-shadow:0 0 30px rgb(244 63 94/.35)!important}
+.stats .stat:nth-child(5n+5){background:linear-gradient(135deg,#059669,#14b8a6)!important;box-shadow:0 0 30px rgb(20 184 166/.35)!important}
+.stat *{color:#fff!important}
+.stat b{font-size:2rem!important;text-shadow:0 2px 12px rgb(0 0 0/.25)}
+.stat::after{content:'';position:absolute;width:110px;height:110px;border-radius:50%;background:rgb(255 255 255/.14);top:-40px;left:-30px}
+.stat:hover{transform:translateY(-4px) scale(1.02)}
+/* planets */
+.journey{gap:18px}
+.planet{background:linear-gradient(165deg,color-mix(in srgb,var(--pc) 30%,#1a1442),#140f36 75%)!important;border:1px solid color-mix(in srgb,var(--pc) 55%,transparent)!important;box-shadow:0 0 0 1px rgb(255 255 255/.04),0 14px 34px rgb(0 0 0/.4)!important}
+.planet h3{color:#fff}
+.planet:hover{transform:translateY(-8px)!important;box-shadow:0 0 30px color-mix(in srgb,var(--pc) 55%,transparent),0 20px 40px rgb(0 0 0/.45)!important}
+.planet .orb{animation:orbBob 3.6s ease-in-out infinite;box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 30%,transparent),0 0 26px var(--pc)!important}
 .planet:nth-child(2n) .orb{animation-delay:-1.2s}.planet:nth-child(3n) .orb{animation-delay:-2.4s}
-@keyframes orbBob{50%{transform:translateY(-6px) rotate(8deg)}}
-.mode{border:2px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#a78bfa,#f472b6,#fbbf24) border-box!important}
-.mode:hover:not([disabled]){transform:translateY(-5px) scale(1.02)!important;box-shadow:0 18px 36px rgb(124 58 237/.25)!important}
-.opt{transition:transform .12s,border-color .15s,box-shadow .15s}
-.opt:hover:not([disabled]){transform:translateX(-4px);box-shadow:0 8px 20px rgb(124 58 237/.18)}
-.meter i{background:linear-gradient(90deg,#7c3aed,#db2777,#f59e0b)!important;background-size:200% 100%!important;animation:rainbow 3s linear infinite}
+.planet .num{color:color-mix(in srgb,var(--pc) 55%,transparent)!important}
+.planet.locked{opacity:.5}
+@keyframes orbBob{50%{transform:translateY(-7px) rotate(10deg)}}
+.ch-hero .planet{background:none!important;border:0!important;box-shadow:none!important}.ch-hero .planet:hover{transform:none!important}
+/* modes / options */
+.mode{background:linear-gradient(160deg,rgb(46 36 112/.85),rgb(22 16 60/.9))!important;border:1px solid rgb(167 139 250/.3)!important}
+.mode b{color:#fff;font-size:1.1rem}
+.mode:hover:not([disabled]){transform:translateY(-6px) scale(1.02)!important;box-shadow:0 0 30px rgb(167 139 250/.4)!important;border-color:#f472b6!important}
+.opt{background:rgb(37 29 88/.8)!important;border-color:rgb(167 139 250/.3)!important;color:#fff}
+.opt:hover:not([disabled]){transform:translateX(-5px);border-color:#f472b6!important;box-shadow:0 0 20px rgb(244 114 182/.3)}
+.opt.sel{background:rgb(139 92 246/.35)!important;border-color:#a78bfa!important}
+.opt.right{background:rgb(34 197 94/.25)!important;border-color:#4ade80!important}
+.opt.wrong{background:rgb(244 63 94/.25)!important;border-color:#fb7185!important}
+.meter{background:rgb(255 255 255/.08)!important}
+.meter i{background:linear-gradient(90deg,#8b5cf6,#ec4899,#fbbf24)!important;background-size:200% 100%!important;animation:rainbow 3s linear infinite;box-shadow:0 0 12px rgb(236 72 153/.6)}
+/* misc surfaces */
+input.tx,textarea,select.tx{background:rgb(255 255 255/.06)!important;color:#fff!important;border-color:rgb(167 139 250/.35)!important}
+select.tx option{background:#1a1442;color:#fff}
+.tbl-wrap{border-color:rgb(167 139 250/.25)!important}th{background:rgb(167 139 250/.16)!important;color:#fff}td{border-color:rgb(167 139 250/.15)!important}
+tbody tr:hover{background:rgb(167 139 250/.08)!important}
+.chip{background:rgb(167 139 250/.16);color:#e9e3ff}
 .start,.goals,.msg-card{border-top:0!important}
-.motiv{background:linear-gradient(120deg,#0ea5e9,#6366f1 50%,#a855f7)!important;background-size:200% 200%!important;animation:heroFlow 10s ease infinite}
-.sana .bot{width:72px!important;height:72px!important;background:conic-gradient(from 0deg,#7c3aed,#db2777,#f59e0b,#06b6d4,#7c3aed)!important;box-shadow:0 0 0 4px #fff,0 10px 30px rgb(124 58 237/.55)!important;animation:float 3.4s ease-in-out infinite,botGlow 2.5s ease-in-out infinite!important}
-@keyframes botGlow{50%{box-shadow:0 0 0 4px #fff,0 0 36px rgb(219 39 119/.7)}}
-.sana .bot::after{content:'اسأليني';position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:#db2777;color:#fff;font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap;font-family:var(--body)}
-.sana .bot{position:relative}
-/* Sana chat */
-.sn-panel{position:fixed;bottom:100px;left:16px;z-index:95;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100vh - 140px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgb(40 10 100/.4);animation:snIn .3s cubic-bezier(.2,1.4,.4,1)}
+.msg-card{background:linear-gradient(160deg,rgb(74 24 72/.85),rgb(30 18 62/.9))!important}
+.goal{background:color-mix(in srgb,var(--gc) 22%,#1a1442)!important;border-color:color-mix(in srgb,var(--gc) 45%,transparent)!important;color:#fff}
+.motiv{background:linear-gradient(120deg,#0e7490,#4f46e5 50%,#a21caf)!important;background-size:200% 200%!important;animation:heroFlow 10s ease infinite;box-shadow:0 0 50px rgb(79 70 229/.4)!important}
+.ctile{box-shadow:0 0 26px color-mix(in srgb,var(--cc) 55%,transparent)!important}
+.ctile.on{outline-color:#fff!important}
+.person .av{box-shadow:0 0 28px color-mix(in srgb,var(--sc) 70%,transparent)!important}
+.fb.ok{background:rgb(34 197 94/.15)!important;color:#86efac!important}.fb.no{background:rgb(244 63 94/.15)!important;color:#fda4af!important}
+.fb.info{background:rgb(139 92 246/.18)!important;color:#ddd6fe!important}.fb.warn{background:rgb(245 158 11/.15)!important;color:#fde68a!important}
+.fb .x{color:#ece9ff!important}
+.overlay{background:rgb(5 2 20/.7)!important;backdrop-filter:blur(6px)}
+.toast{background:#fff;color:#1e1446}
+/* reveal on scroll */
+.rvx{opacity:0;transform:translateY(28px) scale(.98)}
+.rvx.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+/* sana */
+.sana .bot{width:74px!important;height:74px!important;background:conic-gradient(from 0deg,#7c3aed,#ec4899,#f59e0b,#06b6d4,#7c3aed)!important;box-shadow:0 0 0 3px rgb(255 255 255/.85),0 0 34px rgb(236 72 153/.7)!important;animation:float 3.4s ease-in-out infinite,botGlow 2.5s ease-in-out infinite!important;position:relative}
+@keyframes botGlow{50%{box-shadow:0 0 0 3px #fff,0 0 50px rgb(124 58 237/.9)}}
+.sana .bot::after{content:'اسأليني';position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;font-size:.7rem;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap;font-family:var(--body)}
+.sana .say{background:#1a1442!important;color:#fff;border-color:rgb(167 139 250/.4)!important}
+.sn-panel{position:fixed;bottom:104px;left:16px;z-index:95;width:min(400px,calc(100vw - 32px));height:min(580px,calc(100vh - 140px));display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:#140f36;border:1px solid rgb(167 139 250/.35);box-shadow:0 0 60px rgb(124 58 237/.45),0 30px 80px rgb(0 0 0/.6);animation:snIn .35s cubic-bezier(.2,1.4,.4,1)}
 @keyframes snIn{from{transform:translateY(30px) scale(.9);opacity:0}}
-.sn-head{background:linear-gradient(120deg,#4c1d95,#7c3aed,#db2777);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
-.sn-head .av{width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.2);display:grid;place-items:center;font-size:1.6rem;animation:floaty 3s ease-in-out infinite}
-.sn-head b{font-family:var(--display);font-size:1.15rem;display:block;line-height:1.2}.sn-head small{opacity:.85;font-size:.78rem}
+.sn-head{background:linear-gradient(120deg,#5b21b6,#a21caf,#db2777);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.sn-head .av{width:46px;height:46px;border-radius:50%;background:rgb(255 255 255/.2);display:grid;place-items:center;font-size:1.7rem;animation:floaty 3s ease-in-out infinite}
+.sn-head b{font-family:var(--display);font-size:1.15rem;display:block;line-height:1.2}.sn-head small{opacity:.88;font-size:.78rem}
 .sn-head .x{margin-inline-start:auto;background:rgb(255 255 255/.18);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.1rem}
-.sn-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#faf7ff,#fff)}
+.sn-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(120% 60% at 50% 0,#251d58,#140f36)}
 .sn-m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:.95rem;line-height:1.75;white-space:pre-wrap;animation:snPop .25s ease-out}
 @keyframes snPop{from{transform:scale(.9);opacity:0}}
-.sn-m.b{align-self:flex-start;background:#fff;border:1px solid #ede7ff;border-bottom-right-radius:6px;box-shadow:0 4px 12px rgb(60 20 140/.06)}
-.sn-m.u{align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-bottom-left-radius:6px}
+.sn-m.b{align-self:flex-start;background:rgb(255 255 255/.08);border:1px solid rgb(167 139 250/.25);color:#f3f0ff;border-bottom-right-radius:6px}
+.sn-m.u{align-self:flex-end;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border-bottom-left-radius:6px;box-shadow:0 6px 18px rgb(236 72 153/.3)}
 .sn-m .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.sn-m .acts button{border:1.5px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;cursor:pointer}
-.sn-m .acts button:hover{background:#7c3aed;color:#fff}
-.sn-m .acts button.ok{background:#d1fae5;border-color:#10b981;color:#065f46}.sn-m .acts button.no{background:#ffe4e6;border-color:#f43f5e;color:#9f1239}
-.sn-typing{align-self:flex-start;background:#fff;border:1px solid #ede7ff;border-radius:18px;padding:12px 16px;display:flex;gap:5px}
+.sn-m .acts button{border:1px solid rgb(167 139 250/.5);background:rgb(167 139 250/.15);color:#ede9fe;border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:600;cursor:pointer}
+.sn-m .acts button:hover{background:#8b5cf6;color:#fff}
+.sn-m .acts button.ok{background:rgb(34 197 94/.3);border-color:#4ade80}.sn-m .acts button.no{background:rgb(244 63 94/.3);border-color:#fb7185}
+.sn-typing{align-self:flex-start;background:rgb(255 255 255/.08);border-radius:18px;padding:12px 16px;display:flex;gap:5px}
 .sn-typing i{width:8px;height:8px;border-radius:50%;background:#a78bfa;animation:dot 1s infinite}.sn-typing i:nth-child(2){animation-delay:.15s}.sn-typing i:nth-child(3){animation-delay:.3s}
-@keyframes dot{50%{transform:translateY(-6px);background:#db2777}}
-.sn-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid #f1ecff;scrollbar-width:none}
-.sn-chips button{flex:none;border:0;background:linear-gradient(135deg,#ede9fe,#fce7f3);color:#5b21b6;border-radius:999px;padding:6px 12px;font-weight:600;font-size:.85rem;cursor:pointer}
-.sn-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #f1ecff}
-.sn-in input{flex:1;border:2px solid #e9e3ff;border-radius:999px;padding:10px 16px;font:inherit;outline:none}.sn-in input:focus{border-color:#a78bfa}
-.sn-in button{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:1.2rem;cursor:pointer}
-.sn-hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:22px;border:0!important;color:#fff;background:linear-gradient(120deg,#312e81,#6d28d9 45%,#be185d)!important;position:relative;overflow:hidden}
-.sn-hero::before{content:'✨';position:absolute;font-size:7rem;opacity:.12;left:10px;top:-20px}
-.sn-hero .big{font-size:3.4rem;animation:floaty 3s ease-in-out infinite}
-.sn-hero h2{color:#fff;font-size:1.45rem}.sn-hero p{opacity:.92}
-.sn-hero .btn{background:#fff!important;color:#6d28d9!important;border:0!important;font-weight:800}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
-.ch-hero .planet{background:none!important;border:0!important;box-shadow:none!important}.ch-hero .planet:hover{transform:none!important}
+@keyframes dot{50%{transform:translateY(-6px);background:#f472b6}}
+.sn-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid rgb(167 139 250/.2);scrollbar-width:none;background:#140f36}
+.sn-chips button{flex:none;border:0;background:linear-gradient(135deg,rgb(139 92 246/.35),rgb(236 72 153/.3));color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:.85rem;cursor:pointer}
+.sn-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgb(167 139 250/.2);background:#140f36}
+.sn-in input{flex:1;border:1px solid rgb(167 139 250/.4);background:rgb(255 255 255/.06);color:#fff;border-radius:999px;padding:10px 16px;font:inherit;outline:none}.sn-in input:focus{border-color:#f472b6}
+.sn-in button{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-size:1.2rem;cursor:pointer}
+.sn-hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:26px;border:0!important;color:#fff;background:linear-gradient(120deg,#1e1b4b,#5b21b6 45%,#9d174d)!important;overflow:hidden;box-shadow:0 0 60px rgb(124 58 237/.4)!important}
+.sn-hero::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgb(244 114 182/.45),transparent 70%);left:-60px;top:-80px;animation:floaty 6s ease-in-out infinite}
+.sn-hero>*{position:relative}
+.sn-hero .big{font-size:3.6rem;animation:floaty 3s ease-in-out infinite;filter:drop-shadow(0 0 20px rgb(255 255 255/.5))}
+.sn-hero h2{color:#fff;font-size:1.5rem}.sn-hero p{opacity:.92}
+.sn-hero .btn{background:#fff!important;color:#6d28d9!important;border:0!important;font-weight:800;box-shadow:0 0 30px rgb(255 255 255/.35)}
+.gate-adm{border:1px solid rgb(244 114 182/.35)!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rvx{opacity:1;transform:none}}
 </style>
 <div id="root" dir="rtl" lang="ar">
 <header class="bar"><div class="bar-in">
@@ -750,7 +806,10 @@ async function initCloud(){
  DB.doc('site/main').onSnapshot(s=>{const d=s.exists?s.data():null;SITE=Object.assign(JSON.parse(JSON.stringify(SITE_DEF)),d||{});if(['home','admin'].includes(curTab))route(true);});
  DB.doc('site/tests').onSnapshot(s=>{TESTS=Object.assign({postOpen:false},s.exists?s.data():{});if(curTab==='tests')route(true);});
  DB.doc('school/main').onSnapshot(s=>{SCHOOL=s.exists?s.data():null;if(curTab==='admin')route(true);});
- DB.doc('standings').onSnapshot(s=>{const d=s.exists?s.data():null;if(d&&Array.isArray(d.rows)){STANDINGS=dedupeStandings(d);if(['home','honor','parent','admin'].includes(curTab))route(true);}});
+ DB.doc('praise').onSnapshot(s=>{STANDINGS.praise=(s.exists&&Array.isArray(s.data()))?s.data():[];if(['home','honor','parent','admin','teacher'].includes(curTab)&&!document.querySelector('.overlay'))route(true);});
+ DB.doc('family').onSnapshot(s=>{STANDINGS.family=(s.exists&&Array.isArray(s.data()))?s.data():[];if(['home','honor','parent','admin'].includes(curTab)&&!document.querySelector('.overlay'))route(true);});
+ if(OWNER)DB.doc('notes').onSnapshot(s=>{NOTES=(s.exists&&Array.isArray(s.data()))?s.data():[];if(curTab==='teacher')renderTeacherBody();});
+ loadBoard();setInterval(()=>{if(document.visibilityState!=='hidden')loadBoard();},60000);
  if(!OWNER){
   DB.doc('students/me/inbox/main').onSnapshot(s=>{const d=s.exists?s.data():null;const items=(d&&Array.isArray(d.items))?d.items:[];const nw=items.filter(m=>m.t>S.readTs);INBOX={items};if(nw.length){const m=nw[nw.length-1];cheer('رسالة من معلمتك: '+(m.s||'💌')+' '+String(m.x||'').slice(0,40),'big');}if(curTab==='home'||curTab==='me')route(true);});
   cloudPull();}
@@ -809,7 +868,7 @@ function viewHome(){const T=teacherP();
   const msgs=(INBOX.items||[]).slice(-3).reverse();
   if(msgs.length){app.append(h('section',{class:'card panel'},h('h3',{html:ic('msg')+' رسائل معلمتك'}),msgs.map(m=>h('div',{class:'fb info'},h('span',{style:'font-size:1.5rem'},m.s||'💌'),h('div',{},m.x,h('span',{class:'x small muted'},fmtT(m.t)))))));S.readTs=Math.max(S.readTs,...msgs.map(m=>m.t));save(true);}}
  
- if(S.name&&!OWNER&&!S.admin)app.append(h('section',{class:'card panel',style:'border:2px solid #229ED9'},h('h3',{},'📤 أرسلي نتيجتك لمعلمتك'),h('p',{class:'small muted'},'بعد كل اختبار اضغطي الزر الأزرق، فتُنسخ نتيجتك ويفتح جروب النتائج، فالصقيها واضغطي «إرسال».'),tgSendBtn(true)));
+ 
  if(!OWNER&&S.name&&S.cls){const P=praiseFor(S.cls,S.name);if(P.length)app.append(h('section',{class:'card panel',style:'background:linear-gradient(135deg,var(--pink-soft),var(--cyan-soft))'},h('h2',{style:'font-size:1.35rem'},'🌟 تحفيز وتعليقات لكِ'),P.slice(-5).reverse().map(x=>{const A=whoOf(x);return h('div',{class:'fb info'},h('span',{style:'font-size:1.6rem'},x.e||'👏'),h('div',{},h('b',{},A[1]+' '+A[0]),x.x?h('span',{class:'x'},x.x):null,h('span',{class:'x small muted'},fmtT(x.t))));})));}
  {const cr=classRaceSec();if(cr)app.append(cr);}{const ss=standingsSec(5);if(ss)app.append(ss);}
  if(OWNER&&!S.admin)app.append(teacherHomeCard());
@@ -1103,7 +1162,7 @@ function heatTd(v){return h('td',{class:'h '+(v==null?'h0':v>=90?'h4':v>=75?'h3'
 function viewHonor(){app.append(h('div',{class:'sec-h'},h('div',{},h('div',{class:'eyebrow'},'أوسمة تمنحها المعلمة للطالبات المبدعات'),h('h2',{},'لوحة الشرف 🏆')),OWNER?h('button',{class:'btn gold',html:'🏅 امنحي وساماً',onclick:()=>location.hash='honors'}):null));
  {const cr=classRaceSec();if(cr)app.append(cr);}{const ss=standingsSec(0);if(ss)app.append(ss);}
  medalBoard();
- const B=BOARD;if(!B||!B.top||!B.top.length){if(HONORS.length)return;app.append(h('section',{class:'card panel'},h('p',{},'لم تُنشر لوحة الشرف بعد… قد يكون اسمك أول اسم فيها! 🚀'),h('button',{class:'btn pri',style:'align-self:flex-start',onclick:()=>location.hash='map'},'ابدئي اختباراً')));return;}
+ const B=BOARD;if(!B||!B.top||!B.top.length){if(HONORS.length||(STANDINGS&&STANDINGS.rows&&STANDINGS.rows.length))return;app.append(h('section',{class:'card panel'},h('p',{},'لم تُنشر لوحة الشرف بعد… قد يكون اسمك أول اسم فيها! 🚀'),h('button',{class:'btn pri',style:'align-self:flex-start',onclick:()=>location.hash='map'},'ابدئي اختباراً')));return;}
  const t=(()=>{const seen=new Set();return B.top.filter(x=>{const k=normCls(x.c)+'|'+norm(x.n);if(seen.has(k))return false;seen.add(k);return true;});})();const pod=[t[1],t[0],t[2]];const cls=['p2','p1','p3'];const em=['🥈','🥇','🥉'];
  app.append(h('section',{class:'card panel'},h('div',{class:'eyebrow'},B.cls?'الشعبة '+B.cls:'كل الشعب'),h('div',{class:'podium'},pod.map((x,i)=>x?h('div',{class:'pod '+cls[i]},h('span',{class:'e'},em[i]),h('b',{},x.n),h('span',{class:'small'},'الشعبة '+x.c),h('span',{},x.v+'%')):h('div',{}))),
   t.length>3?h('ol',{start:4},t.slice(3).map(x=>h('li',{},x.n+' — '+x.c+' · '+x.v+'%'))):null,h('p',{class:'small muted'},'آخر تحديث '+fmtT(B.u))));
@@ -1186,7 +1245,7 @@ function renderTeacherBody(){const body=document.getElementById('tbody');if(!bod
  const rosterN=present.filter(r=>r._roster).length+absent.length;const totalN=rosterN||present.length;
  const vals=[...ms.values()];const avg=vals.length?Math.round(vals.reduce((a,m)=>a+m.ach,0)/vals.length):0;const sup=vals.filter(m=>m.status[0]==='تحتاج دعماً').length;
  const today=present.filter(r=>dayKey(r.l)===dayKey()).length;const online=present.filter(r=>Date.now()-(r.l||0)<3*60000).length;
- body.append(h('section',{class:'card panel',style:'border:2px solid var(--gold);flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px'},h('div',{style:'flex:1;min-width:220px'},h('b',{},'🏁 ترتيب الطالبات وصفحتا ولي الأمر والإدارة'),h('p',{class:'small muted'},'بعد إضافة نتائج تليجرام اضغطي الزر لتظهر للطالبات والإدارة وأولياء الأمور.')),h('button',{class:'btn gold lg',onclick:()=>publishStandings()},'انشري الترتيب للطالبات 🏁')));
+ 
  {const ss=standingsSec(10,'🏅 الترتيب — حفّزي وعلّقي بجانب الاسم');if(ss)body.append(ss);}
  body.append(h('div',{class:'stats'},statBox('users','طالبات الكشف',totalN,'var(--pri)'),statBox('login','دخلن المنصة',present.length+' ('+pct(present.length,totalN)+'%)','var(--cyan)'),statBox('clock','لم يدخلن بعد',absent.length,'var(--gold)'),statBox('target','متوسط الإنجاز',avg+'%','var(--ok)'),statBox('alert','يحتجن دعماً',sup,'var(--bad)'),statBox('bolt','نشطات اليوم',today+(online?' · 🟢 '+online+' الآن':''),'var(--pink)')));
  if(!present.length&&!absent.length){body.append(h('section',{class:'card panel'},h('h3',{},'لا توجد بيانات بعد'),h('p',{class:'muted'},'عندما تدخل الطالبات ويختبرن ستظهر نتائجهن هنا تلقائياً. الطالبات اللواتي لا يملكن صلاحية الحفظ يرسلن «رمز الإنجاز» فتلصقينه في الأسفل.')),importBox(),rosterBox(classes));return;}
@@ -1500,10 +1559,10 @@ function praiseModal(r){let em='👏',ph=ADM_PHRASES[0];const ov=h('div',{class:
  const ems=h('div',{class:'row'},[['👏','أحسنتِ'],['⭐','نجمة'],['🏆','بطلة'],['💐','تهنئة'],['❤️','فخورة بكِ'],['🚀','استمري']].map(([e,t])=>{const b=h('button',{class:'btn sm'+(e===em?' pri':''),onclick:()=>{em=e;[...ems.children].forEach(x=>x.classList.remove('pri'));b.classList.add('pri');}},e+' '+t);return b;}));
  const phs=h('div',{style:'display:flex;flex-direction:column;gap:6px'},ADM_PHRASES.map((t,i)=>{const b=h('button',{class:'btn',style:'justify-content:flex-start;text-align:right;white-space:normal'+(i===0?';background:var(--ok-soft);border-color:var(--ok)':''),onclick:()=>{ph=t;[...phs.children].forEach(x=>{x.style.background='';x.style.borderColor='';});b.style.background='var(--ok-soft)';b.style.borderColor='var(--ok)';}},t);return b;}));
  const own=mine?h('textarea',{placeholder:'أو اكتبي تعليقك الخاص (اختياري)…',style:'min-height:70px'}):null;
- const send=h('a',{class:'btn lg',href:'#',target:'_blank',rel:'noopener',style:'background:#229ED9;border-color:#229ED9;color:#fff;justify-content:center',html:ic('send')+(mine?'انشري التحفيز في المنصة':'أرسلي التحفيز ✈️')});
+ const send=h('a',{class:'btn lg',href:'#',target:'_blank',rel:'noopener',style:'background:#229ED9;border-color:#229ED9;color:#fff;justify-content:center',html:ic('send')+'أرسلي التحفيز 🌟'});
  send.onclick=e=>{if(!praiseSend(r,em,(own&&own.value.trim())||ph,send))e.preventDefault();setTimeout(()=>ov.remove(),600);};
  ov.append(h('div',{class:'card modal',style:'max-width:560px'},h('div',{class:'row',style:'justify-content:space-between'},h('div',{},h('div',{class:'eyebrow'},A[2]+' '+A[1]+' '+A[0]),h('h2',{},'🌟 '+r.n),h('span',{class:'chip'},'الشعبة '+r.c+' · الإنجاز '+r.o+'%')),h('button',{class:'btn sm soft','aria-label':'إغلاق',onclick:()=>ov.remove()},'✕')),
-  h('b',{},'١) اختاري الملصق'),ems,h('b',{},'٢) اختاري عبارة التحفيز'),phs,own,h('b',{},'٣) أرسلي'),send,h('p',{class:'muted small'},mine?'يظهر التحفيز فوراً بجانب اسم الطالبة في الترتيب وفي صفحتها.':'يصل التحفيز لجروب النتائج في تليجرام باسمكِ فتراه الطالبة وزميلاتها فوراً.')));document.getElementById('root').append(ov);}
+  h('b',{},'١) اختاري الملصق'),ems,h('b',{},'٢) اختاري عبارة التحفيز'),phs,own,h('b',{},'٣) أرسلي'),send,h('p',{class:'muted small'},mine?'يظهر التحفيز فوراً بجانب اسم الطالبة في الترتيب وفي صفحتها.':'يظهر التحفيز فوراً بجانب اسم الطالبة وفي صفحتها.')));document.getElementById('root').append(ov);}
 function praiseBtns(r){const like=h('a',{class:'btn sm',href:'#',target:'_blank',rel:'noopener',title:'إعجاب',style:'background:var(--pink-soft);border-color:var(--pink)'},'❤️');like.onclick=e=>{if(!praiseSend(r,'❤️','أعجبني تميّزك يا بطلة ❤️',like))e.preventDefault();};
  return h('div',{class:'row',style:'gap:6px;flex-wrap:nowrap'},like,h('button',{class:'btn sm',style:'background:var(--gold-soft);border-color:var(--gold)',onclick:()=>praiseModal(r)},'🌟 تحفيز'));}
 
@@ -1513,7 +1572,7 @@ function standingsSec(limit,title){const D=STANDINGS;if(!D||!Array.isArray(D.row
  const classes=[...new Set(D.rows.map(r=>r.c))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
  const rows=D.rows.filter(r=>!sCls||r.c===sCls);const me=S.name&&S.cls?D.rows.find(r=>normCls(r.c)===normCls(S.cls)&&norm(r.n)===norm(S.name)):null;
  const shown=limit?rows.slice(0,limit):rows;const med=i=>i<3?['🥇','🥈','🥉'][i]:String(i+1);const myIdx=me?rows.indexOf(me):-1;const can=S.admin||OWNER;
- return h('section',{class:'card panel'},h('div',{class:'sec-h'},h('div',{},h('h2',{style:'font-size:1.4rem'},title||'🏁 ترتيب الطالبات'),h('p',{class:'muted small'},'تحدّثه المعلمة · آخر تحديث '+fmtT(D.u))),limit&&rows.length>limit?h('button',{class:'btn sm soft',onclick:()=>location.hash='honor'},'الترتيب كاملاً'):null),
+ return h('section',{class:'card panel'},h('div',{class:'sec-h'},h('div',{},h('h2',{style:'font-size:1.4rem'},title||'🏁 ترتيب الطالبات'),h('p',{class:'muted small'},'يتحدّث تلقائياً · آخر تحديث '+fmtT(D.u))),limit&&rows.length>limit?h('button',{class:'btn sm soft',onclick:()=>location.hash='honor'},'الترتيب كاملاً'):null),
   h('div',{class:'row'},[['','كل الشعب']].concat(classes.map(c=>[c,'الشعبة '+c])).map(([k,t])=>h('button',{class:'btn sm'+(sCls===k?' pri':''),onclick:()=>{sCls=k;route(true);}},t))),
   me&&myIdx>=0?h('div',{class:'fb ok',html:ic('star')+'<div>ترتيبك: <b>'+(myIdx+1)+'</b> من '+rows.length+'<span class="x">'+(myIdx===0?'أنتِ في القمة! حافظي عليها 👑':'باقي '+Math.max(1,rows[myIdx-1].o-me.o)+'% لتتقدمي مركزاً 🚀')+'</span></div>'}):null,
   h('div',{style:'display:flex;flex-direction:column;gap:8px'},shown.map((r,i)=>h('div',{style:'display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:'+(r===me?'var(--gold-soft)':i<3?'color-mix(in srgb,var(--gold) 10%,var(--surface))':'var(--surface-2)')},
@@ -1531,11 +1590,11 @@ function msgThread(w){const A=ADMINS[w];const all=(S.myNotes||[]).filter(x=>x.w=
  const box=h('div',{hidden:true,style:'display:flex;flex-direction:column;gap:8px'});const ta=h('textarea',{placeholder:'اكتبي رسالتك للمعلمة…',style:'min-height:90px'});
  const AQ=['شكراً لجهودك المميزة يا أستاذة مديحة 🌷','نتائج طالباتك تسعدنا، بارك الله فيكِ 🏆','منصتك التفاعلية إبداع يُحتذى به ✨','نفخر بكِ وبعطائك المستمر ❤️','استمري في التميز، أنتِ قدوة 🌟','جزاكِ الله خيراً على اهتمامك بالطالبات 🤲'];
  const qb=h('div',{style:'display:flex;flex-direction:column;gap:6px'},AQ.map(q=>{const b=h('button',{class:'btn',style:'justify-content:flex-start;text-align:right;white-space:normal',onclick:()=>{ta.value=q;[...qb.children].forEach(x=>{x.style.background='';x.style.borderColor='';});b.style.background='var(--ok-soft)';b.style.borderColor='var(--ok)';}},q);return b;}));
- const send=h('a',{class:'btn lg',href:'#',target:'_blank',rel:'noopener',style:'background:#229ED9;border-color:#229ED9;color:#fff;align-self:flex-start',html:ic('send')+'أرسلي للمعلمة ✈️'});
+ const send=h('a',{class:'btn lg',href:'#',target:'_blank',rel:'noopener',style:'background:#229ED9;border-color:#229ED9;color:#fff;align-self:flex-start',html:ic('send')+'أرسلي للمعلمة 💌'});
  send.onclick=e=>{const x=ta.value.trim();if(!x){e.preventDefault();toast('اختاري عبارة أو اكتبي الرسالة');return;}const o={w,x:x.slice(0,800),t:Date.now()};S.myNotes=(S.myNotes||[]).concat([o]).slice(-50);save();
   tgShare(send,'💌 رسالة من '+A[1]+' '+A[0]+' إلى '+TEACHER_NAME+' («تحصيلي مستقبلي»):\n\n'+o.x);setTimeout(()=>{cheer('اختاري محادثة المعلمة ثم «إرسال» 💙','big');route(true);},500);};
  const plus=h('button',{class:'btn','aria-label':'رسالة جديدة',style:'width:52px;height:52px;border-radius:50%;padding:0;font-size:1.9rem;line-height:1;background:var(--pink);border-color:var(--pink);color:#fff;justify-content:center',onclick:()=>{box.hidden=!box.hidden;}},'＋');
- box.append(h('b',{},'اختاري عبارة جاهزة، أو اكتبي رسالتك:'),qb,ta,send,h('p',{class:'muted small'},'تُفتح تليجرام: اختاري محادثة المعلمة واضغطي «إرسال». تصل للمعلمة مباشرة، وتبقى رسائلك هنا بالترتيب.'));
+ box.append(h('b',{},'اختاري عبارة جاهزة، أو اكتبي رسالتك:'),qb,ta,send,h('p',{class:'muted small'},'تصل رسالتك للمعلمة داخل الموقع مباشرة، وتبقى رسائلك هنا بالترتيب.'));
  return h('section',{class:'card panel',style:'border:2px solid var(--pink)'},h('div',{style:'display:flex;align-items:center;justify-content:space-between;gap:10px'},h('div',{},h('h2',{style:'font-size:1.35rem'},'💌 رسائلي للمعلمة'),h('p',{class:'muted small'},'رسائل تحفيز وتعليقات للمعلمة '+TEACHER_NAME)),plus),list,box);}
 function viewAdmin(){const me=S.admin&&ADMINS[S.adminWho]?ADMINS[S.adminWho]:null;
  if(!me&&!OWNER){app.append(h('section',{class:'card panel'},h('h2',{},'🏫 صفحة الإدارة'),h('p',{class:'muted'},'اختاري صفحتك:'),ADMINS.map((a,i)=>h('button',{class:'btn lg',style:'justify-content:flex-start;background:'+ADM_COL[i]+';border-color:transparent;color:#fff',onclick:()=>{S.admin=true;S.adminWho=i;save();location.hash='admin/'+i;}},a[2]+' '+a[1]+' — '+a[0]))));return;}
@@ -1576,7 +1635,7 @@ function parentRace(limit,meC,meN){const all=parentScores(prPeriod);const anyEve
  const L=all.filter(r=>!prCls||r.c===prCls);const shown=limit?L.slice(0,limit):L;const med=i=>i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1);
  const me=meC&&meN?L.find(r=>r.c===normCls(meC)&&norm(r.n)===norm(meN)):null;const mi=me?L.indexOf(me):-1;
  const sec=h('section',{class:'card panel',id:'parentRace',style:'border:2px solid var(--gold)'},
-  h('div',{class:'sec-h'},h('div',{},h('h2',{style:'font-size:1.45rem'},'🏆 سباق أولياء الأمور'),h('p',{class:'muted small'},'الأسر الأكثر تفاعلاً مع بناتها · تحدّثه المعلمة'+(STANDINGS&&STANDINGS.u?' · آخر تحديث '+fmtT(STANDINGS.u):''))),
+  h('div',{class:'sec-h'},h('div',{},h('h2',{style:'font-size:1.45rem'},'🏆 سباق أولياء الأمور'),h('p',{class:'muted small'},'الأسر الأكثر تفاعلاً مع بناتها · يتحدّث تلقائياً'+(STANDINGS&&STANDINGS.u?' · آخر تحديث '+fmtT(STANDINGS.u):''))),
    h('div',{class:'pr-seg'},[['m','هذا الشهر'],['a','كل الفصل']].map(([k,t])=>h('button',{'aria-pressed':String(prPeriod===k),onclick:()=>{prPeriod=k;route(true);}},t)))),
   h('div',{class:'pr-how'},h('span',{},'💌 تشجيع ابنتكم +'+PR_PTS.s+' (مرة يومياً)'),h('span',{},'💐 رسالة للمعلمة +'+PR_PTS.m+' (مرة يومياً)'),h('span',{},'✅ تحدي الأسرة الأسبوعي +'+PR_PTS.w+' لكل مهمة')));
  if(classes.length>1)sec.append(h('div',{class:'pr-seg'},[['','كل الشعب']].concat(classes.map(c=>[c,'الشعبة '+c])).map(([k,t])=>h('button',{'aria-pressed':String(prCls===k),onclick:()=>{prCls=k;route(true);}},t))));
@@ -1629,21 +1688,20 @@ function parentMsgBox(n,c){const first=n.split(' ')[0];let who=S.pWho||'';
   rk?h('div',{class:'pr-me'},h('span',{class:'md'},rk.i<3?['🥇','🥈','🥉'][rk.i]:'🏅'),h('div',{},'أسرتكم في المركز '+(rk.i+1)+' هذا الشهر بـ '+rk.r.p+' نقطة')):h('p',{class:'muted small'},'كل رسالة ترسلونها تمنحكم نقاطاً، وتظهر الأسر الأكثر تفاعلاً في لوحة السباق.'),
   h('h3',{},'من يرسل؟'),whoRow,
   h('hr',{style:'border:0;border-top:1px solid var(--line);margin:8px 0'}),
-  h('h2',{style:'font-size:1.3rem'},'💌 رسالة لابنتكم '+first+' (+'+PR_PTS.s+')'),h('p',{class:'muted small'},'اختاروا عبارة جاهزة وأرسلوها لجروب أولياء الأمور، فتظهر لابنتكم في صفحتها الرئيسية في الموقع.'),toS.el,
+  h('h2',{style:'font-size:1.3rem'},'💌 رسالة لابنتكم '+first+' (+'+PR_PTS.s+')'),h('p',{class:'muted small'},'اختاروا عبارة جاهزة وأرسلوها، فتظهر لابنتكم في صفحتها الرئيسية في الموقع.'),toS.el,
   famShare('أرسلوها لابنتكم ✈️',()=>{if(needWho())return null;const x=toS.get();return '💌 من '+from()+' إلى '+first+':\n'+x+famCode({n,c,t:Date.now(),k:'s',s:x,r:who});},hint),
   h('hr',{style:'border:0;border-top:1px solid var(--line);margin:8px 0'}),
   h('h2',{style:'font-size:1.3rem'},'✅ تحدي الأسرة لهذا الأسبوع (+'+PR_PTS.w+' لكل مهمة)'),h('p',{class:'muted small'},'اختاروا ما أنجزتموه مع ابنتكم هذا الأسبوع ثم أرسلوه. يتجدد التحدي كل أسبوع.'),tasks,wBtn,
   h('hr',{style:'border:0;border-top:1px solid var(--line);margin:8px 0'}),
-  h('h2',{style:'font-size:1.3rem'},'💐 رسالة للمعلمة (+'+PR_PTS.m+')'),h('p',{class:'muted small'},'تصل للمعلمة '+TEACHER_NAME+' عبر جروب أولياء الأمور.'),toT.el,
-  famShare('أرسلوها للمعلمة ✈️',()=>{if(needWho())return null;const x=toT.get();return '💐 من '+from()+' إلى المعلمة '+TEACHER_NAME+':\n'+x+famCode({n,c,t:Date.now(),k:'m',m:x,r:who});},hint),
-  h('a',{class:'btn sm',href:'https://t.me/'+TG_PARENTS,target:'_blank',rel:'noopener',style:'align-self:flex-start'},'لم تنضموا لجروب أولياء الأمور بعد؟ انضموا من هنا'));}
+  h('h2',{style:'font-size:1.3rem'},'💐 رسالة للمعلمة (+'+PR_PTS.m+')'),h('p',{class:'muted small'},'تصل للمعلمة '+TEACHER_NAME+' داخل الموقع.'),toT.el,
+  famShare('أرسلوها للمعلمة ✈️',()=>{if(needWho())return null;const x=toT.get();return '💐 من '+from()+' إلى المعلمة '+TEACHER_NAME+':\n'+x+famCode({n,c,t:Date.now(),k:'m',m:x,r:who});},hint));}
 
 /* ===================== START ===================== */
 /* --- parents' race placements --- */
 {const _vp=viewParent;viewParent=function(){_vp();const last=app.lastElementChild;const pr=parentRace(10,S.pCls,S.pName);if(last)app.insertBefore(pr,last);else app.append(pr);};}
 {const _vh=viewHonor;viewHonor=function(){_vh();app.append(parentRace(10));};}
 {const _va=viewAdmin;viewAdmin=function(){_va();if(S.admin||OWNER)app.append(parentRace(0));};}
-{const _vt=renderTeacherBody;renderTeacherBody=function(){_vt();const b=document.getElementById('tbody');if(b){const y=scrollY;b.append(h('section',{class:'card panel',style:'padding:12px 18px'},h('p',{class:'small muted'},'رسائل أولياء الأمور تصل لجروب أولياء الأمور. مرة في الأسبوع: افتحي الجروب، اضغطي مطولاً على أول رسالة ثم المسي بقية الرسائل، اضغطي «نسخ» والصقيها كلها مرة واحدة في خانة أولياء الأمور ثم «أضيفي»، فتُحسب نقاط الأسر ويُحدَّث السباق تلقائياً.')),parentRace(0));scrollTo({top:y});}};}
+{const _vt=renderTeacherBody;renderTeacherBody=function(){_vt();const b=document.getElementById('tbody');if(b){const y=scrollY;b.append(parentRace(0));scrollTo({top:y});}};}
 {const _vho=viewHome;viewHome=function(){_vho();const ref=app.children[2]||null;const L=parentScores('m');
  app.insertBefore(h('section',{class:'card panel',style:'border:2px solid var(--gold);background:linear-gradient(135deg,var(--surface),var(--gold-soft))'},h('div',{class:'sec-h'},h('div',{},h('h2',{style:'font-size:1.4rem'},'🌟 نجوم أولياء الأمور هذا الشهر'),h('p',{class:'muted small'},'شكراً لأولياء الأمور الأكثر تفاعلاً وتشجيعاً لبناتهم 💛')),h('button',{class:'btn sm gold',onclick:()=>{location.hash='parent';}},'السباق كاملاً ←')),prCards(L)),ref);
  if(OWNER||S.admin||!S.name||!S.cls)return;{const F=famFor(S.cls,S.name).filter(x=>x.s);if(F.length)app.insertBefore(h('section',{class:'card panel',style:'background:linear-gradient(135deg,var(--gold-soft),var(--pink-soft));border:0'},h('h2',{style:'font-size:1.35rem'},'💌 رسالة من أهلكِ'),F.slice(-3).reverse().map(x=>h('div',{class:'fb info'},h('span',{style:'font-size:1.6rem'},'❤️'),h('div',{},h('b',{},x.s),h('span',{class:'x small muted'},fmtT(x.t)))))),ref);}const rk=myFamRank(S.cls,S.name,'m');
@@ -1655,11 +1713,17 @@ function parentMsgBox(n,c){const first=n.split(' ')[0];let who=S.pWho||'';
 
 try{if(/^#import=/.test(location.hash||''))history.replaceState(null,'',location.pathname+'#home');}catch(e){}
 loadEX();/* ===================== SANA SMART ASSISTANT (offline, from the book) ===================== */
-try{document.documentElement.dataset.theme='light';}catch(e){}
+try{document.documentElement.dataset.theme='dark';}catch(e){}
+/* reveal-on-scroll + count-up + hero decorations */
+const RV_IO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');RV_IO.unobserve(e.target);countUp(e.target);}}),{threshold:.08}):null;
+function countUp(root){root.querySelectorAll&&root.querySelectorAll('.stat b').forEach(b=>{const m=String(b.textContent).match(/^(\d+)(.*)$/);if(!m||b.dataset.cu)return;b.dataset.cu=1;const to=+m[1],suf=m[2];if(!to)return;const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/900);b.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(st);};requestAnimationFrame(st);});}
+function decorate(){const kids=[...app.children];kids.forEach((el,i)=>{if(el.classList.contains('rvx'))return;if(!RV_IO||i<2){countUp(el);return;}el.classList.add('rvx');RV_IO.observe(el);});
+ document.querySelectorAll('.hero').forEach(hr=>{if(hr.dataset.dec)return;hr.dataset.dec=1;['🧬','🔬','🦠','🍄','🪸','🦋'].forEach((e,i)=>{const s=document.createElement('span');s.className='hero-float';s.textContent=e;s.style.cssText='top:'+(10+((i*37)%75))+'%;left:'+(6+((i*29)%85))+'%;animation-delay:'+(-i*2)+'s';hr.append(s);});});}
+new MutationObserver(()=>{clearTimeout(decorate.t);decorate.t=setTimeout(decorate,20);}).observe(app,{childList:true});
 (function(){const c=document.createElement('canvas');c.id='stars';document.body.prepend(c);const x=c.getContext('2d');let W,H,P=[];
- const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(70,Math.round(W*H/22000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,v:Math.random()*.3+.08,a:Math.random()*6,c:['#a78bfa','#f472b6','#fbbf24','#67e8f9'][Math.floor(Math.random()*4)]}));};rs();addEventListener('resize',rs);
+ const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(160,Math.round(W*H/9000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,v:Math.random()*.25+.04,a:Math.random()*6,c:['#ffffff','#ffffff','#c4b5fd','#f9a8d4','#fde68a','#99f6e4'][Math.floor(Math.random()*6)]}));};rs();addEventListener('resize',rs);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- (function t(){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.a+=.03;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}x.globalAlpha=.35+.35*Math.sin(p.a);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}requestAnimationFrame(t);})();})();
+ (function t(){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.a+=.03;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}x.globalAlpha=.45+.45*Math.sin(p.a);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}requestAnimationFrame(t);})();})();
 const SN_STOP=new Set('ما ماهو ماهي هو هي في من على عن الى إلى اشرحي اشرح لي ايش وش كيف لماذا ليش هل او أو و يا سنا سَنا عرفي عرف تعريف معنى ممكن ابي ابغى اريد أريد الذي التي يعني شنو مين متى اين وين كم بين الفرق مع عند كل هذا هذه ذلك تلك فيه فيها انا أنا انتي أنتِ'.split(' ').map(w=>norm(w)));
 const snStem=w=>{w=norm(w).replace(/[^ء-يa-z0-9]/gi,'');if(w.length>4&&w.startsWith('ال'))w=w.slice(2);if(w.length>4&&/^(وال|بال|فال|كال|لل)/.test(w))w=w.slice(w.startsWith('لل')?2:3);if(w.length>4&&/(ات|ين|ون|ية|يه)$/.test(w))w=w.slice(0,-2);if(w.length>3&&/[هة]$/.test(w))w=w.slice(0,-1);return w;};
 const snTok=s=>norm(s).split(/[\s،,.؟?!:؛()«»"'\/\-]+/).filter(w=>w&&!SN_STOP.has(w)).map(snStem).filter(w=>w.length>=3);
@@ -1718,6 +1782,33 @@ function snCmd(k){
 document.getElementById('bot').onclick=()=>{if(curTab==='exam'&&HINT_NOW&&!SN_OPEN){HINT_NOW();return;}snToggle();};
 function snHeroCard(){return h('section',{class:'card sn-hero'},h('span',{class:'big'},'🤖'),h('div',{style:'flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px'},h('h2',{},'سَنا — مساعدتك الذكية ✨'),h('p',{},'اسأليها عن أي مصطلح في أحياء ١، تختبرك بأسئلة سريعة، تعرّفك بمستواك، وتسوي لك خطة مذاكرة يومية.')),h('button',{class:'btn lg',onclick:()=>{if(!SN_OPEN)snToggle();}},'💬 اسألي سَنا'));}
 {const _vh=viewHome;viewHome=function(){_vh();try{const ref=app.children[2]||null;app.insertBefore(snHeroCard(),ref);}catch(e){}};}
+/* ===================== NO TELEGRAM: everything inside the site ===================== */
+if(S.name&&S.cls&&!S.joined){S.joined=true;S.joinClicked=true;}
+{const _sm=setMe;setMe=function(n,c){S.joined=true;S.joinClicked=true;_sm(n,c);};}
+STANDINGS=STANDINGS||{rows:[],roster:{}};STANDINGS.praise=STANDINGS.praise||[];STANDINGS.family=STANDINGS.family||[];STANDINGS.rows=STANDINGS.rows||[];
+let NOTES=[];
+async function pushItem(key,item){try{await sbRpc('tah_push',{key,item});const L=STANDINGS[key==='notes'?'_n':key];if(key==='notes')NOTES=NOTES.concat([item]);else STANDINGS[key]=(STANDINGS[key]||[]).concat([item]);return true;}catch(e){toast('تعذر الإرسال، تأكدي من الإنترنت');return false;}}
+function noNav(a){if(a&&a.tagName==='A'){a.removeAttribute('target');a.setAttribute('href','javascript:void(0)');}}
+tgSendBtn=function(){return null;};
+liveStateEl=function(){return h('div',{id:'liveState',class:'fb ok',html:ic('check')+'<div><b>إنجازك يُحفظ ويصل لمعلمتك تلقائياً ✨</b><span class="x">مع درجات كل فصل وأوقات دخولك.</span></div>'});};
+shareCard=function(){return h('section',{class:'card panel'},h('h3',{html:ic('send')+' إنجازي محفوظ'}),liveStateEl(),h('button',{class:'btn soft sm',style:'align-self:flex-start',html:ic('download')+'حمّلي تقريري',onclick:()=>downloadReport(record(),'تقرير '+S.name)}));};
+waBtn=function(label,text,extra){return h('button',{class:'btn soft '+(extra||''),html:ic('copy')+'نسخ الرسالة',onclick:()=>copyText(text)});};
+tgShare=function(a,text){noNav(a);pushItem('notes',{t:Date.now(),w:S.adminWho,x:String(text).slice(0,900)}).then(ok=>ok&&cheer('وصلت رسالتك للمعلمة 💌','big'));};
+praiseSend=function(r,em,txt,el){noNav(el);const o={n:r.n,c:r.c,w:myWho(),e:em||'❤️',x:(txt||'').slice(0,200),t:Date.now()};pushItem('praise',o).then(ok=>{if(ok){cheer('وصل التحفيز للطالبة '+String(r.n).split(' ')[0]+' 🌟','big');confetti();route(true);}});return false;};
+addPraise=function(r,em,txt){return praiseSend(r,em,txt,null);};
+famShare=function(label,mk){const b=h('button',{class:'btn lg',style:'background:linear-gradient(135deg,#7c3aed,#db2777);border:0;color:#fff;justify-content:center',html:ic('send')+label.replace(/✈️/g,'💌')});
+ b.onclick=async()=>{const t=mk();if(!t)return;const code=(t.match(FM_RE)||[])[0];const o=code?decFam(code):null;if(!o)return;b.disabled=true;const ok=await pushItem('family',o);b.disabled=false;if(ok){cheer('وصلت رسالتكم 💌 وانحسبت نقاطكم في السباق','big');confetti();setTimeout(()=>route(true),900);}};return b;};
+importBox=function(){return null;};
+publishStandings=async function(){await loadBoard();toast('الترتيب يتحدّث تلقائياً ✓');};
+async function loadBoard(){try{const L=(await sbRpc('tah_board'))||[];STANDINGS.rows=dedupeStandings({rows:L.filter(r=>r&&r.n&&r.c).map(r=>({n:r.n,c:normCls(r.c),o:Math.round(+r.o||0),p:+r.p||0,d:+r.d||0,b:(r.b||[]).map(v=>v==null?null:+v),l:+r.l||0}))}).rows;STANDINGS.u=Date.now();
+ if(['home','honor','parent','admin'].includes(curTab)&&!document.querySelector('.overlay,textarea:focus,input:focus'))route(true);}catch(e){}}
+viewGate=function(){const s1=!!(S.name&&S.cls);
+ app.append(h('section',{class:'card hero',style:'grid-template-columns:1fr'},h('div',{},h('div',{class:'eyebrow'},'أحياء 1 · الصف الأول الثانوي'),h('h1',{},'تحصيلي مستقبلي 🚀'),h('p',{class:'sub'},'رحلتك نحو التفوق في التحصيلي تبدأ من هنا ✨'))));
+ app.append(h('section',{class:'card start'},h('h2',{},'🎓 أنتِ طالبة؟ اختاري شعبتك واسمك وابدئي'),idBlock()));
+ app.append(h('section',{class:'card panel gate-adm'},h('div',{class:'row',style:'gap:14px'},h('span',{style:'font-size:2.4rem'},'🏫'),h('div',{style:'flex:1;min-width:200px'},h('h2',{style:'font-size:1.3rem'},'إدارة المدرسة؟'),h('p',{class:'muted'},'اطّلعي على نتائج الطالبات وحفّزي المتصدرات بعبارات جاهزة، بلا تسجيل.'))),
+  h('div',{class:'grid g3'},ADMINS.map((a,i)=>h('button',{class:'btn lg',style:'justify-content:flex-start;background:'+ADM_COL[i]+';border:0;color:#fff',onclick:()=>{S.admin=true;S.adminWho=i;save();location.hash='admin/'+i;}},a[2]+' '+a[1]+' — '+a[0])))));};
+{const _rtb=renderTeacherBody;renderTeacherBody=function(){_rtb();const b=document.getElementById('tbody');if(!b)return;const y=scrollY;const L=NOTES.slice(-12).reverse();
+ b.prepend(h('section',{class:'card panel',style:'border:2px solid var(--pink)'},h('h3',{},'💌 رسائل الإدارة لكِ'+(L.length?' ('+NOTES.length+')':'')),L.length?L.map(x=>{const A=ADMINS[x.w]||ADMINS[0];return h('div',{class:'fb info'},h('span',{style:'font-size:1.5rem'},A[2]),h('div',{},h('b',{},A[1]+' '+A[0]),h('span',{class:'x',style:'white-space:pre-wrap'},String(x.x).replace(/^💌[^\n]*\n\n/,'')),h('span',{class:'x small muted'},fmtT(x.t))));}):h('p',{class:'muted small'},'لا توجد رسائل بعد. عندما تكتب لكِ المديرة أو الوكيلات تظهر رسائلهن هنا.')));scrollTo({top:y});};}
 
 renderXP();renderSnd();route();save();initCloud();checkBadges();
 </script>
