@@ -60,10 +60,8 @@ textarea{min-height:90px;resize:vertical}
 
  <div class="card">
   <h2>أولاً: مشاركتك</h2>
-  <div class="q" id="qOpp"><b>١. في أي الفرص التطوعية شاركتِ؟ (اختاري كل ما ينطبق)</b><div class="chips" id="opps"></div>
-   <input type="text" id="oppOther" class="hide" placeholder="اكتبي الفرصة الأخرى" maxlength="120" style="margin-top:8px"></div>
-  <div class="q" id="qHrs"><b>٢. كم ساعة تطوعية تقريباً أنجزتِ حتى الآن؟</b><div class="chips" id="hrs"></div></div>
-  <div class="q" id="qRole"><b>٣. ما الدور الذي قمتِ به غالباً؟</b><div class="chips" id="roles"></div></div>
+  <div class="q" id="qHrs"><b>١. كم ساعة تطوعية تقريباً أنجزتِ حتى الآن؟</b><div class="chips" id="hrs"></div></div>
+  <div class="q" id="qRole"><b>٢. ما الدور الذي قمتِ به غالباً؟</b><div class="chips" id="roles"></div></div>
  </div>
 
  <div class="card"><h2>ثانياً: أثر التطوع عليكِ</h2><p class="sub" style="margin:0 0 6px">اختاري مدى موافقتك على كل عبارة.</p><div id="likert"></div></div>
@@ -91,7 +89,6 @@ function rpc(fn,body){return fetch(SB+fn,{method:'POST',headers:{apikey:KEY,Auth
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function AR(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
-var OPPS=['سفيرات البيئة','اليوم العالمي للسكري','التوعية بسرطان الثدي','اليوم العالمي للتسامح','اليوم الوطني','يوم المعلم','أسبوع الفضاء العالمي','ثواني تصنع الفرق (الإسعافات الأولية)','فرص من منصة العمل التطوعي','أخرى'];
 var HRS=['أقل من ١٠ ساعات','من ١٠ إلى ١٩','من ٢٠ إلى ٣٩','٤٠ ساعة فأكثر'];
 var ROLES=['التنظيم والاستقبال','التوعية والتقديم','التصميم والإعداد','التصوير والتوثيق','أكثر من دور'];
 var SCALE=['لا أوافق بشدة','لا أوافق','محايدة','أوافق','أوافق بشدة'];
@@ -111,7 +108,7 @@ function chips(id,list,multi,key){var h='';list.forEach(function(t,i){h+='<butto
   if(multi){var k=A[key].indexOf(i);if(k<0)A[key].push(i);else A[key].splice(k,1);b.classList.toggle('on');if(key==='opps')$('oppOther').classList.toggle('hide',A.opps.indexOf(list.length-1)<0)}
   else{A[key]=i;[].forEach.call($(id).children,function(c){c.classList.toggle('on',c===b)})}}}
 function buildForm(){
- chips('opps',OPPS,true,'opps');chips('hrs',HRS,false,'hrs');chips('roles',ROLES,false,'role');
+ chips('hrs',HRS,false,'hrs');chips('roles',ROLES,false,'role');
  var h='',n=0;DOM.forEach(function(d,di){h+='<h2 style="margin-top:14px;font-size:17px">'+esc(d[0])+'</h2>';d[1].forEach(function(t){n++;
   h+='<div class="lk" id="lk'+(n-1)+'"><p>'+AR(n)+'. '+esc(t)+'</p><div class="scale" data-q="'+(n-1)+'">';
   for(var v=5;v>=1;v--)h+='<button type="button" data-v="'+v+'">'+SCALE[v-1]+'</button>';h+='</div></div>'})});
@@ -123,10 +120,10 @@ function buildForm(){
 }
 function send(){
  document.querySelectorAll('.miss').forEach(function(x){x.classList.remove('miss')});
- var miss=[];if(!A.opps.length)miss.push('qOpp');if(A.hrs===null)miss.push('qHrs');if(A.role===null)miss.push('qRole');
+ var miss=[];if(A.hrs===null)miss.push('qHrs');if(A.role===null)miss.push('qRole');
  ITEMS.forEach(function(x,i){if(!A.lk[i])miss.push('lk'+i)});if(!A.star)miss.push('qStar');
  if(miss.length){miss.forEach(function(m){$(m).classList.add('miss')});$('err').textContent='فضلاً أجيبي عن جميع الأسئلة المحددة (الأسئلة المكتوبة اختيارية).';$('err').classList.remove('hide');$(miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
- var data={v:1,opps:A.opps.map(function(i){return OPPS[i]}),other:A.opps.indexOf(OPPS.length-1)>=0?$('oppOther').value.trim().slice(0,120):'',hrs:HRS[A.hrs],role:ROLES[A.role],lk:ITEMS.map(function(x,i){return A.lk[i]}),star:A.star,t1:$('t1').value.trim().slice(0,600),t2:$('t2').value.trim().slice(0,600)};
+ var data={v:2,hrs:HRS[A.hrs],role:ROLES[A.role],lk:ITEMS.map(function(x,i){return A.lk[i]}),star:A.star,t1:$('t1').value.trim().slice(0,600),t2:$('t2').value.trim().slice(0,600)};
  $('send').disabled=true;$('send').textContent='جارٍ الإرسال…';$('err').classList.add('hide');
  rpc('vt_submit',{p_data:data}).then(function(r){if(r!==true)throw 0;try{localStorage.setItem('vt_done','1')}catch(e){}$('vForm').classList.add('hide');$('vDone').classList.remove('hide');scrollTo(0,0)})
  .catch(function(){$('send').disabled=false;$('send').textContent='إرسال';$('err').textContent='تعذّر الإرسال، تأكدي من الإنترنت وحاولي مرة أخرى.';$('err').classList.remove('hide')});
@@ -148,9 +145,6 @@ function draw(){
  DOM.forEach(function(d,di){var s=0,c=0;ITEMS.forEach(function(x,i){if(x.d===di)ROWS.forEach(function(r){s+=r.lk[i];c++})});var m=c?s/c:0;h+=barRow(d[0],m/5*100,AR(m.toFixed(1)))});
  h+='</div><div class="card"><h2>نسبة الموافقة على كل عبارة (أوافق + أوافق بشدة)</h2>';
  ITEMS.forEach(function(x,i){var a=ROWS.filter(function(r){return r.lk[i]>=4}).length;var p=pct(a,n);h+=barRow(AR(i+1)+'. '+x.t,p,AR(p)+'٪')});
- h+='</div><div class="card"><h2>الفرص التي شاركت فيها الطالبات</h2>';
- OPPS.forEach(function(o){var c=ROWS.filter(function(r){return r.opps.indexOf(o)>=0}).length;if(c)h+=barRow(o,pct(c,n),AR(c))});
- var oth=ROWS.map(function(r){return r.other}).filter(Boolean);if(oth.length)h+='<p class="sub">فرص أخرى: '+oth.map(esc).join('، ')+'</p>';
  h+='</div><div class="card"><h2>الساعات التطوعية</h2>';HRS.forEach(function(o){var c=ROWS.filter(function(r){return r.hrs===o}).length;h+=barRow(o,pct(c,n),AR(c))});
  h+='<h2 style="margin-top:16px">الأدوار</h2>';ROLES.forEach(function(o){var c=ROWS.filter(function(r){return r.role===o}).length;h+=barRow(o,pct(c,n),AR(c))});
  h+='</div>';
@@ -162,10 +156,10 @@ function xls(){
   var a=[['المجال','العبارة','أوافق بشدة','أوافق','محايدة','لا أوافق','لا أوافق بشدة','المتوسط من 5','نسبة الموافقة %']];
   ITEMS.forEach(function(x,i){var c=[0,0,0,0,0,0],s=0;ROWS.forEach(function(r){c[r.lk[i]]++;s+=r.lk[i]});a.push([DOM[x.d][0],x.t,c[5],c[4],c[3],c[2],c[1],n?Math.round(s/n*100)/100:0,pct(c[5]+c[4],n)])});
   var w=XLSX.utils.aoa_to_sheet(a);w['!cols']=[{wch:22},{wch:55},{wch:11},{wch:9},{wch:9},{wch:10},{wch:13},{wch:12},{wch:14}];w['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w,'تحليل العبارات');
-  var b=[['الفرصة','عدد المشاركات']];OPPS.forEach(function(o){b.push([o,ROWS.filter(function(r){return r.opps.indexOf(o)>=0}).length])});b.push([]);b.push(['الساعات','العدد']);HRS.forEach(function(o){b.push([o,ROWS.filter(function(r){return r.hrs===o}).length])});b.push([]);b.push(['متوسط التقييم العام من 5',n?Math.round(ROWS.reduce(function(s,r){return s+r.star},0)/n*100)/100:0]);b.push(['عدد المستجيبات',n]);
-  var w2=XLSX.utils.aoa_to_sheet(b);w2['!cols']=[{wch:40},{wch:16}];w2['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w2,'الفرص والساعات');
-  var c=[['م','الفرص','الساعات','الدور'].concat(ITEMS.map(function(x,i){return 'ع'+(i+1)})).concat(['التقييم العام','أكثر ما استفادت منه','الاقتراح'])];
-  ROWS.forEach(function(r,i){c.push([i+1,r.opps.join('، ')+(r.other?' ('+r.other+')':''),r.hrs,r.role].concat(r.lk).concat([r.star,r.t1,r.t2]))});
+  var b=[['الساعات','العدد']];HRS.forEach(function(o){b.push([o,ROWS.filter(function(r){return r.hrs===o}).length])});b.push([]);b.push(['متوسط التقييم العام من 5',n?Math.round(ROWS.reduce(function(s,r){return s+r.star},0)/n*100)/100:0]);b.push(['عدد المستجيبات',n]);
+  var w2=XLSX.utils.aoa_to_sheet(b);w2['!cols']=[{wch:40},{wch:16}];w2['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w2,'الساعات والتقييم');
+  var c=[['م','الساعات','الدور'].concat(ITEMS.map(function(x,i){return 'ع'+(i+1)})).concat(['التقييم العام','أكثر ما استفادت منه','الاقتراح'])];
+  ROWS.forEach(function(r,i){c.push([i+1,r.hrs,r.role].concat(r.lk).concat([r.star,r.t1,r.t2]))});
   var w3=XLSX.utils.aoa_to_sheet(c);w3['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w3,'جميع الإجابات');
   XLSX.writeFile(wb,'قياس أثر الفرص التطوعية.xlsx')};
  if(window.XLSX)return go();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=go;document.head.appendChild(s);
