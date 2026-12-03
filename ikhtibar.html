@@ -69,8 +69,9 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 .wm{position:absolute;inset:0;pointer-events:none;opacity:.07;z-index:0}
 .card>*:not(.wm){position:relative;z-index:1}
 /* overlay */
-.ov{position:fixed;inset:0;background:rgba(6,25,21,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov{position:fixed;inset:0;background:#0b2b26;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
 .ov.on{display:flex}
+body.away #sQ{visibility:hidden}
 .ov .card{max-width:440px;text-align:center}
 .big{font-size:54px;line-height:1}
 .donebox{text-align:center;padding:20px 6px}
@@ -125,6 +126,8 @@ textarea.copy{width:100%;height:120px;font:13px/1.4 monospace;direction:ltr;marg
       <li>يظهر سؤال واحد في كل مرة، و<b>لا يمكن الرجوع</b> إلى السؤال السابق.</li>
       <li>عند انتهاء الوقت ينتقل الاختبار للسؤال التالي تلقائياً.</li>
       <li><b>الخروج من صفحة الاختبار يُسجَّل</b>، وبعد الخروج للمرة الثالثة يُسلَّم الاختبار تلقائياً.</li>
+      <li><b>عند الخروج من الصفحة يختفي السؤال فوراً</b> ولا يظهر إلا بعد الضغط على «العودة للاختبار»، والوقت لا يتوقف.</li>
+      <li><b>اسمك مكتوب خلف الأسئلة</b>، فأي صورة للسؤال تُعرف صاحبتها.</li>
       <li>يُسمح بمحاولة واحدة فقط.</li>
     </ul>
     <div class="qfoot"><button class="btn ghost" id="rBack">↩ ليس اسمي</button><button class="btn" id="rGo">ابدئي الاختبار</button></div>
@@ -268,11 +271,12 @@ let away=false;
 function leave(){if(!st||st.status!=='live'||away)return;away=true;st.leaves++;push();
  if(st.leaves>=MAXLEAVE){finish();msg('تم تسليم الاختبار','خرجتِ من صفحة الاختبار ٣ مرات، فتم تسليم الاختبار تلقائياً.');return}
  msg('خرجتِ من صفحة الاختبار',`تم تسجيل الخروج (${AR(st.leaves)} من ${AR(MAXLEAVE)}). عند الخروج للمرة الثالثة يُسلَّم الاختبار تلقائياً. الوقت لا يتوقف.`)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else away=false});
-window.addEventListener('blur',leave);window.addEventListener('focus',()=>{away=false});
+function hideQ(){if(st&&st.status==='live'){document.body.classList.add('away');if(!$('ov').classList.contains('on'))msg('خرجتِ من صفحة الاختبار','الوقت لا يتوقف.')}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hideQ();leave()}else away=false});
+window.addEventListener('blur',()=>{hideQ();leave()});window.addEventListener('pagehide',hideQ);window.addEventListener('focus',()=>{away=false});
 ['copy','cut','contextmenu','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{if(!e.target.closest('input,textarea'))e.preventDefault()}));
 function msg(t,m){$('ovT').textContent=t;$('ovM').textContent=m;$('ov').classList.add('on')}
-$('ovB').onclick=()=>$('ov').classList.remove('on');
+$('ovB').onclick=()=>{$('ov').classList.remove('on');document.body.classList.remove('away')};
 // ===== لوحة المعلمة =====
 let tSec=Object.keys(SECTIONS)[0], open=null, TD={rows:[],key:{}}, tcode=null;
 try{tcode=sessionStorage.getItem('q45_tc')}catch(e){}
