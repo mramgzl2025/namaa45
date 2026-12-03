@@ -94,6 +94,7 @@ td.n{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scroll{overflow-x:auto}
 textarea.copy{width:100%;height:120px;font:13px/1.4 monospace;direction:ltr;margin-top:8px;-webkit-user-select:text;user-select:text}
 @media(max-width:600px){.mwrap{gap:12px 26px}.mi{font-size:14.5px;padding:8px 9px}table{font-size:13px}.hide-s{display:none}}
+.win{background:var(--mint);border-radius:14px;padding:12px 14px;margin:10px 0}.wrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:8px}.wrow label{display:grid;gap:4px;font-size:14px}.wrow input{font:inherit;font-size:16px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
@@ -111,6 +112,8 @@ textarea.copy{width:100%;height:120px;font:13px/1.4 monospace;direction:ltr;marg
       <div class="names" id="names"></div>
     </div>
   </section>
+
+  <section class="screen card" id="sClosed"><div class="donebox"><div class="big">⏰</div><h2 id="cT"></h2><p id="cM" class="note" style="font-size:17px;white-space:pre-line"></p></div></section>
 
   <!-- التعليمات -->
   <section class="screen card" id="sRules">
@@ -152,6 +155,7 @@ textarea.copy{width:100%;height:120px;font:13px/1.4 monospace;direction:ltr;marg
   </section>
   <section class="screen card" id="sT">
     <div class="qfoot" style="margin-top:0"><h2 style="margin:0">نتائج الاختبار</h2><span><span class="note" id="tLoad"></span> <button class="btn ghost" id="tRef" style="min-height:40px;padding:6px 14px">🔄 تحديث</button></span></div>
+    <div class="win"><b>⏰ وقت الاختبار</b> <span id="wNow" class="note"></span><div class="wrow"><label>يبدأ<input type="datetime-local" id="wO"></label><label>ينتهي<input type="datetime-local" id="wC"></label><button class="btn" id="wSave">حفظ الوقت</button><button class="btn ghost" id="wStop">إيقاف الاختبار الآن</button></div></div>
     <div class="tabs" id="tTabs"></div>
     <div class="stats" id="tStats"></div>
     <div class="scroll"><table><thead><tr><th>#</th><th>الطالبة</th><th>الحالة</th><th>الدرجة /٢٢</th><th>مرات الخروج</th><th class="hide-s">المدة</th><th></th></tr></thead><tbody id="tBody"></tbody></table></div>
@@ -225,6 +229,7 @@ $('rGo').onclick=async()=>{const name=$('rWho').textContent.split(' — ')[0],bt
  btn.disabled=true;btn.textContent='جارٍ التحميل…';
  try{const r=await rpc('q45_begin',{p_quiz:QZ,p_sec:sec,p_name:name,p_device:DID,p_state:fresh});
   if(r.err==='done'){msg('لا يمكن الدخول','هذا الاسم أنهى الاختبار. إذا لم تحلّيه أنتِ فراجعي معلمتك.');show('sPick');return}
+  if(r.err==='closed'){checkWin();return}
   if(r.err==='device'){msg('لا يمكن الدخول','بدأ هذا الاسم الاختبار من جهاز آخر. راجعي معلمتك.');show('sPick');return}
   st=r.state;if(st.idx===0&&st.qStart<Date.now()-TPQ*1000&&!Object.keys(st.ans).length){st.qStart=Date.now()}
   LS.set('q45_dev',keyOf(sec,name));saveLocal();resume();
@@ -294,7 +299,7 @@ function route(){if(location.hash==='#teacher'){if(tcode){show('sT');loadT()}els
 addEventListener('hashchange',route);
 async function loadT(){$('tLoad').textContent='جارٍ التحديث…';
  try{const r=await rpc('q45_teacher',{p_code:tcode,p_quiz:QZ});if(r.err){tcode=null;try{sessionStorage.removeItem('q45_tc')}catch(e){}show('sTLogin');$('tErr').textContent='الرمز غير صحيح';return false}
-  TD=r;$('tLoad').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});drawT();return true}
+  TD=r;loadWin();$('tLoad').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});drawT();return true}
  catch(e){$('tLoad').textContent='تعذّر الاتصال، حاولي التحديث';return false}}
 $('tGo').onclick=async()=>{tcode=$('tCode').value.trim();$('tErr').textContent='';if(await loadT()){try{sessionStorage.setItem('q45_tc',tcode)}catch(e){}show('sT')}};
 $('tRef').onclick=loadT;
@@ -330,10 +335,28 @@ $('tXls').onclick=()=>{if(!window.XLSX){$('tLoad').textContent='انتظري ث�
  Object.keys(SECTIONS).forEach(k=>{const rows=[['م','الطالبة','الدرجة من 22','مرات الخروج','الحالة']].concat(rowsOf(k).map(({n,r},i)=>[i+1,n,r&&r.status==='done'?r.score:'',r?r.leaves:'',!r?'لم تحل':r.status==='done'?'سلّمت':'تحل الآن']));
   const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:5},{wch:28},{wch:12},{wch:12},{wch:10}];ws['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,ws,k)});
  wb.Workbook={Views:[{RTL:true}]};XLSX.writeFile(wb,'درجات اختبار الفترة الثانية - أحياء 1.xlsx')};
+// ===== وقت الاختبار =====
+const fmtD=s=>new Date(s).toLocaleString('ar-SA',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+function closedMsg(w){const n=Date.now(),o=w&&w.opens?Date.parse(w.opens):null,c=w&&w.closes?Date.parse(w.closes):null;
+ if(!o||!c)return['الاختبار غير متاح الآن','يُفتح الاختبار في الوقت الذي تحدده المعلمة.'];
+ if(n<o)return['الاختبار لم يبدأ بعد','يبدأ: '+fmtD(o)+'\nوينتهي: '+fmtD(c)];
+ if(n>c)return['انتهى وقت الاختبار','انتهى الاختبار '+fmtD(c)+'.'];return null}
+async function checkWin(){try{const w=await rpc('q45_win',{p_quiz:QZ});const m=closedMsg(w);
+ if(m&&!st&&location.hash!=='#teacher'){$('cT').textContent=m[0];$('cM').textContent=m[1];show('sClosed')}
+ else if(!m&&$('sClosed').classList.contains('on'))show('sPick');return !m}catch(e){return true}}
+const toIn=s=>{if(!s)return'';const d=new Date(s);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+async function loadWin(){try{const w=await rpc('q45_win',{p_quiz:QZ});$('wO').value=toIn(w.opens);$('wC').value=toIn(w.closes);const m=closedMsg(w);
+ $('wNow').textContent=m?('🔴 '+m[0]+(w.opens&&m[0]==='الاختبار لم يبدأ بعد'?' — يبدأ '+fmtD(w.opens):'')):'🟢 الاختبار مفتوح الآن للطالبات'}catch(e){}}
+$('wSave').onclick=async()=>{const o=$('wO').value,c=$('wC').value;
+ if(!o||!c||new Date(c)<=new Date(o)){$('wNow').textContent='⚠️ حددي وقت البداية والنهاية، والنهاية بعد البداية';return}
+ const ok=await rpc('q45_setwin',{p_code:tcode,p_quiz:QZ,p_opens:new Date(o).toISOString(),p_closes:new Date(c).toISOString()}).catch(()=>false);
+ $('wNow').textContent=ok?'✓ تم حفظ الوقت':'تعذّر الحفظ';setTimeout(loadWin,1200)};
+$('wStop').onclick=async()=>{const b=$('wStop');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='اضغطي مرة أخرى للتأكيد';return}
+ b.dataset.c='';b.textContent='إيقاف الاختبار الآن';await rpc('q45_setwin',{p_code:tcode,p_quiz:QZ,p_opens:null,p_closes:null}).catch(()=>0);loadWin()};
 // استكمال اختبار جارٍ بعد تحديث الصفحة
 const sv=LS.get('q45_cur',null);
 if(sv&&location.hash!=='#teacher'){st=sv;if(st.status==='sending'){finish()}else if(st.status==='live'){resume()}}
-route();
+route();checkWin();setInterval(()=>{if(!st&&location.hash!=='#teacher')checkWin()},30000);
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
