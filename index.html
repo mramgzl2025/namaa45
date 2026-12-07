@@ -477,6 +477,12 @@ body.has-sbar footer{padding-bottom:120px}
 .vtile small{display:block;color:rgba(255,255,255,.88);font-size:13.5px;margin-top:2px}
 .vtile .vcount{display:inline-block;margin-top:8px;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700}
 
+/* ===== v13: مطابقة المنهج ===== */
+.m-table td{vertical-align:top}
+.m-table input,.m-table select,.m-table textarea{width:100%;min-width:120px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:#fff;color:inherit}
+.m-table textarea{min-width:190px;resize:vertical;line-height:1.7}
+.m-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+
 /* ===== v12: متابعة المديرة لمساحة الوكيلة (عرض فقط) ===== */
 .fw-stats{display:flex;gap:10px;flex-wrap:wrap}
 .fw-stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:10px 16px;min-width:130px;flex:1}
@@ -776,6 +782,9 @@ body.has-sbar footer{padding-bottom:120px}
           <button type="button" class="vtile" id="vh-visits" style="--c1:#7B2D5E;--c2:#E07A3F">
             <svg class="ill" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(255,255,255,.16)"/><rect x="28" y="20" width="44" height="60" rx="7" fill="#fff"/><rect x="40" y="15" width="20" height="10" rx="4" fill="#F5D27A"/><path d="m36 38 4 4 7-8M36 52l4 4 7-8M36 66l4 4 7-8" stroke="#2E9D6A" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M53 39h12M53 53h12M53 67h9" stroke="#C0457A" stroke-width="3.5" stroke-linecap="round"/></svg>
             <span><b>حضور الحصص</b><small>بطاقة الملاحظة الصفية التفاعلية لكل معلمة</small><span class="vcount" id="vh-v-n"></span></span></button>
+          <button type="button" class="vtile" id="vh-match" hidden style="--c1:#1F5F8B;--c2:#B88A1E">
+            <svg class="ill" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(255,255,255,.16)"/><path d="M20 30c10-5 21-5 30 2v46c-9-7-20-7-30-2z" fill="#fff"/><path d="M80 30c-10-5-21-5-30 2v46c9-7 20-7 30-2z" fill="#E6F2FF"/><path d="M27 42h15M27 52h15M27 62h10" stroke="#1F5F8B" stroke-width="3" stroke-linecap="round"/><path d="m57 52 6 6 11-13" stroke="#2E9D6A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="24" r="7" fill="#F5D27A"/></svg>
+            <span><b>مطابقة المنهج</b><small>جدول متابعة سير المعلمات في المنهج</small><span class="vcount" id="vh-m-n"></span></span></button>
           <button type="button" class="vtile" id="vh-follow" hidden style="--c1:#B88A1E;--c2:#5B2C7E">
             <svg class="ill" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(255,255,255,.16)"/><rect x="24" y="22" width="40" height="54" rx="7" fill="#fff"/><path d="M32 36h24M32 46h24M32 56h16" stroke="#5B2C7E" stroke-width="3.5" stroke-linecap="round"/><circle cx="66" cy="64" r="14" fill="#F5D27A"/><circle cx="66" cy="64" r="8" fill="none" stroke="#151B3D" stroke-width="3.5"/><path d="m72 70 8 8" stroke="#151B3D" stroke-width="4.5" stroke-linecap="round"/></svg>
             <span><b>متابعة الوكيلة</b><small>النمو المهني وحضور الحصص لدى أ. ريم الحيسوني</small><span class="vcount" id="vh-f-n"></span></span></button>
@@ -864,6 +873,19 @@ body.has-sbar footer{padding-bottom:120px}
       <div class="panel gpanel" id="g-panel" hidden>
         <div class="p-head"><div><h3 id="g-title"></h3><p class="hint" id="g-desc"></p></div><button class="btn btn-primary" id="g-add"><svg><use href="#i-plus"/></svg>إضافة ملف</button></div>
         <div class="gfiles" id="g-files"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- vice: مطابقة المنهج -->
+  <div id="v-match" hidden>
+    <section>
+      <button class="back" data-adm-back><svg><use href="#i-back"/></svg>العودة إلى لوحة المتابعة</button>
+      <div class="vhead" style="background:linear-gradient(135deg,#1F5F8B,#2E9D6A 60%,#B88A1E)"><svg viewBox="0 0 100 100"><path d="M14 26c12-6 25-6 36 2v52c-11-8-24-8-36-2z" fill="#fff"/><path d="M86 26c-12-6-25-6-36 2v52c11-8 24-8 36-2z" fill="#E6F2FF"/><path d="M22 40h18M22 52h18M22 64h12" stroke="#1F5F8B" stroke-width="3.5" stroke-linecap="round"/><path d="m58 54 7 7 13-15" stroke="#2E9D6A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>مطابقة المنهج</h2><p>اكتبي وعدّلي مباشرة في الجدول، ثم اضغطي «حفظ الجدول»</p></div></div>
+      <div class="panel">
+        <div class="tscroll"><table class="adm-table m-table"><thead><tr><th>م</th><th>اسم المعلمة</th><th>التاريخ</th><th>عنوان الدرس</th><th>المطابقة</th><th>الملاحظة</th><th></th></tr></thead><tbody id="m-body"></tbody></table></div>
+        <div class="m-acts"><button type="button" class="btn btn-ghost" id="m-add">＋ إضافة صف</button><button type="button" class="btn btn-gold" id="m-save">حفظ الجدول</button><button type="button" class="btn btn-ghost" id="m-print">طباعة الجدول</button><span class="msg" id="m-msg" role="status"></span></div>
+        <p class="hint" id="m-when"></p>
       </div>
     </section>
   </div>
@@ -1450,7 +1472,7 @@ renderNav();
 /* ================= navigation ================= */
 let curView="list",navLock=false;
 function navState(){return {v:curView,t:curT||null,d:curD||null,vt:(curView==="visit"?curVT:null),vid:(curView==="visit"?curV:null)};}
-function showView(v){["list","teacher","domain","admin","growth","visits","visit","follow"].forEach(k=>$("#v-"+k).hidden=k!==v);$("#secnav-wrap").hidden=v!=="teacher";curView=v;
+function showView(v){["list","teacher","domain","admin","growth","visits","visit","follow","match"].forEach(k=>$("#v-"+k).hidden=k!==v);$("#secnav-wrap").hidden=v!=="teacher";curView=v;
   if(!navLock){const st=navState();if(JSON.stringify(history.state)!==JSON.stringify(st)){try{history.pushState(st,"",location.href);}catch(e){}}}
   try{updNav();}catch(e){}}
 function goBack(){if(curView==="list")return;if(history.state&&history.state.v&&history.length>1)history.back();else openList();}
@@ -1461,7 +1483,7 @@ addEventListener("popstate",e=>{const s=e.state;if(!s||!s.v)return;navLock=true;
   else if(s.v==="admin")openAdmin();
   else if(s.v==="growth"&&isVice())openGrowth();
   else if(s.v==="visits"&&isObs())openVisits();
-  else if(s.v==="follow"&&isPrin())openFollow();
+  else if(s.v==="match"&&isVice())openMatch(); else if(s.v==="follow"&&isPrin())openFollow();
   else if(s.v==="visit"&&isObs()&&s.vt)openVisit(s.vt,s.vid);
   else openList();}finally{navLock=false;}});
 const toMain=()=>window.scrollTo({top:$("main").offsetTop-70,behavior:"smooth"});
@@ -1848,8 +1870,8 @@ function renderViceHub(){
   const h=$("#vhub");if(!h)return;h.hidden=!isObs();if(!isObs())return;const vc=isVice();
   $("#vh-title").textContent=vc?"مساحة وكيلة شؤون المعلمات":"مساحة مديرة المدرسة";
   $("#vh-sub").textContent=vc?"أ. ريم الحيسوني — ملفاتكِ الخاصة وبطاقات زيارة الحصص":"أ. فاطمة البدراني — بطاقات زياراتكِ، ومتابعة مساحة وكيلة شؤون المعلمات";
-  $("#vh-only").textContent=vc?"🔒 خاص بالوكيلة":"🔒 خاص بالمديرة";$("#vh-growth").hidden=!vc;{const fb=$("#vh-follow");if(fb){fb.hidden=vc;$("#vh-f-n").textContent=fw?ar(fw.files.length)+" ملف · "+ar(fw.visits.length)+" زيارة":"👁️ للعرض فقط";}}
-  $("#vh-g-n").textContent=ar(viceFiles.length)+" ملف في ٥ مجالات";
+  $("#vh-only").textContent=vc?"🔒 خاص بالوكيلة":"🔒 خاص بالمديرة";$("#vh-growth").hidden=!vc;{const mb=$("#vh-match");if(mb){mb.hidden=!vc;const mi=viceFiles.some(f=>f.domain==="manhaj");$("#vh-m-n").textContent=mi?"✏️ جدول محفوظ":"جدول جديد";}}{const fb=$("#vh-follow");if(fb){fb.hidden=vc;$("#vh-f-n").textContent=fw?ar(fw.files.length)+" ملف · "+ar(fw.visits.length)+" زيارة":"👁️ للعرض فقط";}}
+  $("#vh-g-n").textContent=ar(viceFiles.filter(f=>f.domain!=="manhaj").length)+" ملف في ٥ مجالات";
   $("#vh-v-n").textContent=ar(visits.length)+" بطاقة ملاحظة";
 }
 function renderBackup(){const w=$("#bk-when");if(!w)return;const t=LS.get("namaa_bk",0);const days=t?Math.floor((Date.now()-t)/864e5):null;
@@ -2037,6 +2059,26 @@ $("#fw-vt").onchange=renderFollow;
 $("#vh-follow").onclick=openFollow;
 $("#bk-go").onclick=doBackup;
 $("#vh-growth").onclick=openGrowth;$("#vh-visits").onclick=openVisits;
+/* ---- v13: مطابقة المنهج (خاص بالوكيلة) ---- */
+const M_OPTS=["مطابق","غير مطابق","متقدّمة","متأخرة"];
+var mRows=[];
+function mItem(){return viceFiles.filter(f=>f.domain==="manhaj").sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at))[0]||null;}
+function mLoad(){const it=mItem();let rows=null;if(it){try{const d=JSON.parse(it.descr||"{}");if(Array.isArray(d.rows))rows=d.rows;}catch(e){}}if(!rows)rows=teachers.map(t=>({name:t.name,date:"",lesson:"",match:"",note:""}));mRows=rows;}
+function openMatch(){if(!isVice())return;curT=null;curD=null;mLoad();showView("match");renderMatch();toMain();}
+function renderMatch(){const tb=$("#m-body");if(!tb)return;const names=teachers.map(t=>t.name);
+  tb.innerHTML=mRows.map((r,i)=>{const ns=(!r.name||names.includes(r.name))?names:[r.name,...names];return `<tr data-mi="${i}"><td class="n">${ar(i+1)}</td><td><select data-mf="name" aria-label="اسم المعلمة"><option value="">— اختاري —</option>${ns.map(n=>`<option${n===r.name?" selected":""}>${esc(n)}</option>`).join("")}</select></td><td><input type="date" data-mf="date" value="${esc(r.date||"")}" aria-label="التاريخ"></td><td><input type="text" data-mf="lesson" value="${esc(r.lesson||"")}" placeholder="عنوان الدرس" aria-label="عنوان الدرس"></td><td><select data-mf="match" aria-label="المطابقة"><option value="">—</option>${M_OPTS.map(o=>`<option${o===r.match?" selected":""}>${o}</option>`).join("")}</select></td><td><textarea data-mf="note" rows="1" placeholder="ملاحظة" aria-label="الملاحظة">${esc(r.note||"")}</textarea></td><td><button type="button" class="lk" data-mdel="${i}" aria-label="حذف الصف">🗑️</button></td></tr>`;}).join("");
+  const it=mItem();$("#m-when").textContent=it?"آخر حفظ: "+shortDT(Date.parse(it.created_at)):"لم يُحفظ الجدول بعد.";}
+function mEdit(e){const el=e.target.closest&&e.target.closest("#m-body [data-mf]");if(!el)return;const i=+el.closest("tr").dataset.mi;if(!mRows[i])return;mRows[i][el.dataset.mf]=el.value;const m=$("#m-msg");m.className="msg";m.textContent="توجد تعديلات لم تُحفظ بعد";}
+document.addEventListener("input",mEdit);document.addEventListener("change",mEdit);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mdel]");if(!b)return;mRows.splice(+b.dataset.mdel,1);renderMatch();const m=$("#m-msg");m.className="msg";m.textContent="توجد تعديلات لم تُحفظ بعد";});
+$("#m-add").onclick=()=>{mRows.push({name:"",date:"",lesson:"",match:"",note:""});renderMatch();};
+$("#m-save").onclick=async()=>{const m=$("#m-msg"),b=$("#m-save");m.className="msg";m.textContent="جارٍ الحفظ…";b.disabled=true;const old=viceFiles.filter(f=>f.domain==="manhaj").map(f=>f.id);
+  try{const r=await rpc("vice_file_add",{p:adminPin,it:{domain:"manhaj",title:"مطابقة المنهج",descr:JSON.stringify({v:1,rows:mRows}),files:[]}});if(!r||!r.ok)throw r;
+    for(const id of old){try{await rpc("vice_file_delete",{p:adminPin,fid:id});}catch(_){}}
+    await loadVice();renderMatch();m.textContent="حُفظ الجدول ✓";toast2("حُفظ جدول مطابقة المنهج ✓");
+  }catch(err){console.error(err);m.className="msg err";m.textContent="تعذّر الحفظ. تحققي من الاتصال.";}finally{b.disabled=false;}};
+$("#m-print").onclick=()=>{const rows=mRows.map((r,i)=>`<tr><td>${ar(i+1)}</td><td>${esc(r.name)}</td><td>${esc(r.date?fmtDate(r.date):"")}</td><td>${esc(r.lesson)}</td><td>${esc(r.match)}</td><td>${esc(r.note)}</td></tr>`).join("");const w=window.open("","_blank");if(!w)return;w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مطابقة المنهج</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px}h1{font-size:22px;text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:8px;font-size:14px;text-align:right}th{background:#e8eef8}</style></head><body><h1>مطابقة المنهج — الثانوية الخامسة والأربعون</h1><table><thead><tr><th>م</th><th>اسم المعلمة</th><th>التاريخ</th><th>عنوان الدرس</th><th>المطابقة</th><th>الملاحظة</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);w.document.close();setTimeout(()=>w.print(),500);};
+$("#vh-match").onclick=openMatch;
 document.addEventListener("click",e=>{if(e.target.closest("[data-adm-back]")){openAdmin();}});
 
 /* ================= start ================= */
