@@ -697,9 +697,10 @@ function chs(id){S.ch[id]=S.ch[id]||{att:[],seen:{},wrong:{},fixed:0,blitz:0};re
 function chBest(id){const a=(S.ch[id]&&S.ch[id].att||[]).filter(x=>x.m==='test');return a.length?Math.max(...a.map(x=>x.s)):null;}
 function chLast(id){const a=(S.ch[id]&&S.ch[id].att||[]).filter(x=>x.m==='test');return a.length?a[a.length-1]:null;}
 function chMastery(id){const c=S.ch[id];if(!c)return 0;const n=QS[id].length;const k=QS[id].filter(q=>c.seen[q.id]===1).length;return n?Math.round(k/n*100):0;}
+function chScore(id){const b=chBest(id),m=chMastery(id);return (b!=null||m>0)?Math.max(b||0,m):null;}
 function starsOf(p){return p==null?0:p>=90?3:p>=75?2:p>=50?1:0;}
 function starsHtml(n){return '<span class="stars">'+'★'.repeat(n)+'<span class="off">'+'★'.repeat(3-n)+'</span></span>';}
-function overall(){const v=CORE.map(c=>chBest(c.id)||0);return Math.round(v.reduce((a,b)=>a+b,0)/CORE.length);}
+function overall(){const v=CORE.map(c=>chScore(c.id)||0);return Math.round(v.reduce((a,b)=>a+b,0)/CORE.length);}
 function gradeOf(p){return p>=90?['ممتاز','c-ok']:p>=80?['جيد جداً','c-cyan']:p>=65?['جيد','c-pri']:p>=50?['مقبول','c-gold']:['يحتاج تدريباً','c-bad'];}
 function streak(){let n=0;let t=Date.now();while(S.days.includes(dayKey(t))){n++;t-=86400000;}return n;}
 const first=()=>S.name?S.name.split(' ')[0]:'';
@@ -744,11 +745,11 @@ function restoreCard(big){const ta=h('textarea',{class:'tx',placeholder:'الص�
   h('h3',{},'🔄 ظهرت نقاطك صفرًا؟ استرجعيها في ثوانٍ'),
   h('p',{class:'muted small'},'يحدث هذا إذا فتحتِ الموقع من جهاز أو متصفح آخر. افتحي جروب التليجرام، واضغطي ضغطة طويلة على آخر رسالة أرسلتِها لمعلمتك ثم «نسخ»، والصقيها هنا واضغطي «استرجعي».'),
   ta,h('button',{class:'btn pri sm',style:'align-self:flex-start',html:'🔄 استرجعي نقاطي',onclick:go}));}
-function metrics(r){const per={};let sum=0,done=0,sumA=0;for(const c of CH){const x=(r.ch||{})[c.id];per[c.id]=x||null;if(!c.extra){const b=x&&x.b!=null?x.b:null;sum+=b||0;if(b!=null){done++;sumA+=b;}}}
+function metrics(r){const per={};let sum=0,done=0,sumA=0;for(const c of CH){const x=(r.ch||{})[c.id];{const bb=x&&x.b!=null?x.b:null,mm=x&&x.m?x.m:0;per[c.id]=x?{...x,b:(bb!=null||mm>0)?Math.max(bb||0,mm):null}:null;}if(!c.extra){const b=per[c.id]&&per[c.id].b!=null?per[c.id].b:null;sum+=b||0;if(b!=null){done++;sumA+=b;}}}
  const ach=Math.round(sum/CORE.length);const avg=done?Math.round(sumA/done):null;
  let weakest=null;for(const c of CORE){const x=per[c.id];if(x&&x.b!=null&&(!weakest||x.b<per[weakest].b))weakest=c.id;}
  const idle=Date.now()-(r.l||0)>7*86400000;
- const status=!done?['لم تختبر بعد','c-gold']:avg<60?['تحتاج دعماً','c-bad']:ach>=85?['متميزة','c-ok']:idle?['متوقفة منذ أسبوع','c-gold']:['في تقدم','c-cyan'];
+ const status=!done?['لم تبدأ بعد','c-gold']:avg<60?['تحتاج دعماً','c-bad']:ach>=85?['متميزة','c-ok']:idle?['متوقفة منذ أسبوع','c-gold']:['في تقدم','c-cyan'];
  const lastT=Math.max(0,...CH.map(c=>per[c.id]&&per[c.id].t1||0));
  return {per,ach,avg,done,weakest,status,lastT};}
 
@@ -766,7 +767,7 @@ function say(t,ms=6000){const el=document.getElementById('say');el.textContent=t
 document.getElementById('bot').onclick=()=>{if(curTab==='exam'&&HINT_NOW){HINT_NOW();return;}const el=document.getElementById('say');if(!el.hidden){el.hidden=true;return;}say('أنا سَنا 🤖 '+TIPS[Math.floor(Math.random()*TIPS.length)],9000);};
 document.getElementById('say').onclick=()=>document.getElementById('say').hidden=true;
 function award(id){if(S.badges.includes(id))return;S.badges.push(id);save();const b=BADGES.find(x=>x[0]===id);if(b)setTimeout(()=>{cheer('وسام جديد: '+b[1]+' '+b[2],'big');confetti();},600);}
-function checkBadges(){const tested=CORE.filter(c=>chBest(c.id)!=null).length;if(tested>=1)award('first');if(tested>=4)award('half');if(tested>=CORE.length)award('all');
+function checkBadges(){const tested=CORE.filter(c=>chFin(c.id)).length;if(tested>=1)award('first');if(tested>=4)award('half');if(tested>=CORE.length)award('all');
  if(CH.some(c=>(chBest(c.id)||0)>=90))award('star3');if(CH.some(c=>(chBest(c.id)||0)>=100))award('ace');if(CH.some(c=>(S.ch[c.id]&&S.ch[c.id].blitz||0)>=15))award('blitz');
  if(CH.reduce((a,c)=>a+(S.ch[c.id]&&S.ch[c.id].fixed||0),0)>=10)award('fix');if(S.days.length>=3)award('streak');if(overall()>=85)award('legend');
  for(const c of CH){const t=(S.ch[c.id]&&S.ch[c.id].att||[]).filter(a=>a.m==='test');if(t.length>1&&t[t.length-1].s-Math.min(...t.slice(0,-1).map(a=>a.s))>=20)award('rise');}}
@@ -865,9 +866,9 @@ function viewHome(){const T=teacherP();
    h('div',{class:'cta'},S.name?[h('button',{class:'btn white lg',html:ic('rocket')+'تابعي رحلتك',onclick:()=>location.hash='map'}),h('button',{class:'btn glass',html:ic('chart')+'إنجازي',onclick:()=>location.hash='me'})]:h('button',{class:'btn white lg',html:'👇 ابدئي من هنا',onclick:()=>{const el=document.getElementById('start');if(el)el.scrollIntoView({behavior:'smooth'});}}))),
   h('div',{class:'orbit',html:'<div class="ring"></div><div class="ring r2"></div><div class="core">🚀</div>'+pl})));
  app.append(h('section',{class:'card start',id:'start'},h('h2',{},S.name?'بطاقتك 🎫':'ابدئي من هنا: من أنتِ؟ 👋'),idBlock()));
- if(S.name){const o=overall();const lv=levelOf(S.pts);const nx=nextLevel(S.pts);const tested=CORE.filter(c=>chBest(c.id)!=null).length;
+ if(S.name){const o=overall();const lv=levelOf(S.pts);const nx=nextLevel(S.pts);const tested=CORE.filter(c=>chFin(c.id)).length;
   app.append(h('div',{class:'stats'},
-   statBox('target','الإنجاز الكلي',o+'%','var(--pri)'),statBox('star','النقاط',S.pts,'var(--gold)'),statBox('map','فصول مُختبرة',tested+' / '+CORE.length,'var(--cyan)'),statBox('bolt','أيام متتالية',streak(),'var(--pink)')));
+   statBox('target','الإنجاز الكلي',o+'%','var(--pri)'),statBox('star','النقاط',S.pts,'var(--gold)'),statBox('map','فصول مُنجزة',tested+' / '+CORE.length,'var(--cyan)'),statBox('bolt','أيام متتالية',streak(),'var(--pink)')));
   const nextCh=CORE.find(c=>chBest(c.id)==null)||CORE.slice().sort((a,b)=>(chBest(a.id)||0)-(chBest(b.id)||0))[0];const nb=chBest(nextCh.id);
   app.append(h('section',{class:'card panel',style:'border-inline-start:6px solid '+nextCh.c},h('div',{class:'row',style:'justify-content:space-between'},h('div',{},h('div',{class:'eyebrow'},'مهمتك التالية 🎯'),h('h3',{},nextCh.e+' الفصل '+nextCh.n+': '+nextCh.t),h('p',{class:'muted small'},nb==null?'لم تتدرّبي على هذا الفصل بعد، ابدئي بالتدريب التفاعلي':'أفضل درجة لكِ '+nb+'% — ارفعيها إلى '+(nb>=90?'100':nb>=75?'90':'75')+'% لتكسبي نجمة جديدة')),
    h('button',{class:'btn pri',html:ic('play')+'ابدئي المهمة',onclick:()=>location.hash='ch/'+nextCh.id})),
@@ -983,7 +984,7 @@ function viewSpResult(X,R,c){const g=gradeOf(R.s);
 function chFin(id){const x=chs(id);const qs=QS[id]||[];if((x.att||[]).some(a=>a.m==='test'||(a.m==='learn'&&a.n>=qs.length)))return true;return qs.length>0&&qs.every(q=>x.seen[q.id]!=null);}
 function chLock(id){if(OWNER||S.admin)return null;const i=CORE.findIndex(c=>c.id===id);if(i<=0)return null;const pv=CORE[i-1];return chFin(pv.id)?null:pv;}
 function lockMsg(pv){return '🔒 أنهي تدريب الفصل '+pv.n+' «'+pv.t+'» أولًا ليُفتح هذا الفصل';}
-function journey(){return h('div',{class:'journey'},CH.map(c=>{const b=chBest(c.id);const m=chMastery(c.id);const lk=chLock(c.id);return h('button',{class:'planet'+(b!=null&&b>=75?' done':'')+(lk?' locked':''),style:'--pc:'+c.c,onclick:()=>{if(lk){toast(lockMsg(lk));return;}location.hash='ch/'+c.id;}},
+function journey(){return h('div',{class:'journey'},CH.map(c=>{const b=chScore(c.id);const m=chMastery(c.id);const lk=chLock(c.id);return h('button',{class:'planet'+(b!=null&&b>=75?' done':'')+(lk?' locked':''),style:'--pc:'+c.c,onclick:()=>{if(lk){toast(lockMsg(lk));return;}location.hash='ch/'+c.id;}},
  h('span',{class:'num'},c.n),h('span',{class:'orb'},c.e),h('div',{class:'eyebrow'},c.extra?'إثرائي':'الفصل '+c.n),h('h3',{},c.t),h('span',{class:'small muted'},QS[c.id].length+' سؤالاً'),
  h('div',{class:'row',style:'justify-content:space-between'},h('span',{html:starsHtml(starsOf(b))}),h('span',{class:'chip'+(lk?'':b==null?'':' '+gradeOf(b)[1])},lk?'🔒 مقفل':b==null?'جديد':b+'%')),h('div',{class:'meter',html:'<i style="width:'+(b||m*.5||0)+'%"></i>'}));}));}
 function viewMap(){app.append(h('div',{class:'sec-h'},h('div',{},h('div',{class:'eyebrow'},'كل فصل له أسئلته الخاصة من ملف التحصيلي'),h('h2',{},'رحلة الفصول 🪐')),h('span',{class:'chip c-pri'},TOTALQ+' سؤالاً في '+CH.length+' أقسام')),journey());}
@@ -1283,7 +1284,7 @@ function renderTeacherBody(){const body=document.getElementById('tbody');if(!bod
    h('div',{class:'row'},h('label',{class:'small'},'ترتيب: '),h('select',{class:'tx',onchange:e=>{tF.sort=e.target.value;renderTeacherBody();}},[['ach','الأعلى إنجازاً'],['low','الأقل إنجازاً'],['last','آخر دخول'],['time','الأطول وقتاً'],['name','الاسم']].map(([v,t])=>h('option',{value:v,selected:tF.sort===v},t))),
     h('button',{class:'btn sm pri',html:ic('download')+'تحميل ملف إكسل (xlsx)',onclick:()=>exportXLSX(list,absent,ms)}),h('button',{class:'btn sm soft',html:ic('download')+'CSV',onclick:()=>exportCSV(list,absent,ms)}))),
   h('div',{class:'tbl-wrap',style:'max-height:620px'},h('table',{},h('thead',{},h('tr',{},['#','الاسم','الشعبة','الحالة','أول دخول','آخر دخول','آخر خروج','الوقت الكلي','مرات الدخول'].concat(CH.map(c=>c.e+' ف'+c.n)).concat(['الإنجاز']).map(t=>h('th',{},t)))),tb)),
-  h('p',{class:'small muted'},'الإنجاز = متوسط أفضل درجة في الفصول الثمانية (الفصل غير المختبَر = صفر). اضغطي على اسم الطالبة لتفاصيلها وأوقات دخولها وخروجها.')));
+  h('p',{class:'small muted'},'الإنجاز = متوسط درجة الفصول الثمانية؛ درجة الفصل = أعلى نسبة بين إتقان التدريب ونتيجة الاختبار (الفصل غير المبدوء = صفر). اضغطي على اسم الطالبة لتفاصيلها وأوقات دخولها وخروجها.')));
  body.append(spTeacherSec(present,ms));
  body.append(hardest(present));
  body.append(importBox());body.append(h('div',{class:'grid g2'},h('section',{class:'card panel'},h('h3',{html:ic('school')+' الإدارة المدرسية'}),h('p',{class:'small'},'انشري ملخصاً رقمياً (بلا أسماء) يظهر في تبويب «الإدارة المدرسية»، أو حمّلي تقريراً مفصّلاً بالأسماء لإرساله لقائدة المدرسة.'),h('div',{class:'row'},h('button',{class:'btn pri sm',onclick:()=>publishSchool()},'نشر ملخص الإدارة'),h('button',{class:'btn soft sm',html:ic('download')+'التقرير المفصّل',onclick:()=>adminReport()})))));
