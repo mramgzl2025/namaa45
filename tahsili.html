@@ -642,7 +642,7 @@ const AD=t=>String(t).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const skCmp=(a,b)=>{const x=String(a).split('-').map(Number),y=String(b).split('-').map(Number);return x[0]-y[0]||x[1]-y[1];};
 const LV_COL={'فهم':'c-cyan','تطبيق':'c-pri','استنتاج':'c-pink'};
 const QS={};for(const c of CH)QS[c.id]=(DATA.Q[c.id]||[]).map(q=>({...q,id:q.p+'-'+q.n,ch:c.id,sk:QSK[c.id+'|'+q.p+'-'+q.n]||null}));
-const skillsOf=chId=>{const n=String(chId).replace('c','');return Object.keys(SKILLS).filter(k=>k.split('-')[0]===n).sort(skCmp);};
+const skillsOf=chId=>{const n=String(chId).replace('c','');return Object.keys(SKILLS).filter(k=>k.split('-')[0]===n&&QS[chId]&&QS[chId].some(q=>q.sk===k)).sort(skCmp);};
 function skChip(code){const s=SKILLS[code];if(!s)return null;return h('div',{class:'skchip'},h('span',{class:'skc'},'🎯 مهارة '+AD(code)),h('span',{},s[0]),h('span',{class:'chip '+(LV_COL[s[1]]||'')},s[1]));}
 function skStats(chId,code){const x=chs(chId);const qs=QS[chId].filter(q=>q.sk===code);const ok=qs.filter(q=>x.seen[q.id]===1).length;const tried=qs.filter(q=>x.seen[q.id]!=null).length;return {n:qs.length,ok,tried,p:qs.length?Math.round(ok/qs.length*100):0};}
 const QBYID={};for(const id in QS)QS[id].forEach(q=>QBYID[q.id]=q);
@@ -980,8 +980,9 @@ function viewSpResult(X,R,c){const g=gradeOf(R.s);
  const weakSk=Object.keys(by).filter(k=>SKILLS[k]&&by[k].c/by[k].n<.7).sort(skCmp);
  if(weakSk.length)app.append(h('section',{class:'card panel',style:'max-width:860px;width:100%;margin-inline:auto'},h('h3',{},'🔧 مهارات تحتاج تقوية'),h('div',{class:'sklist'},weakSk.map(k=>h('div',{class:'skrow'},h('span',{class:'skc'},AD(k)),h('div',{class:'skt'},h('b',{},SKILLS[k][0]),h('div',{class:'row'},h('span',{class:'chip '+(LV_COL[SKILLS[k][1]]||'')},SKILLS[k][1]),h('span',{class:'chip'},by[k].c+' / '+by[k].n))),chLock('c'+k.split('-')[0])?null:h('button',{class:'btn sm soft',onclick:()=>startExam('c'+k.split('-')[0],'skill:'+k)},'تدرّبي'))))));
  if(X.special==='mock'){const wrong=X.items.filter(it=>!it.ok);if(wrong.length)app.append(h('details',{class:'card panel',style:'max-width:860px;width:100%;margin-inline:auto'},h('summary',{style:'cursor:pointer;font-weight:700'},'راجعي أخطاءك ('+wrong.length+')'),h('div',{class:'review'},wrong.map(it=>h('div',{class:'rv no'},h('b',{html:ltrize(it.q.q)}),h('span',{class:'small',html:'الصحيحة: <b style="color:var(--ok)">'+ltrize(it.q.o[it.q.a])+'</b>'}),h('span',{class:'small muted'},'💡 '+it.q.e))))));}}
-function chLock(id){if(OWNER||S.admin)return null;const i=CORE.findIndex(c=>c.id===id);if(i<=0)return null;const pv=CORE[i-1];return chBest(pv.id)==null?pv:null;}
-function lockMsg(pv){return '🔒 أنهي اختبار الفصل '+pv.n+' «'+pv.t+'» أولًا ليُفتح هذا الفصل';}
+function chFin(id){const x=chs(id);const qs=QS[id]||[];if((x.att||[]).some(a=>a.m==='test'||(a.m==='learn'&&a.n>=qs.length)))return true;return qs.length>0&&qs.every(q=>x.seen[q.id]!=null);}
+function chLock(id){if(OWNER||S.admin)return null;const i=CORE.findIndex(c=>c.id===id);if(i<=0)return null;const pv=CORE[i-1];return chFin(pv.id)?null:pv;}
+function lockMsg(pv){return '🔒 أنهي تدريب الفصل '+pv.n+' «'+pv.t+'» أولًا ليُفتح هذا الفصل';}
 function journey(){return h('div',{class:'journey'},CH.map(c=>{const b=chBest(c.id);const m=chMastery(c.id);const lk=chLock(c.id);return h('button',{class:'planet'+(b!=null&&b>=75?' done':'')+(lk?' locked':''),style:'--pc:'+c.c,onclick:()=>{if(lk){toast(lockMsg(lk));return;}location.hash='ch/'+c.id;}},
  h('span',{class:'num'},c.n),h('span',{class:'orb'},c.e),h('div',{class:'eyebrow'},c.extra?'إثرائي':'الفصل '+c.n),h('h3',{},c.t),h('span',{class:'small muted'},QS[c.id].length+' سؤالاً'),
  h('div',{class:'row',style:'justify-content:space-between'},h('span',{html:starsHtml(starsOf(b))}),h('span',{class:'chip'+(lk?'':b==null?'':' '+gradeOf(b)[1])},lk?'🔒 مقفل':b==null?'جديد':b+'%')),h('div',{class:'meter',html:'<i style="width:'+(b||m*.5||0)+'%"></i>'}));}));}
