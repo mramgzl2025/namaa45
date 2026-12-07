@@ -804,6 +804,9 @@ body.has-sbar footer{padding-bottom:120px}
           <button type="button" class="vtile" id="vh-match" hidden style="--c1:#1F5F8B;--c2:#B88A1E">
             <svg class="ill" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(255,255,255,.16)"/><path d="M20 30c10-5 21-5 30 2v46c-9-7-20-7-30-2z" fill="#fff"/><path d="M80 30c-10-5-21-5-30 2v46c9-7 20-7 30-2z" fill="#E6F2FF"/><path d="M27 42h15M27 52h15M27 62h10" stroke="#1F5F8B" stroke-width="3" stroke-linecap="round"/><path d="m57 52 6 6 11-13" stroke="#2E9D6A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="24" r="7" fill="#F5D27A"/></svg>
             <span><b>مطابقة المنهج</b><small>جدول متابعة سير المعلمات في المنهج</small><span class="vcount" id="vh-m-n"></span></span></button>
+          <button type="button" class="vtile" id="vh-amali" hidden style="--c1:#7B2D5E;--c2:#B88A1E">
+            <svg class="ill" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(255,255,255,.16)"/><path d="M18 34a6 6 0 0 1 6-6h18l7 8h27a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z" fill="#F5D27A"/><path d="M18 44h64v30a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z" fill="#fff"/><rect x="30" y="52" width="12" height="16" rx="2" fill="#E0464E"/><rect x="45" y="52" width="12" height="16" rx="2" fill="#2B5DB8"/><path d="M62 66l5-9 5 9z" fill="#2E9D6A"/></svg>
+            <span><b>أعمالي</b><small>ملفاتي: PDF · وورد · درايف · صور وروابط</small><span class="vcount" id="vh-a-n"></span></span></button>
           <button type="button" class="vtile" id="vh-follow" hidden style="--c1:#B88A1E;--c2:#5B2C7E">
             <svg class="ill" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(255,255,255,.16)"/><rect x="24" y="22" width="40" height="54" rx="7" fill="#fff"/><path d="M32 36h24M32 46h24M32 56h16" stroke="#5B2C7E" stroke-width="3.5" stroke-linecap="round"/><circle cx="66" cy="64" r="14" fill="#F5D27A"/><circle cx="66" cy="64" r="8" fill="none" stroke="#151B3D" stroke-width="3.5"/><path d="m72 70 8 8" stroke="#151B3D" stroke-width="4.5" stroke-linecap="round"/></svg>
             <span><b>متابعة الوكيلة</b><small>النمو المهني وحضور الحصص لدى أ. ريم الحيسوني</small><span class="vcount" id="vh-f-n"></span></span></button>
@@ -1840,7 +1843,8 @@ const GD=[
  {id:"tplan",n:4,name:"خطة النمو المهني للمعلمات",desc:"الخطة السنوية لتطوير المعلمات وبرامجها",c:"#E07A3F",
   svg:`<svg viewBox="0 0 100 100"><path d="M14 84h72" stroke="#B35A27" stroke-width="3" stroke-linecap="round"/><rect x="18" y="64" width="16" height="20" rx="3" fill="#F6C9A8"/><rect x="40" y="50" width="16" height="34" rx="3" fill="#EFA06B"/><rect x="62" y="34" width="16" height="50" rx="3" fill="#E07A3F"/><path d="M70 34c0-10 0-14 0-18" stroke="#2E9D6A" stroke-width="3"/><path d="M70 22c-8-1-12-6-12-12 7 0 12 4 12 12zM70 18c7-1 11-5 11-11-6 0-11 4-11 11z" fill="#2E9D6A"/><circle cx="26" cy="56" r="5" fill="#3D4DB8"/><circle cx="48" cy="42" r="5" fill="#3D4DB8"/></svg>`},
  {id:"vgrowth",n:5,name:"النمو المهني الخاص بالوكيلة",desc:"دوراتي وشهاداتي وإنجازاتي المهنية",c:"#8B5CF6",
-  svg:`<svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="26" fill="#EDE6FE"/><path d="M50 22l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#D9A441"/><path d="M36 64 30 88l12-6 8 10 4-22M64 64l6 24-12-6-8 10" fill="#8B5CF6"/><circle cx="50" cy="42" r="26" fill="none" stroke="#8B5CF6" stroke-width="3"/></svg>`}
+  svg:`<svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="26" fill="#EDE6FE"/><path d="M50 22l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#D9A441"/><path d="M36 64 30 88l12-6 8 10 4-22M64 64l6 24-12-6-8 10" fill="#8B5CF6"/><circle cx="50" cy="42" r="26" fill="none" stroke="#8B5CF6" stroke-width="3"/></svg>`},
+ {id:"amali",n:6,name:"أعمالي",desc:"ملفاتي وأعمالي: PDF ووورد وروابط درايف وصور",c:"#C0457A",svg:`<svg viewBox="0 0 100 100"><rect x="18" y="16" width="64" height="70" rx="10" fill="#fff" stroke="#C0457A" stroke-width="3"/><path d="M18 34h64" stroke="#C0457A" stroke-width="3"/><circle cx="30" cy="25" r="4" fill="#D9A441"/><circle cx="42" cy="25" r="4" fill="#D9A441"/><path d="M32 50h36M32 62h36M32 74h22" stroke="#C0457A" stroke-width="4" stroke-linecap="round"/></svg>`}
 ];
 const GDM=Object.fromEntries(GD.map(d=>[d.id,d]));
 const VDOMS=[
@@ -1889,8 +1893,8 @@ function renderViceHub(){
   const h=$("#vhub");if(!h)return;h.hidden=!isObs();if(!isObs())return;const vc=isVice();
   $("#vh-title").textContent=vc?"مساحة وكيلة شؤون المعلمات":"مساحة مديرة المدرسة";
   $("#vh-sub").textContent=vc?"أ. ريم الحيسوني — ملفاتكِ الخاصة وبطاقات زيارة الحصص":"أ. فاطمة البدراني — بطاقات زياراتكِ، ومتابعة مساحة وكيلة شؤون المعلمات";
-  $("#vh-only").textContent=vc?"🔒 خاص بالوكيلة":"🔒 خاص بالمديرة";$("#vh-growth").hidden=!vc;{const mb=$("#vh-match");if(mb){mb.hidden=!vc;const mi=viceFiles.some(f=>f.domain==="manhaj");$("#vh-m-n").textContent=mi?"✏️ جدول محفوظ":"جدول جديد";}}{const fb=$("#vh-follow");if(fb){fb.hidden=vc;$("#vh-f-n").textContent=fw?ar(fw.files.length)+" ملف · "+ar(fw.visits.length)+" زيارة":"👁️ للعرض فقط";}}
-  $("#vh-g-n").textContent=ar(viceFiles.filter(f=>f.domain!=="manhaj").length)+" ملف في ٥ مجالات";
+  $("#vh-only").textContent=vc?"🔒 خاص بالوكيلة":"🔒 خاص بالمديرة";$("#vh-growth").hidden=!vc;{const mb=$("#vh-match");if(mb){mb.hidden=!vc;const mi=viceFiles.some(f=>f.domain==="manhaj");$("#vh-m-n").textContent=mi?"✏️ جدول محفوظ":"جدول جديد";}}{const ab=$("#vh-amali");if(ab){ab.hidden=!vc;const an=viceFiles.filter(f=>f.domain==="amali").length;$("#vh-a-n").textContent=an?ar(an)+" ملف":"لا توجد ملفات بعد";}}{const fb=$("#vh-follow");if(fb){fb.hidden=vc;$("#vh-f-n").textContent=fw?ar(fw.files.length)+" ملف · "+ar(fw.visits.length)+" زيارة":"👁️ للعرض فقط";}}
+  $("#vh-g-n").textContent=ar(viceFiles.filter(f=>f.domain!=="manhaj"&&f.domain!=="amali").length)+" ملف في ٥ مجالات";
   $("#vh-v-n").textContent=ar(visits.length)+" بطاقة ملاحظة";
 }
 function renderBackup(){const w=$("#bk-when");if(!w)return;const t=LS.get("namaa_bk",0);const days=t?Math.floor((Date.now()-t)/864e5):null;
@@ -1898,9 +1902,11 @@ function renderBackup(){const w=$("#bk-when");if(!w)return;const t=LS.get("namaa
   $("#bk-warn").hidden=!(days===null||days>=7);}
 
 /* ---- النمو المهني ---- */
-function openGrowth(){if(!isVice())return;curT=null;curD=null;showView("growth");renderGrowth();toMain();}
+var gSolo=false;function openAmali(){if(!isVice())return;gSolo=true;curG="amali";curT=null;curD=null;showView("growth");renderGrowth();toMain();}
+function openGrowth(){if(!isVice())return;gSolo=false;if(curG==="amali")curG=null;curT=null;curD=null;showView("growth");renderGrowth();toMain();}
 function renderGrowth(){
-  $("#g-doms").innerHTML=GD.map(d=>{const n=viceFiles.filter(f=>f.domain===d.id).length;return `<button type="button" class="gdom" data-gd="${d.id}" style="--c:${d.c}" aria-pressed="${curG===d.id}"><div class="gs">${d.svg}</div><div class="gb"><span class="gn">${ar(d.n)}</span><b>${esc(d.name)}</b><small>${esc(d.desc)}</small><small style="color:${d.c};font-weight:700">${n?ar(n)+" ملف":"لا توجد ملفات بعد"}</small></div></button>`;}).join("");
+  $("#g-doms").hidden=gSolo;{const gh=$("#v-growth .ghero h2"),gp=$("#v-growth .ghero p");if(gh){gh.textContent=gSolo?"📁 أعمالي":"🌱 النمو المهني";gp.textContent=gSolo?"مساحة أ. ريم الحيسوني الخاصة — ارفعي ملفاتكِ: PDF أو وورد أو رابط درايف أو صورة.":"مساحة أ. ريم الحيسوني — وكيلة شؤون المعلمات. اختاري المجال ثم أضيفي ملفاتكِ.";}}
+  $("#g-doms").innerHTML=GD.filter(d=>d.id!=="amali").map(d=>{const n=viceFiles.filter(f=>f.domain===d.id).length;return `<button type="button" class="gdom" data-gd="${d.id}" style="--c:${d.c}" aria-pressed="${curG===d.id}"><div class="gs">${d.svg}</div><div class="gb"><span class="gn">${ar(d.n)}</span><b>${esc(d.name)}</b><small>${esc(d.desc)}</small><small style="color:${d.c};font-weight:700">${n?ar(n)+" ملف":"لا توجد ملفات بعد"}</small></div></button>`;}).join("");
   const p=$("#g-panel");if(!curG){p.hidden=true;return;}const d=GDM[curG];p.hidden=false;p.style.setProperty("--c",d.c);
   $("#g-title").textContent=d.name;$("#g-desc").textContent=d.desc;
   const fs=viceFiles.filter(f=>f.domain===curG);
@@ -2098,7 +2104,7 @@ $("#m-save").onclick=async()=>{const m=$("#m-msg"),b=$("#m-save");m.className="m
     await loadVice();renderMatch();m.textContent="حُفظ الجدول ✓";toast2("حُفظ جدول مطابقة المنهج ✓");
   }catch(err){console.error(err);m.className="msg err";m.textContent="تعذّر الحفظ. تحققي من الاتصال.";}finally{b.disabled=false;}};
 $("#m-print").onclick=()=>{const rows=mRows.map((r,i)=>`<tr><td>${ar(i+1)}</td><td>${esc(r.name)}</td><td>${esc(r.date?fmtDate(r.date):"")}</td><td>${esc(r.lesson)}</td><td>${esc(r.match)}</td><td>${esc(r.note)}</td></tr>`).join("");const w=window.open("","_blank");if(!w)return;w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مطابقة المنهج</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px}h1{font-size:22px;text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:8px;font-size:14px;text-align:right}th{background:#e8eef8}</style></head><body><h1>مطابقة المنهج — الثانوية الخامسة والأربعون</h1><table><thead><tr><th>م</th><th>اسم المعلمة</th><th>التاريخ</th><th>عنوان الدرس</th><th>المطابقة</th><th>الملاحظة</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);w.document.close();setTimeout(()=>w.print(),500);};
-$("#vh-match").onclick=openMatch;
+$("#vh-match").onclick=openMatch;$("#vh-amali").onclick=openAmali;
 document.addEventListener("click",e=>{if(e.target.closest("[data-adm-back]")){openAdmin();}});
 
 /* ================= start ================= */
