@@ -478,10 +478,29 @@ body.has-sbar footer{padding-bottom:120px}
 .vtile .vcount{display:inline-block;margin-top:8px;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700}
 
 /* ===== v13: مطابقة المنهج ===== */
-.m-table td{vertical-align:top}
-.m-table input,.m-table select,.m-table textarea{width:100%;min-width:120px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:#fff;color:inherit}
+.m-wrap{border-radius:22px;overflow:auto;border:1px solid #D6E4F0;box-shadow:0 10px 28px rgba(31,95,139,.10);background:#fff}
+.m-table{width:100%;border-collapse:separate;border-spacing:0;min-width:880px}
+.m-table thead th{background:linear-gradient(135deg,#1F5F8B,#2E9D6A);color:#fff;font-family:var(--f-display);font-size:15.5px;font-weight:700;padding:14px 12px;text-align:right;white-space:nowrap;border:0}
+.m-table thead th:first-child{text-align:center;width:60px}
+.m-table tbody td{padding:10px;border-bottom:1px solid #E8EEF5;vertical-align:middle;background:#fff}
+.m-table tbody tr:nth-child(even) td{background:#F7FAFD}
+.m-table tbody tr:hover td{background:#EEF6FF}
+.m-table tbody tr:last-child td{border-bottom:0}
+.m-table td.n{text-align:center}
+.m-table td.n span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#F5D27A,#D9A441);color:#151B3D;font-weight:800;font-size:14px;box-shadow:0 3px 8px rgba(217,164,65,.35)}
+.m-table input,.m-table select,.m-table textarea{width:100%;min-width:120px;font:inherit;font-size:14px;border:1.5px solid #D6E4F0;border-radius:12px;padding:8px 10px;background:#fff;color:inherit;transition:border-color .2s,box-shadow .2s}
+.m-table input:focus,.m-table select:focus,.m-table textarea:focus{outline:none;border-color:#2E9D6A;box-shadow:0 0 0 3px rgba(46,157,106,.18)}
 .m-table textarea{min-width:190px;resize:vertical;line-height:1.7}
-.m-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.m-table select[data-mf="match"]{font-weight:700;min-width:130px}
+.m-table select[data-v="مطابق"]{background:#E3F6EC;border-color:#7FCDA6;color:#16673F}
+.m-table select[data-v="غير مطابق"]{background:#FDE8EC;border-color:#F0A3B3;color:#A12443}
+.m-table select[data-v="متقدّمة"]{background:#E6F0FC;border-color:#9CC0EC;color:#1F4F8B}
+.m-table select[data-v="متأخرة"]{background:#FFF1E0;border-color:#F3C08A;color:#9A5410}
+.m-table .lk[data-mdel]{font-size:18px;opacity:.55;text-decoration:none}
+.m-table .lk[data-mdel]:hover{opacity:1}
+.m-sum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.m-sum span{border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:700}
+.m-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
 
 /* ===== v12: متابعة المديرة لمساحة الوكيلة (عرض فقط) ===== */
 .fw-stats{display:flex;gap:10px;flex-wrap:wrap}
@@ -883,7 +902,7 @@ body.has-sbar footer{padding-bottom:120px}
       <button class="back" data-adm-back><svg><use href="#i-back"/></svg>العودة إلى لوحة المتابعة</button>
       <div class="vhead" style="background:linear-gradient(135deg,#1F5F8B,#2E9D6A 60%,#B88A1E)"><svg viewBox="0 0 100 100"><path d="M14 26c12-6 25-6 36 2v52c-11-8-24-8-36-2z" fill="#fff"/><path d="M86 26c-12-6-25-6-36 2v52c11-8 24-8 36-2z" fill="#E6F2FF"/><path d="M22 40h18M22 52h18M22 64h12" stroke="#1F5F8B" stroke-width="3.5" stroke-linecap="round"/><path d="m58 54 7 7 13-15" stroke="#2E9D6A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>مطابقة المنهج</h2><p>اكتبي وعدّلي مباشرة في الجدول، ثم اضغطي «حفظ الجدول»</p></div></div>
       <div class="panel">
-        <div class="tscroll"><table class="adm-table m-table"><thead><tr><th>م</th><th>اسم المعلمة</th><th>التاريخ</th><th>عنوان الدرس</th><th>المطابقة</th><th>الملاحظة</th><th></th></tr></thead><tbody id="m-body"></tbody></table></div>
+        <div class="m-sum" id="m-sum"></div><div class="m-wrap"><table class="m-table"><thead><tr><th>م</th><th>اسم المعلمة</th><th>التاريخ</th><th>عنوان الدرس</th><th>المطابقة</th><th>الملاحظة</th><th></th></tr></thead><tbody id="m-body"></tbody></table></div>
         <div class="m-acts"><button type="button" class="btn btn-ghost" id="m-add">＋ إضافة صف</button><button type="button" class="btn btn-gold" id="m-save">حفظ الجدول</button><button type="button" class="btn btn-ghost" id="m-print">طباعة الجدول</button><span class="msg" id="m-msg" role="status"></span></div>
         <p class="hint" id="m-when"></p>
       </div>
@@ -2066,9 +2085,10 @@ function mItem(){return viceFiles.filter(f=>f.domain==="manhaj").sort((a,b)=>Dat
 function mLoad(){const it=mItem();let rows=null;if(it){try{const d=JSON.parse(it.descr||"{}");if(Array.isArray(d.rows))rows=d.rows;}catch(e){}}if(!rows)rows=teachers.map(t=>({name:t.name,date:"",lesson:"",match:"",note:""}));mRows=rows;}
 function openMatch(){if(!isVice())return;curT=null;curD=null;mLoad();showView("match");renderMatch();toMain();}
 function renderMatch(){const tb=$("#m-body");if(!tb)return;const names=teachers.map(t=>t.name);
-  tb.innerHTML=mRows.map((r,i)=>{const ns=(!r.name||names.includes(r.name))?names:[r.name,...names];return `<tr data-mi="${i}"><td class="n">${ar(i+1)}</td><td><select data-mf="name" aria-label="اسم المعلمة"><option value="">— اختاري —</option>${ns.map(n=>`<option${n===r.name?" selected":""}>${esc(n)}</option>`).join("")}</select></td><td><input type="date" data-mf="date" value="${esc(r.date||"")}" aria-label="التاريخ"></td><td><input type="text" data-mf="lesson" value="${esc(r.lesson||"")}" placeholder="عنوان الدرس" aria-label="عنوان الدرس"></td><td><select data-mf="match" aria-label="المطابقة"><option value="">—</option>${M_OPTS.map(o=>`<option${o===r.match?" selected":""}>${o}</option>`).join("")}</select></td><td><textarea data-mf="note" rows="1" placeholder="ملاحظة" aria-label="الملاحظة">${esc(r.note||"")}</textarea></td><td><button type="button" class="lk" data-mdel="${i}" aria-label="حذف الصف">🗑️</button></td></tr>`;}).join("");
-  const it=mItem();$("#m-when").textContent=it?"آخر حفظ: "+shortDT(Date.parse(it.created_at)):"لم يُحفظ الجدول بعد.";}
-function mEdit(e){const el=e.target.closest&&e.target.closest("#m-body [data-mf]");if(!el)return;const i=+el.closest("tr").dataset.mi;if(!mRows[i])return;mRows[i][el.dataset.mf]=el.value;const m=$("#m-msg");m.className="msg";m.textContent="توجد تعديلات لم تُحفظ بعد";}
+  tb.innerHTML=mRows.map((r,i)=>{const ns=(!r.name||names.includes(r.name))?names:[r.name,...names];return `<tr data-mi="${i}"><td class="n"><span>${ar(i+1)}</span></td><td><select data-mf="name" aria-label="اسم المعلمة"><option value="">— اختاري —</option>${ns.map(n=>`<option${n===r.name?" selected":""}>${esc(n)}</option>`).join("")}</select></td><td><input type="date" data-mf="date" value="${esc(r.date||"")}" aria-label="التاريخ"></td><td><input type="text" data-mf="lesson" value="${esc(r.lesson||"")}" placeholder="عنوان الدرس" aria-label="عنوان الدرس"></td><td><select data-mf="match" data-v="${esc(r.match||"")}" aria-label="المطابقة"><option value="">—</option>${M_OPTS.map(o=>`<option${o===r.match?" selected":""}>${o}</option>`).join("")}</select></td><td><textarea data-mf="note" rows="1" placeholder="ملاحظة" aria-label="الملاحظة">${esc(r.note||"")}</textarea></td><td><button type="button" class="lk" data-mdel="${i}" aria-label="حذف الصف">🗑️</button></td></tr>`;}).join("");
+  const it=mItem();$("#m-when").textContent=it?"آخر حفظ: "+shortDT(Date.parse(it.created_at)):"لم يُحفظ الجدول بعد.";mSum();}
+function mSum(){const el=$("#m-sum");if(!el)return;const C={"مطابق":["#E3F6EC","#16673F"],"غير مطابق":["#FDE8EC","#A12443"],"متقدّمة":["#E6F0FC","#1F4F8B"],"متأخرة":["#FFF1E0","#9A5410"]};el.innerHTML=`<span style="background:#EEF1F8;color:#151B3D">👩‍🏫 ${ar(mRows.length)} صف</span>`+M_OPTS.map(o=>{const n=mRows.filter(r=>r.match===o).length;return `<span style="background:${C[o][0]};color:${C[o][1]}">${o}: ${ar(n)}</span>`;}).join("");}
+function mEdit(e){const el=e.target.closest&&e.target.closest("#m-body [data-mf]");if(!el)return;const i=+el.closest("tr").dataset.mi;if(!mRows[i])return;mRows[i][el.dataset.mf]=el.value;if(el.dataset.mf==="match"){el.dataset.v=el.value;mSum();}const m=$("#m-msg");m.className="msg";m.textContent="توجد تعديلات لم تُحفظ بعد";}
 document.addEventListener("input",mEdit);document.addEventListener("change",mEdit);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mdel]");if(!b)return;mRows.splice(+b.dataset.mdel,1);renderMatch();const m=$("#m-msg");m.className="msg";m.textContent="توجد تعديلات لم تُحفظ بعد";});
 $("#m-add").onclick=()=>{mRows.push({name:"",date:"",lesson:"",match:"",note:""});renderMatch();};
