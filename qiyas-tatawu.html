@@ -131,7 +131,7 @@ function send(){
 
 // ===== صفحة المعلمة =====
 var ROWS=[],CODE='';
-function login(){CODE=$('tCode').value.trim();rpc('vt_results',{p_code:CODE}).then(function(r){if(r&&r.err){$('tErr').textContent='الرمز غير صحيح';$('tErr').classList.remove('hide');return}ROWS=(r.rows||[]).map(function(x){return x.data}).filter(function(d){return d&&d.kind!=='t'});$('tLogin').classList.add('hide');$('tView').classList.remove('hide');draw()}).catch(function(){$('tErr').textContent='تعذّر الاتصال';$('tErr').classList.remove('hide')})}
+function login(){CODE=$('tCode').value.trim();rpc('vt_results',{p_code:CODE}).then(function(r){if(r&&r.err){$('tErr').textContent='الرمز غير صحيح';$('tErr').classList.remove('hide');return}ROWS=(r.rows||[]).map(function(x){return x.data}).filter(function(d){return d&&d.kind!=='t'&&d.kind!=='n'});$('tLogin').classList.add('hide');$('tView').classList.remove('hide');draw()}).catch(function(){$('tErr').textContent='تعذّر الاتصال';$('tErr').classList.remove('hide')})}
 function pct(a,b){return b?Math.round(a/b*100):0}
 function barRow(label,p,txt){return '<div class="bar"><span>'+esc(label)+'</span><i><s style="width:'+p+'%"></s></i><b>'+txt+'</b></div>'}
 function draw(){

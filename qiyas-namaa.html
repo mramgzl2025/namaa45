@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قياس أثر ملتقى نماء المهني – استبانة المعلمات – الثانوية الخامسة والأربعون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0f4c45;--mint:#e3f2ec;--acc:#e8603c;--ink:#1d2b28;--mute:#5f6f6b;--line:#cfe0da;--bg:#f5f8f6;--card:#fff;--ok:#1f9d6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 50px}
+header{display:flex;gap:14px;align-items:center;margin:4px 0 16px}
+.seal{width:60px;height:60px;flex:none;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 0 0 4px var(--mint)}
+h1{font-size:23px;margin:0;color:var(--deep)}
+.sub{margin:2px 0 0;color:var(--mute);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3.5vw,28px);box-shadow:0 8px 24px rgba(15,76,69,.07);margin-bottom:16px}
+.note{background:var(--mint);border-radius:14px;padding:12px 16px;margin:0}
+h2{font-size:19px;margin:0 0 12px;color:var(--deep)}
+.q{margin:0 0 18px}
+.q>b{display:block;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15.5px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.lk{border-top:1px solid var(--line);padding:12px 0}
+.lk p{margin:0 0 8px;font-weight:500}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{font:inherit;font-size:13.5px;line-height:1.3;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 2px;cursor:pointer;min-height:52px}
+.scale button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.stars{display:flex;gap:6px;direction:ltr;justify-content:flex-end}
+.stars button{font-size:34px;background:none;border:0;cursor:pointer;color:#cfd8d5;padding:0 2px}
+.stars button.on{color:#f2b01e}
+textarea,input[type=text],input[type=password]{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.btn{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:14px;min-height:52px;padding:10px 26px;background:var(--deep);color:#fff;cursor:pointer;width:100%}
+.btn.sec{background:var(--mint);color:var(--deep);width:auto;font-size:15px;min-height:42px}
+.err{color:#b3261e;font-weight:700;margin:10px 0 0}
+.hide{display:none}
+.done{text-align:center;padding:30px 10px}
+.done .big{font-size:64px}
+.miss{outline:3px solid #f3b4a3;outline-offset:4px;border-radius:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 120px 52px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.bar i{display:block;height:12px;border-radius:99px;background:var(--mint);overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--deep)}
+.bar b{text-align:left;direction:ltr}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.st{background:var(--mint);border-radius:14px;padding:10px 12px;text-align:center}
+.st b{display:block;font-size:26px;color:var(--deep)}
+.open li{margin-bottom:6px}
+@media(max-width:520px){.scale button{font-size:12px}.bar{grid-template-columns:minmax(0,1fr) 70px 46px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="seal">🌱</div><div><h1>قياس أثر ملتقى نماء المهني</h1><p class="sub">الثانوية الخامسة والأربعون · استبانة المعلمات · ١٤٤٨هـ</p></div></header>
+
+<div id="vForm">
+ <div class="card"><p class="note">زميلتي العزيزة، هذه الاستبانة <b>بدون اسم</b>، هدفها قياس أثر منصة <b>«ملتقى نماء المهني»</b> على عملك وتوثيق أدائك ونموك المهني؛ لتطويرها في الفترة القادمة. لا تستغرق أكثر من ٣ دقائق. شاكرة تعاونك 🌷</p></div>
+
+ <div class="card">
+  <h2>أولاً: بياناتك</h2>
+  <div class="q" id="qHrs"><b>١. صفتك في المدرسة</b><div class="chips" id="hrs"></div></div>
+  <div class="q" id="qUse"><b>٢. كم مرة تستخدمين نماء؟</b><div class="chips" id="use"></div></div>
+  <div class="q" id="qBefore"><b>٣. كيف كنتِ تحفظين شواهدك قبل نماء؟ (اختاري كل ما ينطبق)</b><div class="chips" id="before"></div></div>
+  <div class="q" id="qFeat"><b>٤. ما الخدمات التي استخدمتِها في نماء؟ (اختاري كل ما ينطبق)</b><div class="chips" id="feat"></div></div>
+ </div>
+
+ <div class="card"><h2>ثانياً: أثر نماء</h2><p class="sub" style="margin:0 0 6px">اختاري مدى موافقتك على كل عبارة.</p><div id="likert"></div></div>
+
+ <div class="card">
+  <h2>ثالثاً: رأيك العام</h2>
+  <div class="q" id="qStar"><b>تقييمك العام لمنصة نماء</b><div class="stars" id="stars"></div></div>
+  <div class="q"><b>ما أبرز أثر لمستِه من استخدام نماء؟ (اختياري)</b><textarea id="t1" maxlength="600"></textarea></div>
+  <div class="q"><b>ما اقتراحك لتطوير نماء؟ (اختياري)</b><textarea id="t2" maxlength="600"></textarea></div>
+  <button class="btn" id="send">إرسال</button>
+  <p class="err hide" id="err"></p>
+ </div>
+</div>
+
+<div id="vDone" class="card done hide"><div class="big">💚</div><h2>شكراً لكِ زميلتي!</h2><p>تم استلام إجاباتك. رأيك يصنع الفرق في تطوير نماء. 🌸</p></div>
+
+<div id="tLogin" class="card hide"><h2>صفحة النتائج</h2><input type="password" id="tCode" placeholder="الرمز" inputmode="numeric"><p></p><button class="btn" id="tGo">دخول</button><p class="err hide" id="tErr"></p></div>
+<div id="tView" class="hide"></div>
+</div>
+
+<script>
+var SB='https://fjvtdpiblvunztvlocvy.supabase.co/rest/v1/rpc/';
+var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZqdnRkcGlibHZ1bnp0dmxvY3Z5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1MTAxNjQsImV4cCI6MjEwODA4NjE2NH0.xbi6NgVfe54NH7-PClPWLCxP-6yvmlSgFUoVBNS_Nes';
+function rpc(fn,body){return fetch(SB+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function AR(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+var HRS=['معلمة','إدارية','وكيلة / قائدة'];
+var USE=['يومياً','أسبوعياً','شهرياً','نادراً'];
+var BEFORE=['ملف ورقي','ملفات متفرقة في الجوال','قوقل درايف','مجموعات الواتساب','لم أكن أوثّق بانتظام'];
+var FEAT=['رفع الشواهد والملفات','الاختيار من قوقل درايف','رفع الفيديو والروابط','مجال التأمل الذاتي','مجال النمو المهني','الاطلاع على ملفي كاملاً'];
+var SCALE=['لا أوافق بشدة','لا أوافق','محايدة','أوافق','أوافق بشدة'];
+var DOM=[
+ ['سهولة الاستخدام',['الدخول إلى ملفي سهل وسريع.','رفع الشاهد سهل ولا يحتاج وقتاً طويلاً.','تصميم المنصة واضح والأيقونات تعبّر عن محتواها.','تعمل المنصة بشكل جيد على الجوال.']],
+ ['تنظيم الشواهد وتوثيق الأعمال',['ساعدني نماء في جمع شواهدي في مكان واحد.','تقسيم المجالات يطابق عناصر الأداء الوظيفي.','وفّر عليّ نماء الوقت والجهد مقارنة بالملف الورقي.','أصبحت أوثّق أعمالي أولاً بأول.']],
+ ['النمو المهني والتأمل الذاتي',['شجّعني نماء على التأمل في ممارساتي التدريسية.','حفّزني نماء على تنفيذ ممارسات وأنشطة جديدة.','زاد وعيي بمتطلبات التقويم الذاتي والخارجي.']],
+ ['المتابعة والتواصل مع الإدارة',['سهّل نماء متابعة الإدارة لأعمالي.','أشعر أن ملفي آمن وسري.','أصبحت ملاحظات الإدارة على أعمالي أوضح وأسرع.']],
+ ['الرضا والاستمرارية',['أرغب في الاستمرار باستخدام نماء العام القادم.','أنصح بتعميم فكرة نماء على مدارس أخرى.']]
+];
+var ITEMS=[];DOM.forEach(function(d,di){d[1].forEach(function(t){ITEMS.push({d:di,t:t})})});
+var A={hrs:null,use:null,before:[],feat:[],lk:{},star:0};
+
+function chips(id,list,multi,key){var h='';list.forEach(function(t,i){h+='<button type="button" class="chip" data-i="'+i+'">'+esc(t)+'</button>'});$(id).innerHTML=h;
+ $(id).onclick=function(e){var b=e.target.closest('.chip');if(!b)return;var i=+b.dataset.i;
+  if(multi){var k=A[key].indexOf(i);if(k<0)A[key].push(i);else A[key].splice(k,1);b.classList.toggle('on');}
+  else{A[key]=i;[].forEach.call($(id).children,function(c){c.classList.toggle('on',c===b)})}
+  var q=$(id).parentNode;q.classList.remove('miss')}}
+function buildForm(){
+ chips('hrs',HRS,false,'hrs');chips('use',USE,false,'use');chips('before',BEFORE,true,'before');chips('feat',FEAT,true,'feat');
+ var h='',n=0;DOM.forEach(function(d,di){h+='<h2 style="margin-top:14px;font-size:17px">'+esc(d[0])+'</h2>';d[1].forEach(function(t){n++;
+  h+='<div class="lk" id="lk'+(n-1)+'"><p>'+AR(n)+'. '+esc(t)+'</p><div class="scale" data-q="'+(n-1)+'">';
+  for(var v=5;v>=1;v--)h+='<button type="button" data-v="'+v+'">'+SCALE[v-1]+'</button>';h+='</div></div>'})});
+ $('likert').innerHTML=h;
+ $('likert').onclick=function(e){var b=e.target.closest('.scale button');if(!b)return;var s=b.parentNode;A.lk[s.dataset.q]=+b.dataset.v;[].forEach.call(s.children,function(c){c.classList.toggle('on',c===b)});s.parentNode.classList.remove('miss')};
+ var sh='';for(var i=5;i>=1;i--)sh+='<button type="button" data-v="'+i+'">★</button>';$('stars').innerHTML=sh;
+ $('stars').onclick=function(e){var b=e.target.closest('button');if(!b)return;A.star=+b.dataset.v;[].forEach.call($('stars').children,function(c){c.classList.toggle('on',+c.dataset.v<=A.star)});$('qStar').classList.remove('miss')};
+ $('send').onclick=send;
+}
+function send(){
+ document.querySelectorAll('.miss').forEach(function(x){x.classList.remove('miss')});
+ var miss=[];if(A.hrs===null)miss.push('qHrs');if(A.use===null)miss.push('qUse');if(!A.before.length)miss.push('qBefore');if(!A.feat.length)miss.push('qFeat');
+ ITEMS.forEach(function(x,i){if(!A.lk[i])miss.push('lk'+i)});if(!A.star)miss.push('qStar');
+ if(miss.length){miss.forEach(function(m){$(m).classList.add('miss')});$('err').textContent='فضلاً أجيبي عن جميع الأسئلة المحددة (الأسئلة المكتوبة اختيارية).';$('err').classList.remove('hide');$(miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+ var data={v:1,kind:'n',hrs:HRS[A.hrs],use:USE[A.use],before:A.before.map(function(i){return BEFORE[i]}),feat:A.feat.map(function(i){return FEAT[i]}),lk:ITEMS.map(function(x,i){return A.lk[i]}),star:A.star,t1:$('t1').value.trim().slice(0,600),t2:$('t2').value.trim().slice(0,600)};
+ $('send').disabled=true;$('send').textContent='جارٍ الإرسال…';$('err').classList.add('hide');
+ rpc('vt_submit',{p_data:data}).then(function(r){if(r!==true)throw 0;try{localStorage.setItem('namaa_qiyas_done','1')}catch(e){}$('vForm').classList.add('hide');$('vDone').classList.remove('hide');scrollTo(0,0)})
+ .catch(function(){$('send').disabled=false;$('send').textContent='إرسال';$('err').textContent='تعذّر الإرسال، تأكدي من الإنترنت وحاولي مرة أخرى.';$('err').classList.remove('hide')});
+}
+
+// ===== صفحة النتائج =====
+var ROWS=[],CODE='';
+function login(){CODE=$('tCode').value.trim();rpc('vt_results',{p_code:CODE}).then(function(r){if(r&&r.err){$('tErr').textContent='الرمز غير صحيح';$('tErr').classList.remove('hide');return}ROWS=(r.rows||[]).map(function(x){return x.data}).filter(function(d){return d&&d.kind==='n'});$('tLogin').classList.add('hide');$('tView').classList.remove('hide');draw()}).catch(function(){$('tErr').textContent='تعذّر الاتصال';$('tErr').classList.remove('hide')})}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function barRow(label,p,txt){return '<div class="bar"><span>'+esc(label)+'</span><i><s style="width:'+p+'%"></s></i><b>'+txt+'</b></div>'}
+function countList(key,list){var n=ROWS.length,h='';list.forEach(function(o){var c=ROWS.filter(function(r){var v=r[key];return Array.isArray(v)?v.indexOf(o)>=0:v===o}).length;h+=barRow(o,pct(c,n),AR(c))});return h}
+function draw(){
+ var n=ROWS.length,h='<div class="card"><h2>📊 نتائج قياس أثر ملتقى نماء المهني</h2>';
+ if(!n){$('tView').innerHTML=h+'<p>لا توجد إجابات حتى الآن.</p><button class="btn sec" onclick="login()">تحديث</button></div>';return}
+ var stars=ROWS.reduce(function(s,r){return s+r.star},0)/n;
+ var agree=0,tot=0;ROWS.forEach(function(r){r.lk.forEach(function(v){tot++;if(v>=4)agree++})});
+ h+='<div class="stats"><div class="st"><b>'+AR(n)+'</b><small>عدد المعلمات المستجيبات</small></div><div class="st"><b>'+AR(stars.toFixed(1))+' / ٥</b><small>متوسط التقييم العام</small></div><div class="st"><b>'+AR(pct(agree,tot))+'٪</b><small>نسبة الموافقة على الأثر</small></div></div>';
+ h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" onclick="login()">🔄 تحديث</button><button class="btn sec" onclick="xls()">⬇️ تنزيل النتائج Excel</button></div></div>';
+ h+='<div class="card"><h2>متوسط الأثر في كل محور (من ٥)</h2>';
+ DOM.forEach(function(d,di){var s=0,c=0;ITEMS.forEach(function(x,i){if(x.d===di)ROWS.forEach(function(r){s+=r.lk[i];c++})});var m=c?s/c:0;h+=barRow(d[0],m/5*100,AR(m.toFixed(1)))});
+ h+='</div><div class="card"><h2>نسبة الموافقة على كل عبارة (أوافق + أوافق بشدة)</h2>';
+ ITEMS.forEach(function(x,i){var a=ROWS.filter(function(r){return r.lk[i]>=4}).length;var p=pct(a,n);h+=barRow(AR(i+1)+'. '+x.t,p,AR(p)+'٪')});
+ h+='</div><div class="card"><h2>قبل نماء: طريقة حفظ الشواهد</h2>'+countList('before',BEFORE);
+ h+='<h2 style="margin-top:16px">الخدمات المستخدمة في نماء</h2>'+countList('feat',FEAT);
+ h+='<h2 style="margin-top:16px">مدى الاستخدام</h2>'+countList('use',USE);
+ h+='<h2 style="margin-top:16px">صفة المستجيبات</h2>'+countList('hrs',HRS)+'</div>';
+ [['t1','أبرز أثر لمسته المعلمات'],['t2','اقتراحات المعلمات للتطوير']].forEach(function(k){var L=ROWS.map(function(r){return r[k[0]]}).filter(Boolean);h+='<div class="card"><h2>'+k[1]+' ('+AR(L.length)+')</h2>'+(L.length?'<ul class="open">'+L.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'<p class="sub">لا يوجد</p>')+'</div>'});
+ $('tView').innerHTML=h;
+}
+function xls(){
+ var go=function(){var wb=XLSX.utils.book_new(),n=ROWS.length;
+  var a=[['المحور','العبارة','أوافق بشدة','أوافق','محايدة','لا أوافق','لا أوافق بشدة','المتوسط من 5','نسبة الموافقة %']];
+  ITEMS.forEach(function(x,i){var c=[0,0,0,0,0,0],s=0;ROWS.forEach(function(r){c[r.lk[i]]++;s+=r.lk[i]});a.push([DOM[x.d][0],x.t,c[5],c[4],c[3],c[2],c[1],n?Math.round(s/n*100)/100:0,pct(c[5]+c[4],n)])});
+  var w=XLSX.utils.aoa_to_sheet(a);w['!cols']=[{wch:28},{wch:55},{wch:11},{wch:9},{wch:9},{wch:10},{wch:13},{wch:12},{wch:14}];w['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w,'تحليل العبارات');
+  var b=[['المحور','متوسط الأثر من 5']];DOM.forEach(function(d,di){var s=0,c=0;ITEMS.forEach(function(x,i){if(x.d===di)ROWS.forEach(function(r){s+=r.lk[i];c++})});b.push([d[0],c?Math.round(s/c*100)/100:0])});
+  b.push([]);b.push(['عدد المستجيبات',n]);b.push(['متوسط التقييم العام من 5',n?Math.round(ROWS.reduce(function(s,r){return s+r.star},0)/n*100)/100:0]);
+  [['before','قبل نماء: طريقة حفظ الشواهد',BEFORE],['feat','الخدمات المستخدمة',FEAT],['use','مدى الاستخدام',USE],['hrs','الصفة',HRS]].forEach(function(g){b.push([]);b.push([g[1],'العدد']);g[2].forEach(function(o){b.push([o,ROWS.filter(function(r){var v=r[g[0]];return Array.isArray(v)?v.indexOf(o)>=0:v===o}).length])})});
+  var w2=XLSX.utils.aoa_to_sheet(b);w2['!cols']=[{wch:40},{wch:16}];w2['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w2,'ملخص المحاور');
+  var c=[['م','الصفة','الاستخدام','قبل نماء','الخدمات'].concat(ITEMS.map(function(x,i){return 'ع'+(i+1)})).concat(['التقييم العام','أبرز أثر','الاقتراح'])];
+  ROWS.forEach(function(r,i){c.push([i+1,r.hrs,r.use,(r.before||[]).join('، '),(r.feat||[]).join('، ')].concat(r.lk).concat([r.star,r.t1,r.t2]))});
+  var w3=XLSX.utils.aoa_to_sheet(c);w3['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w3,'جميع الإجابات');
+  XLSX.writeFile(wb,'قياس أثر ملتقى نماء المهني.xlsx')};
+ if(window.XLSX)return go();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=go;document.head.appendChild(s);
+}
+
+window.onhashchange=function(){location.reload()};
+if(location.hash==='#teacher'){$('vForm').classList.add('hide');$('tLogin').classList.remove('hide');$('tGo').onclick=login;$('tCode').onkeydown=function(e){if(e.key==='Enter')login()}}
+else{buildForm();var done=null;try{done=localStorage.getItem('namaa_qiyas_done')}catch(e){}if(done){$('vForm').classList.add('hide');$('vDone').classList.remove('hide')}}
+</script>
+</body>
+</html>
