@@ -165,6 +165,7 @@ textarea.copy{width:100%;height:120px;font:13px/1.4 monospace;direction:ltr;marg
     <div class="scroll"><table><thead><tr><th>#</th><th>الطالبة</th><th>الحالة</th><th>الدرجة /٢٢</th><th>المرصودة /١٥</th><th>مرات الخروج</th><th class="hide-s">المدة</th><th></th></tr></thead><tbody id="tBody"></tbody></table></div>
     <div class="qfoot"><button class="btn" id="tXls">⬇️ تنزيل Excel (كل الشعب)</button><button class="btn ghost" id="tCopy">📋 نسخ الدرجات</button></div>
     <div class="qfoot" style="margin-top:10px;justify-content:flex-start"><button class="btn" id="tSchB">⬇️ نتيجة دراسة وتحليل الاختبار (نموذج المدرسة – كل الشعب)</button></div>
+    <div class="qfoot" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap;gap:8px"><span class="note" style="align-self:center">تحليل كل شعبة في ملف:</span><span id="tSchS" style="display:contents"></span></div>
     <section id="tAna" style="margin-top:22px"></section>
     <textarea class="copy" id="tTxt" style="display:none" readonly></textarea>
     <p class="note">⚠️ تظهر بجانب الطالبة إذا خرجت من الصفحة، أو أجابت ١٠ أسئلة أو أكثر في أقل من ٥ ثوانٍ. «إعادة فتح» تحذف إجابات الطالبة وتسمح لها بالدخول من جديد.</p>
@@ -351,16 +352,18 @@ function anaSheets(wb){const ks=Object.keys(SECTIONS),all=ks.flatMap(rowsOf),M=M
  const w3=XLSX.utils.aoa_to_sheet(c);w3['!cols']=[{wch:10},{wch:28},{wch:12},{wch:9}];w3['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w3,'الخطة العلاجية')}
 // ===== ملف تحليل النتائج (نموذج المدرسة) =====
 const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-async function schoolXls(){$('tLoad').textContent='جارٍ تجهيز الملف…';
+async function schoolXls(one){const only=typeof one==='string'?one:null;$('tLoad').textContent='جارٍ تجهيز الملف…';
  try{if(!window.JSZip)await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');if(!window.Q45T)await loadJs('q45tmpl.js?v=2');
  const z=await JSZip.loadAsync(Q45T,{base64:true});let s=await z.file('xl/worksheets/sheet1.xml').async('string'),s2=await z.file('xl/worksheets/sheet2.xml').async('string');
- const C='GIKMOQ';Object.keys(SECTIONS).forEach((k,ci)=>{let r=5;rowsOf(k).forEach(o=>{if(o.r&&o.r.status==='done'&&r<=105&&ci<6){const ref=C[ci]+r;s=s.replace(new RegExp('<c r="'+ref+'"( s="\\d+")?/>'),(m,st)=>`<c r="${ref}"${st||''}><v>${RS(o.r.score)}</v></c>`);r++}})});
+ const C='GIKMOQ';Object.keys(SECTIONS).forEach((k,ci)=>{if(only&&k!==only)return;let r=5;rowsOf(k).forEach(o=>{if(o.r&&o.r.status==='done'&&r<=105&&ci<6){const ref=C[ci]+r;s=s.replace(new RegExp('<c r="'+ref+'"( s="\\d+")?/>'),(m,st)=>`<c r="${ref}"${st||''}><v>${RS(o.r.score)}</v></c>`);r++}})});
  s=s.replace('<c r="A19" s="63"><v>22</v></c>',`<c r="A19" s="63"><v>${MAXR()}</v></c>`);
  const lab=QZ==='try1'?'اختبار تجريبي':'الفترة الثانية';s=s.split('الفترة الثانية').join(lab);s2=s2.split('الفترة الثانية').join(lab);
- z.file('xl/worksheets/sheet1.xml',s);z.file('xl/worksheets/sheet2.xml',s2);const blob=await z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='نتيجة دراسة وتحليل اختبار - '+lab+' - أحياء 1.xlsx';document.body.appendChild(a);a.click();a.remove();$('tLoad').textContent='✓ تم تنزيل الملف'}
+ z.file('xl/worksheets/sheet1.xml',s);z.file('xl/worksheets/sheet2.xml',s2);if(only){let ss=await z.file('xl/sharedStrings.xml').async('string');ss=ss.replace('الأول الثانوي','الأول الثانوي – شعبة '+only);z.file('xl/sharedStrings.xml',ss)}const blob=await z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='نتيجة دراسة وتحليل اختبار - '+lab+' - أحياء 1'+(only?' - '+only:'')+'.xlsx';document.body.appendChild(a);a.click();a.remove();$('tLoad').textContent='✓ تم تنزيل الملف'}
  catch(e){$('tLoad').textContent='تعذّر تجهيز الملف، حاولي مرة أخرى'}}
-$('tSchB').onclick=schoolXls;
+$('tSchB').onclick=()=>schoolXls();
+$('tSchS').innerHTML=Object.keys(SECTIONS).map(k=>`<button class="btn ghost" data-sch="${esc(k)}">⬇️ ${esc(k)}</button>`).join('');
+$('tSchS').onclick=e=>{const b=e.target.closest('[data-sch]');if(b)schoolXls(b.dataset.sch)};
 // ===== وقت الاختبار =====
 const fmtD=s=>new Date(s).toLocaleString('ar-SA',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
 function closedMsg(w){const n=Date.now(),o=w&&w.opens?Date.parse(w.opens):null,c=w&&w.closes?Date.parse(w.closes):null;
