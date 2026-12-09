@@ -162,7 +162,7 @@ textarea.copy{width:100%;height:120px;font:13px/1.4 monospace;direction:ltr;marg
     <div class="win"><b>⏰ وقت الاختبار</b> <span id="wNow" class="note"></span><div class="wrow"><label>يبدأ<input type="datetime-local" id="wO"></label><label>ينتهي<input type="datetime-local" id="wC"></label><button class="btn" id="wSave">حفظ الوقت</button><button class="btn ghost" id="wStop">إيقاف الاختبار الآن</button></div></div>
     <div class="tabs" id="tTabs"></div>
     <div class="stats" id="tStats"></div>
-    <div class="scroll"><table><thead><tr><th>#</th><th>الطالبة</th><th>الحالة</th><th>الدرجة /٢٢</th><th>مرات الخروج</th><th class="hide-s">المدة</th><th></th></tr></thead><tbody id="tBody"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>الطالبة</th><th>الحالة</th><th>الدرجة /٢٢</th><th>المرصودة /١٥</th><th>مرات الخروج</th><th class="hide-s">المدة</th><th></th></tr></thead><tbody id="tBody"></tbody></table></div>
     <div class="qfoot"><button class="btn" id="tXls">⬇️ تنزيل Excel (كل الشعب)</button><button class="btn ghost" id="tCopy">📋 نسخ الدرجات</button></div>
     <div class="qfoot" style="margin-top:10px;justify-content:flex-start"><button class="btn" id="tSchB">⬇️ نتيجة دراسة وتحليل الاختبار (نموذج المدرسة – كل الشعب)</button></div>
     <section id="tAna" style="margin-top:22px"></section>
@@ -294,15 +294,15 @@ function grade(r){const K=TD.key||{},A=(r.state&&r.state.ans)||{};const det=[];Q
  if(q.m)ok=!!a&&Array.isArray(k)&&k.every((j,i)=>a[i]===j);else ok=a===k;det.push({q,a,ok,k})});return det}
 function drawT(){
  $('tTabs').innerHTML=Object.keys(SECTIONS).map(k=>`<button class="btn ${k===tSec?'':'ghost'}" data-t="${esc(k)}">${esc(k)}</button>`).join('');
- const rows=rowsOf(tSec),done=rows.filter(x=>x.r&&x.r.status==='done'),sc=done.map(x=>x.r.score);
+ const rows=rowsOf(tSec),done=rows.filter(x=>x.r&&x.r.status==='done'),sc=done.map(x=>RS(x.r.score));
  const avg=sc.length?(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1):'—';
  $('tStats').innerHTML=[['سلّمت',AR(done.length)+' / '+AR(rows.length)],['المتوسط',AR(avg)],['أعلى درجة',sc.length?AR(Math.max(...sc)):'—'],['أدنى درجة',sc.length?AR(Math.min(...sc)):'—']].map(([a,b])=>`<div class="st"><small>${a}</small><b>${b}</b></div>`).join('');
  $('tBody').innerHTML=rows.map(({n,r},i)=>{
   const times=(r&&r.state&&r.state.times)||{};
   const status=!r?'<span class="tag t0">لم تحل</span>':r.status==='live'?'<span class="tag t1">تحل الآن</span>':'<span class="tag t2">سلّمت</span>';
   const fast=r&&Object.values(times).filter(t=>t<5).length>=10;const flag=r&&(r.leaves>0||fast);
-  let h=`<tr><td class="n">${AR(i+1)}</td><td>${esc(n)} ${flag?'<span class="warn" title="ملاحظة">⚠️</span>':''}</td><td>${status}</td><td class="n"><b>${r&&r.status==='done'?AR(r.score):'—'}</b></td><td class="n ${r&&r.leaves?'warn':''}">${r?AR(r.leaves):'—'}</td><td class="n hide-s">${r&&r.end?fmt(Math.round((r.end-r.start)/1000)):'—'}</td><td>${r?`<button class="lk" data-d="${esc(n)}">التفاصيل</button> <button class="lk" data-x="${esc(n)}">إعادة فتح</button>`:''}</td></tr>`;
-  if(open===n&&r){h+=`<tr class="det"><td colspan="7">${fast?'<p class="warn">أجابت ١٠ أسئلة أو أكثر في أقل من ٥ ثوانٍ.</p>':''}<ol>${grade(r).map(({q,a,ok,k})=>{let ans,right;
+  let h=`<tr><td class="n">${AR(i+1)}</td><td>${esc(n)} ${flag?'<span class="warn" title="ملاحظة">⚠️</span>':''}</td><td>${status}</td><td class="n">${r&&r.status==='done'?AR(r.score):'—'}</td><td class="n"><b>${r&&r.status==='done'?AR(RS(r.score)):'—'}</b></td><td class="n ${r&&r.leaves?'warn':''}">${r?AR(r.leaves):'—'}</td><td class="n hide-s">${r&&r.end?fmt(Math.round((r.end-r.start)/1000)):'—'}</td><td>${r?`<button class="lk" data-d="${esc(n)}">التفاصيل</button> <button class="lk" data-x="${esc(n)}">إعادة فتح</button>`:''}</td></tr>`;
+  if(open===n&&r){h+=`<tr class="det"><td colspan="8">${fast?'<p class="warn">أجابت ١٠ أسئلة أو أكثر في أقل من ٥ ثوانٍ.</p>':''}<ol>${grade(r).map(({q,a,ok,k})=>{let ans,right;
    if(q.m){ans=a?q.L.map((l,i)=>a[i]!==undefined?q.R[a[i]]:'—').join(' / '):'لم تُجب';right=Array.isArray(k)?k.map(j=>q.R[j]).join(' / '):''}
    else{ans=a===undefined?'لم تُجب':q.o[a];right=k!==undefined?q.o[k]:''}
    return `<li class="${ok?'y':'x'}">${ok?'✓':'✗'} ${esc(q.q)} — إجابتها: <b>${esc(ans)}</b>${ok?'':` · الصحيحة: ${esc(right)}`} (${AR(times[q.id]??'—')} ث)</li>`}).join('')}</ol></td></tr>`}
@@ -312,48 +312,50 @@ $('tBody').onclick=async e=>{const d=e.target.closest('[data-d]'),x=e.target.clo
  if(d){open=open===d.dataset.d?null:d.dataset.d;drawT()}
  if(x){if(x.dataset.c!=='1'){x.dataset.c='1';x.textContent='تأكيد الإعادة؟ (تُحذف إجاباتها)';return}
   try{await rpc('q45_reopen',{p_code:tcode,p_quiz:QZ,p_sec:tSec,p_name:x.dataset.x})}catch(e){}loadT()}};
-function table(){return [['الشعبة','الطالبة','الدرجة من 22','مرات الخروج','الحالة']].concat(Object.keys(SECTIONS).flatMap(k=>rowsOf(k).map(({n,r})=>[k,n,r&&r.status==='done'?r.score:'',r?r.leaves:'',!r?'لم تحل':r.status==='done'?'سلّمت':'تحل الآن'])))}
+function table(){return [['الشعبة','الطالبة','الدرجة من 22','الدرجة المرصودة من 15','مرات الخروج','الحالة']].concat(Object.keys(SECTIONS).flatMap(k=>rowsOf(k).map(({n,r})=>[k,n,r&&r.status==='done'?r.score:'',r&&r.status==='done'?RS(r.score):'',r?r.leaves:'',!r?'لم تحل':r.status==='done'?'سلّمت':'تحل الآن'])))}
 $('tCopy').onclick=()=>{const t=table().map(r=>r.join('\t')).join('\n');
  const ta=$('tTxt');ta.value=t;ta.style.display='block';ta.select();try{navigator.clipboard.writeText(t).then(()=>{$('tCopy').textContent='✓ تم النسخ — الصقيه في Excel'},()=>{})}catch(e){}};
 $('tXls').onclick=()=>{if(!window.XLSX){$('tLoad').textContent='انتظري ثانية ثم حاولي';return}
  const wb=XLSX.utils.book_new();
- Object.keys(SECTIONS).forEach(k=>{const rows=[['م','الطالبة','الدرجة من 22','مرات الخروج','الحالة']].concat(rowsOf(k).map(({n,r},i)=>[i+1,n,r&&r.status==='done'?r.score:'',r?r.leaves:'',!r?'لم تحل':r.status==='done'?'سلّمت':'تحل الآن']));
-  const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:5},{wch:28},{wch:12},{wch:12},{wch:10}];ws['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,ws,k)});
+ Object.keys(SECTIONS).forEach(k=>{const rows=[['م','الطالبة','الدرجة من 22','الدرجة المرصودة من 15','مرات الخروج','الحالة']].concat(rowsOf(k).map(({n,r},i)=>[i+1,n,r&&r.status==='done'?r.score:'',r&&r.status==='done'?RS(r.score):'',r?r.leaves:'',!r?'لم تحل':r.status==='done'?'سلّمت':'تحل الآن']));
+  const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:5},{wch:28},{wch:12},{wch:18},{wch:12},{wch:10}];ws['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,ws,k)});
  anaSheets(wb);wb.Workbook={Views:[{RTL:true}]};XLSX.writeFile(wb,'درجات اختبار الفترة الثانية - أحياء 1.xlsx')};
 // ===== تحليل النتائج =====
 const MAXS=()=>Object.values(TD.key||{}).reduce((a,k)=>a+(Array.isArray(k)?k.length:1),0)||1;
 const LV=['ممتاز','جيد جداً','جيد','مقبول','ضعيف'];
-const lvOf=s=>{const p=s/MAXS()*100;return p>=90?0:p>=75?1:p>=60?2:p>=50?3:4};
-function sStats(list){const sc=list.filter(x=>x.r&&x.r.status==='done').map(x=>x.r.score),n=sc.length,sum=sc.reduce((a,b)=>a+b,0),lv=[0,0,0,0,0];sc.forEach(s=>lv[lvOf(s)]++);
- return{tot:list.length,n,avg:n?sum/n:0,pr:n?sum/(n*MAXS())*100:0,mx:n?Math.max(...sc):0,mn:n?Math.min(...sc):0,lv}}
+// رصد الدرجات من ١٥: الدرجة الأصلية تبقى محفوظة، ويُرصد ١٥ لمن تجاوزتها
+const CAP=15,RS=s=>Math.min(s,CAP),MAXR=()=>Math.min(CAP,MAXS());
+const lvOf=s=>{const p=RS(s)/MAXR()*100;return p>=90?0:p>=75?1:p>=60?2:p>=50?3:4};
+function sStats(list){const sc=list.filter(x=>x.r&&x.r.status==='done').map(x=>RS(x.r.score)),n=sc.length,sum=sc.reduce((a,b)=>a+b,0),lv=[0,0,0,0,0];sc.forEach(s=>lv[lvOf(s)]++);
+ return{tot:list.length,n,avg:n?sum/n:0,pr:n?sum/(n*MAXR())*100:0,mx:n?Math.max(...sc):0,mn:n?Math.min(...sc):0,lv}}
 function qPct(list){const rs=list.filter(x=>x.r&&x.r.status==='done');return QS.map(q=>{if(!rs.length)return null;let p=0;const k=(TD.key||{})[q.id];
  rs.forEach(({r})=>{const a=((r.state||{}).ans||{})[q.id];if(q.m){if(a&&Array.isArray(k))p+=k.filter((j,i)=>a[i]===j).length/k.length}else if(a===k)p++});return p/rs.length*100})}
 const f1=x=>AR((Math.round(x*10)/10).toString());
-function drawA(){const ks=Object.keys(SECTIONS),all=ks.flatMap(rowsOf),M=MAXS();const S=ks.map(k=>[k,sStats(rowsOf(k))]),T=sStats(all);
+function drawA(){const ks=Object.keys(SECTIONS),all=ks.flatMap(rowsOf),M=MAXR();const S=ks.map(k=>[k,sStats(rowsOf(k))]),T=sStats(all);
  if(!T.n){$('tAna').innerHTML='<h3>📊 تحليل النتائج</h3><p class="note">يظهر التحليل بعد ما تسلّم أول طالبة.</p>';return}
  const row=(k,s,c)=>`<tr class="${c||''}"><td>${esc(k)}</td><td class="n">${AR(s.n)} / ${AR(s.tot)}</td><td class="n">${f1(s.avg)}</td><td class="n ${s.pr<50?'lo':s.pr>=75?'hi':''}">${f1(s.pr)}٪</td><td class="n">${AR(s.mx)}</td><td class="n">${AR(s.mn)}</td>${s.lv.map(v=>`<td class="n">${AR(v)}</td>`).join('')}</tr>`;
  let h=`<div class="ana"><h3>📊 تحليل النتائج (من ${AR(M)})</h3><div class="scroll"><table><thead><tr><th>الشعبة</th><th>المختبرات</th><th>المتوسط</th><th>نسبة التحصيل</th><th>أعلى</th><th>أدنى</th>${LV.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${S.map(([k,s])=>row(k,s)).join('')}${row('الإجمالي',T,'tot')}</tbody></table></div>`;
  h+=`<h3>توزيع التقديرات (كل الشعب)</h3><div class="bars">${LV.map((l,i)=>`<div class="brow"><span>${l}</span><i style="width:${T.n?T.lv[i]/T.n*100:0}%;${i===4?'background:var(--acc)':''}"></i><b>${AR(T.lv[i])}</b></div>`).join('')}</div>`;
  const P=ks.map(k=>qPct(rowsOf(k))),PA=qPct(all),ord=PA.map((v,i)=>[v,i]).filter(x=>x[0]!==null).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
  h+=`<h3>نسبة الإجابة الصحيحة لكل سؤال</h3><p class="note">الأحمر أقل من ٥٠٪ (يحتاج إعادة شرح)، والأخضر ٧٥٪ فأكثر. ⚠️ = أصعب ٣ أسئلة.</p><div class="scroll"><table><thead><tr><th>#</th><th>السؤال</th>${ks.map(k=>`<th>${esc(k)}</th>`).join('')}<th>الكل</th></tr></thead><tbody>${QS.map((q,i)=>`<tr><td class="n">${AR(i+1)}</td><td>${ord.includes(i)?'⚠️ ':''}${esc(q.q)}</td>${P.map(p=>p[i]===null?'<td class="n">—</td>':`<td class="n ${p[i]<50?'lo':p[i]>=75?'hi':''}">${AR(Math.round(p[i]))}٪</td>`).join('')}<td class="n ${PA[i]<50?'lo':PA[i]>=75?'hi':''}"><b>${PA[i]===null?'—':AR(Math.round(PA[i]))+'٪'}</b></td></tr>`).join('')}</tbody></table></div>`;
- h+=`<h3>طالبات يحتجن خطة علاجية (أقل من ٥٠٪)</h3>${ks.map(k=>{const w=rowsOf(k).filter(x=>x.r&&x.r.status==='done'&&lvOf(x.r.score)===4);return w.length?`<p style="margin:8px 0 4px"><b>${esc(k)}</b> (${AR(w.length)})</p><div class="wk">${w.map(x=>`<span>${esc(x.n)} — ${AR(x.r.score)}</span>`).join('')}</div>`:''}).join('')||'<p class="note">لا يوجد 👏</p>'}`;
+ h+=`<h3>طالبات يحتجن خطة علاجية (أقل من ٥٠٪)</h3>${ks.map(k=>{const w=rowsOf(k).filter(x=>x.r&&x.r.status==='done'&&lvOf(x.r.score)===4);return w.length?`<p style="margin:8px 0 4px"><b>${esc(k)}</b> (${AR(w.length)})</p><div class="wk">${w.map(x=>`<span>${esc(x.n)} — ${AR(RS(x.r.score))}</span>`).join('')}</div>`:''}).join('')||'<p class="note">لا يوجد 👏</p>'}`;
  const miss=all.filter(x=>!x.r||x.r.status!=='done').length;h+=`<p class="note" style="margin-top:14px">لم يسلّمن بعد: ${AR(miss)} طالبة.</p></div>`;
  $('tAna').innerHTML=h}
-function anaSheets(wb){const ks=Object.keys(SECTIONS),all=ks.flatMap(rowsOf),M=MAXS(),r1=x=>Math.round(x*10)/10;
+function anaSheets(wb){const ks=Object.keys(SECTIONS),all=ks.flatMap(rowsOf),M=MAXR(),r1=x=>Math.round(x*10)/10;
  const a=[['الشعبة','عدد الطالبات','المختبرات','المتوسط من '+M,'نسبة التحصيل %','أعلى درجة','أدنى درجة',...LV]];
  ks.forEach(k=>{const s=sStats(rowsOf(k));a.push([k,s.tot,s.n,r1(s.avg),r1(s.pr),s.mx,s.mn,...s.lv])});const T=sStats(all);a.push(['الإجمالي',T.tot,T.n,r1(T.avg),r1(T.pr),T.mx,T.mn,...T.lv]);
  const w1=XLSX.utils.aoa_to_sheet(a);w1['!cols']=[{wch:12},{wch:12},{wch:10},{wch:12},{wch:14},{wch:10},{wch:10},{wch:8},{wch:9},{wch:8},{wch:8},{wch:8}];w1['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w1,'تحليل الشعب');
  const P=ks.map(k=>qPct(rowsOf(k))),PA=qPct(all);const b=[['م','السؤال',...ks,'الكل']];QS.forEach((q,i)=>b.push([i+1,q.q,...P.map(p=>p[i]===null?'':Math.round(p[i])),PA[i]===null?'':Math.round(PA[i])]));
  const w2=XLSX.utils.aoa_to_sheet(b);w2['!cols']=[{wch:4},{wch:60},...ks.map(()=>({wch:9})),{wch:8}];w2['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w2,'تحليل الأسئلة %');
- const c=[['الشعبة','الطالبة','الدرجة من '+M,'النسبة %']];ks.forEach(k=>rowsOf(k).filter(x=>x.r&&x.r.status==='done'&&lvOf(x.r.score)===4).forEach(x=>c.push([k,x.n,x.r.score,Math.round(x.r.score/M*100)])));
+ const c=[['الشعبة','الطالبة','الدرجة من '+M,'النسبة %']];ks.forEach(k=>rowsOf(k).filter(x=>x.r&&x.r.status==='done'&&lvOf(x.r.score)===4).forEach(x=>c.push([k,x.n,RS(x.r.score),Math.round(RS(x.r.score)/M*100)])));
  const w3=XLSX.utils.aoa_to_sheet(c);w3['!cols']=[{wch:10},{wch:28},{wch:12},{wch:9}];w3['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w3,'الخطة العلاجية')}
 // ===== ملف تحليل النتائج (نموذج المدرسة) =====
 const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 async function schoolXls(){$('tLoad').textContent='جارٍ تجهيز الملف…';
  try{if(!window.JSZip)await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');if(!window.Q45T)await loadJs('q45tmpl.js?v=2');
  const z=await JSZip.loadAsync(Q45T,{base64:true});let s=await z.file('xl/worksheets/sheet1.xml').async('string'),s2=await z.file('xl/worksheets/sheet2.xml').async('string');
- const C='GIKMOQ';Object.keys(SECTIONS).forEach((k,ci)=>{let r=5;rowsOf(k).forEach(o=>{if(o.r&&o.r.status==='done'&&r<=105&&ci<6){const ref=C[ci]+r;s=s.replace(new RegExp('<c r="'+ref+'"( s="\\d+")?/>'),(m,st)=>`<c r="${ref}"${st||''}><v>${o.r.score}</v></c>`);r++}})});
- s=s.replace('<c r="A19" s="63"><v>22</v></c>',`<c r="A19" s="63"><v>${MAXS()}</v></c>`);
+ const C='GIKMOQ';Object.keys(SECTIONS).forEach((k,ci)=>{let r=5;rowsOf(k).forEach(o=>{if(o.r&&o.r.status==='done'&&r<=105&&ci<6){const ref=C[ci]+r;s=s.replace(new RegExp('<c r="'+ref+'"( s="\\d+")?/>'),(m,st)=>`<c r="${ref}"${st||''}><v>${RS(o.r.score)}</v></c>`);r++}})});
+ s=s.replace('<c r="A19" s="63"><v>22</v></c>',`<c r="A19" s="63"><v>${MAXR()}</v></c>`);
  const lab=QZ==='try1'?'اختبار تجريبي':'الفترة الثانية';s=s.split('الفترة الثانية').join(lab);s2=s2.split('الفترة الثانية').join(lab);
  z.file('xl/worksheets/sheet1.xml',s);z.file('xl/worksheets/sheet2.xml',s2);const blob=await z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='نتيجة دراسة وتحليل اختبار - '+lab+' - أحياء 1.xlsx';document.body.appendChild(a);a.click();a.remove();$('tLoad').textContent='✓ تم تنزيل الملف'}
