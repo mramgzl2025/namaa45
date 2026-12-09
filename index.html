@@ -1409,10 +1409,10 @@ function renderNav(){
 }
 function renderTeacher(){
   if(!curT) return; const t=teachers.find(x=>x.id===curT); if(!t){showView("list");return;} $("#t-lock").hidden=!!tPins[curT];
-  const its=tItems(t.id); const c=avColor(t.name); const cov=nonEval.filter(d=>its.some(x=>x.domain===d.id)).length;
+  const its=tItems(t.id); const c=avColor(t.name); const cov=covOf(its).n;
   $("#who").style.setProperty("--c",c);
   $("#who").innerHTML=`<span class="av">${esc(initial(t.name))}</span><div class="grow"><p>ملف إنجاز المعلمة</p><h2>${esc(t.name)}</h2></div>
-    <div class="sec-prog" style="--c:${c}"><span>${ar(its.length)} شاهد · ${ar(cov)} من ${ar(nonEval.length)} مجال</span><span class="bar"><span style="width:${Math.round(cov/nonEval.length*100)}%"></span></span></div>
+    <div class="sec-prog" style="--c:${c}"><span>${ar(its.length)} شاهد · ${ar(cov)} من ${ar(D.length)} مجال · ${ar(covOf(its).pct)}٪</span><span class="bar"><span style="width:${covOf(its).pct}%"></span></span></div>
     <button class="btn btn-ghost" data-list><svg><use href="#i-back"/></svg>تغيير المعلمة</button>`;
   const byD=id=>its.filter(x=>x.domain===id);
   renderJourney(t,its);
@@ -1469,7 +1469,7 @@ function renderAdmin(){
   $("#tb-form").innerHTML=`<thead><tr><th rowspan="2">م</th><th rowspan="2">الاسم</th><th rowspan="2">الرخصة</th><th>الترقية</th><th colspan="2">الدورات</th><th rowspan="2">المجتمعات المهنية</th><th colspan="2">الزيارات التبادلية</th><th rowspan="2">ملف الإنجاز</th><th rowspan="2">برامج مقدّمة</th><th rowspan="2">درس تطبيقي</th><th rowspan="2">أخرى</th></tr><tr><th>نوعها</th><th>منفّذ</th><th>مستفيد</th><th>تخصص</th><th>غير التخصص</th></tr></thead>
    <tbody>${S.length?S.map((r,i)=>`<tr><td>${ar(i+1)}</td><td class="nm"><a href="#" data-t="${esc(r.t.id)}">${esc(r.t.name)}</a></td><td>${yn(r.license)}</td><td>${r.promo?esc(r.promo):'<span class="no">—</span>'}</td><td>${num(r.cDo)}</td><td>${num(r.cGet)}</td><td>${num(r.plc)}</td><td>${num(r.vIn)}</td><td>${num(r.vOut)}</td><td>${yn(r.portfolio)}</td><td>${num(r.programs)}</td><td>${num(r.demo)}</td><td>${num(r.other)}</td></tr>`).join(""):`<tr><td colspan="13" class="no" style="padding:20px">أضيفي أسماء المعلمات من «إدارة أسماء المعلمات» في الأسفل.</td></tr>`}</tbody>`;
   const secs=SECTIONS.filter(s=>s.id!=="eval");
-  $("#tb-cov").innerHTML=`<thead><tr><th>الاسم</th>${secs.map(s=>`<th>${esc(s.name)}</th>`).join("")}<th>الإجمالي</th></tr></thead><tbody>${S.map(r=>{let tot=0;const cells=secs.map(s=>{const ds=D.filter(d=>d.sec===s.id);const k=ds.filter(d=>r.L.some(x=>x.domain===d.id)).length;tot+=k;return `<td style="--c:${s.c}"><span class="pc"><i><b style="width:${Math.round(k/ds.length*100)}%"></b></i>${ar(k)}/${ar(ds.length)}</span></td>`;}).join("");const pct=Math.round(tot/nonEval.length*100);return `<tr><td class="nm">${esc(r.t.name)}</td>${cells}<td><b>${ar(pct)}٪</b></td></tr>`;}).join("")}</tbody>`;
+  $("#tb-cov").innerHTML=`<thead><tr><th>الاسم</th>${secs.map(s=>`<th>${esc(s.name)}</th>`).join("")}<th>الإجمالي</th></tr></thead><tbody>${S.map(r=>{let tot=0;const cells=secs.map(s=>{const ds=D.filter(d=>d.sec===s.id);const k=ds.filter(d=>r.L.some(x=>x.domain===d.id)).length;tot+=k;return `<td style="--c:${s.c}"><span class="pc"><i><b style="width:${Math.round(k/ds.length*100)}%"></b></i>${ar(k)}/${ar(ds.length)}</span></td>`;}).join("");const pct=covOf(r.L).pct;return `<tr><td class="nm">${esc(r.t.name)}</td>${cells}<td><b>${ar(pct)}٪</b></td></tr>`;}).join("")}</tbody>`;
   const ev=D.filter(d=>d.step);
   $("#tb-eval").innerHTML=`<thead><tr><th>الاسم</th>${ev.map(d=>`<th>${esc(d.name)}</th>`).join("")}</tr></thead><tbody>${S.map(r=>`<tr><td class="nm">${esc(r.t.name)}</td>${ev.map(d=>`<td>${yn(r.L.some(x=>x.domain===d.id))}</td>`).join("")}</tr>`).join("")}</tbody>`;
   const miss=S.filter(r=>!r.L.length);
@@ -1823,7 +1823,7 @@ $("#export").onclick=async()=>{
   // 3) coverage + eval
   ws=sheet("نسبة التوثيق",[28,...secs.map(()=>16),12],"FF2E9D6A");const nC=secs.length+2;banner(ws,nC,"نسبة التوثيق في الأقسام",sub);
   head(ws,4,["اسم المعلمة",...secs.map(s=>s.name),"الإجمالي"],"FF2E9D6A");
-  S.forEach((r,i)=>{let t=0;const c=secs.map(s=>{const ds=D.filter(d=>d.sec===s.id);const k=ds.filter(d=>r.L.some(x=>x.domain===d.id)).length;t+=k;return `${k} من ${ds.length}`;});const row=body(ws,5+i,[r.t.name,...c,t/nonEval.length],i);row.getCell(1).alignment={horizontal:"right",vertical:"middle"};row.getCell(1).font={name:F,size:11,bold:true};const pc=row.getCell(nC);pc.numFmt="0%";pc.font={name:F,size:11,bold:true};});
+  S.forEach((r,i)=>{let t=0;const c=secs.map(s=>{const ds=D.filter(d=>d.sec===s.id);const k=ds.filter(d=>r.L.some(x=>x.domain===d.id)).length;t+=k;return `${k} من ${ds.length}`;});const row=body(ws,5+i,[r.t.name,...c,covOf(r.L).n/D.length],i);row.getCell(1).alignment={horizontal:"right",vertical:"middle"};row.getCell(1).font={name:F,size:11,bold:true};const pc=row.getCell(nC);pc.numFmt="0%";pc.font={name:F,size:11,bold:true};});
   if(S.length)ws.addConditionalFormatting({ref:`${String.fromCharCode(64+nC)}5:${String.fromCharCode(64+nC)}${4+S.length}`,rules:[{type:"dataBar",cfvo:[{type:"num",value:0},{type:"num",value:1}],color:{argb:"FF5FC48F"},gradient:true}]});
   let er=6+S.length;ws.getRow(er-1).height=12;
   const evN=ev.length+1;ws.mergeCells(er,1,er,Math.max(evN,nC));const et=ws.getCell(er,1);et.value="مسار التقويم والمعالجة";et.font={name:F,size:13,bold:true,color:{argb:NAVY}};ws.getRow(er).height=24;
