@@ -1019,7 +1019,7 @@ body.has-sbar footer{padding-bottom:120px}
     <div class="v-tags" id="v-tags"></div>
     <p style="margin:0" id="v-desc"></p>
     <div class="ftabs" id="v-tabs"></div>
-    <div class="actions"><a class="btn btn-ghost" id="v-dl" target="_blank" rel="noopener" hidden><svg><use href="#i-down"/></svg>فتح / تحميل الملف</a><button class="btn btn-danger" id="v-del" hidden>حذف الشاهد</button><span class="msg" id="v-msg" role="status"></span></div>
+    <div class="actions"><a class="btn btn-ghost" id="v-dl" target="_blank" rel="noopener" hidden><svg><use href="#i-down"/></svg>فتح / تحميل الملف</a><button class="btn btn-primary" id="v-edit" hidden>✏️ تعديل الشاهد</button><button class="btn btn-danger" id="v-del" hidden>حذف الشاهد</button><span class="msg" id="v-msg" role="status"></span></div>
     <div class="confirm" id="v-confirm" hidden><span>سيُحذف الشاهد وملفاته نهائيًا.</span><button class="btn btn-danger" id="v-yes">تأكيد الحذف</button><button class="btn btn-ghost" id="v-no">تراجع</button></div>
     <div class="pages" id="v-pages"></div>
   </div>
@@ -1246,7 +1246,7 @@ function safeExt(f,kind){const m=/\.([a-z0-9]{1,5})$/i.exec(f.name||"");if(m)ret
   if(kind==="video")return t==="video/quicktime"?"mov":t==="video/webm"?"webm":t==="video/3gpp"?"3gp":"mp4";
   const im={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif","image/heic":"heic","image/heif":"heic"};return im[t]||"jpg";}
 async function uploadFile(blob,ext,type){const path=`${new Date().getFullYear()}/${uid()}${uid()}.${String(ext).replace(/[^a-z0-9]/gi,"")||"bin"}`.replace(/-/g,"");const {error}=await sb.storage.from("files").upload(path,blob,{contentType:type,upsert:false});if(error)throw error;return path;}
-const norm=r=>({...r,createdAt:Date.parse(r.created_at)});
+const norm=r=>({...r,createdAt:Date.parse(r.created_at),updatedAt:r.updated_at?Date.parse(r.updated_at):0});
 const PINERR={pin:"الرمز غير صحيح.",locked:"تم إيقاف المحاولات مؤقتًا بعد عدة أخطاء. حاولي لاحقًا، ومن نسيت رمزها تطلبه من وكيلة شؤون المعلمات.",notfound:"لم يُعثر على هذا الاسم.",weak:"الرمز يجب أن يكون ٤ أرقام.",taken:"هذا الرمز مستخدم. اختاري رمزًا آخر."};
 $("#demo-bar").hidden=true;
 
@@ -1562,11 +1562,12 @@ if($("#chg-form"))$("#chg-form").addEventListener("submit",async e=>{e.preventDe
   try{const r=await rpc("admin_change_pin",{p:adminPin,np});if(!r.ok){m.className="msg err";m.textContent=PINERR[r.error]||"تعذّر.";return;}adminPin=np;sessSave();$("#chg-pin").value="";m.textContent="تم تغيير رمزك. احفظيه في مكان آمن.";}catch(err){m.className="msg err";m.textContent="تعذّر الاتصال.";}});
 
 /* ================= add ================= */
-let viewTok=0;
+let viewTok=0;let editItem=null;
 function closeAll(){document.querySelectorAll(".overlay").forEach(o=>o.hidden=true);viewTok++;$("#v-pages").innerHTML="";}
 document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-close]"))closeAll();}));
 addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();});
 $("#add-btn").onclick=()=>{
+  if(editItem){$("#f-add").reset();$("#a-target").style.display="none";}editItem=null;$("#a-save").textContent="حفظ الشاهد";
   const d=DM[curD];if(!d)return;const s=SM[d.sec];
   $("#a-ic").innerHTML=d.svg;$("#a-sec").textContent=s.name;$("#a-title").textContent="إضافة شاهد: "+d.name;
   $("#a-kind-wrap").hidden=!d.kinds;$("#a-kind").required=!!d.kinds;if(d.kinds){$("#a-kind-l").textContent=d.kindL||"النوع";$("#a-kind").innerHTML=d.kinds.map(k=>`<option>${esc(k)}</option>`).join("");}
@@ -1591,7 +1592,7 @@ const VMAX=20*1024*1024,FMAX=20*1024*1024;const isVidF=f=>(f.type||"").startsWit
 const tooBig=a=>a.kind==="video"?`الفيديو «${a.file.name}» أكبر من 50 ميجابايت. ارفعيه على الدرايف ثم اختاريه بزر «اختيار من درايف»، أو أضيفي رابط يوتيوب.`:`الملف «${a.file.name}» أكبر من 20 ميجابايت.`;
 const kindOf=f=>/\.(pptx?|ppsx?)(\?|#|$)/i.test(f.path||f.url||"")?"ppt":f.kind||(f.type==="link"?"link":f.type==="application/pdf"?"pdf":/word|msword/.test(f.type||"")?"word":/sheet|excel|csv/.test(f.type||"")?"excel":/presentation|powerpoint/.test(f.type||"")?"ppt":/^video\//.test(f.type||"")?"video":"image");
 const fmtSize=n=>n>1048576?(n/1048576).toFixed(1)+" م.ب":Math.max(1,Math.round(n/1024))+" ك.ب";
-function renderAtt(){$("#a-list").innerHTML=att.map((a,i)=>`<li><span class="ai">${AT[a.kind].ic}</span><span class="an">${esc(a.kind==="link"?(a.gdName||a.url):a.file.name)}<small>${AT[a.kind].l}${a.file?" · "+fmtSize(a.file.size):""}${bigVid(a)?" · كبير: سيُحفظ في درايفك تلقائيًا":""}${a.url&&a.kind==="barcode"?" · قُرئ الرابط: "+esc(a.url):""}</small></span><button type="button" data-rm="${i}" aria-label="إزالة">✕</button></li>`).join("");}
+function renderAtt(){$("#a-list").innerHTML=att.map((a,i)=>`<li><span class="ai">${(AT[a.kind]||AT.link).ic}</span><span class="an">${esc(a.keep?(a.keep.name||a.keep.url||"مرفق"):a.kind==="link"?(a.gdName||a.url):a.file.name)}<small>${a.keep?"📎 مرفق محفوظ · ":""}${(AT[a.kind]||AT.link).l}${a.file?" · "+fmtSize(a.file.size):""}${bigVid(a)?" · كبير: سيُحفظ في درايفك تلقائيًا":""}${a.url&&a.kind==="barcode"?" · قُرئ الرابط: "+esc(a.url):""}</small></span><button type="button" data-rm="${i}" aria-label="إزالة">✕</button></li>`).join("");}
 $("#a-list").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){att.splice(+b.dataset.rm,1);renderAtt();}});
 $("#a-types").addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(!b)return;const k=b.dataset.at;
   if(k==="video"){const V=$("#a-vbox");V.hidden=!V.hidden;$("#a-link").hidden=true;return;}
@@ -1696,6 +1697,7 @@ $("#f-add").addEventListener("submit",async e=>{
     const out=[];
     let ui=0;
     for(const a of att){
+      if(a.keep){out.push(a.keep);continue;}
       if(a.kind==="link"){out.push({kind:"link",type:"link",url:a.url,name:a.gdName||"رابط"});continue;}
       const f=a.file;ui++;msg.textContent=`جارٍ رفع الملف ${ar(ui)} من ${ar(ups.length)}…`;
       if(bigVid(a)){out.push(await vidToDrive(f,msg));continue;}
@@ -1710,8 +1712,9 @@ $("#f-add").addEventListener("submit",async e=>{
     if(d.kinds)doc.kind=$("#a-kind").value;
     if(d.checks)doc.checks=[...document.querySelectorAll("#a-checks input:checked")].map(x=>x.value);
     const it={domain:doc.domain,sec:doc.sec,title:doc.title,kind:doc.kind||null,term:doc.term,date:doc.date||"",cls:doc.cls,descr:doc.desc,checks:doc.checks||[],files:doc.files};
-    const r=adminPin&&!tPins[curT]?null:await rpc("teacher_add",{tid:curT,p:tPins[curT],it});
+    const ed=editItem;const r=adminPin&&!tPins[curT]?null:ed?await rpc("teacher_update",{tid:curT,p:tPins[curT],iid:ed.id,it}):await rpc("teacher_add",{tid:curT,p:tPins[curT],it});
     if(!r||!r.ok)throw r||{error:"pin"};
+    if(ed){const kept=new Set(out.flatMap(f=>[f.path,f.thumb]).filter(Boolean));await removeFiles((ed.files||[]).flatMap(f=>[f.path,f.thumb]).filter(p=>p&&!kept.has(p)));editItem=null;$("#a-save").textContent="حفظ الشاهد";}
     $("#f-add").reset();$("#a-target").style.display="none";att=[];renderAtt();$("#a-vbox").hidden=true;closeAll();if(adminPin)await refreshAdmin();else await refreshTeacher(curT);renderAll();
   }catch(err){console.error(err);msg.className="msg err";msg.textContent=err&&err.vmsg?err.vmsg:err&&err.upl?(err.vid?`تعذّر رفع الفيديو «${err.upl}». جرّبي اختياره من الدرايف أو إضافة رابط يوتيوب بدلًا من رفعه.`:`تعذّر رفع الملف «${err.upl}». قد يكون نوعه غير مسموح في التخزين أو الاتصال ضعيف.`):"تعذّر الحفظ. تحققي من الاتصال ثم أعيدي المحاولة.";}finally{btn.disabled=false;}
 });
@@ -1722,10 +1725,10 @@ function openView(id){
   const x=items.find(i=>i.id===id);if(!x)return;curItem=x;const d=DM[x.domain]||D[0];const tn=teachers.find(t=>t.id===x.teacher_id)?.name||"";
   $("#v-ic").innerHTML=d.svg;$("#v-dom").textContent=(tn?tn+" · ":"")+d.name+(x.kind?" · "+x.kind:"");$("#v-title").textContent=x.title;
   $("#v-meta").innerHTML=`${x.term?`<span><svg><use href="#i-cal"/></svg>${esc(x.term)}</span>`:""}${x.date?`<span>${fmtDate(x.date)}</span>`:""}${x.cls?`<span><svg><use href="#i-class"/></svg>${esc(x.cls)}</span>`:""}`;
-  $("#v-stamp").innerHTML=x.createdAt?`<span class="si">🕒</span><span><small>تاريخ ووقت إضافة الشاهد</small><b>${esc(fullT(x.createdAt))}</b></span>`:"";$("#v-stamp").hidden=!x.createdAt;
+  $("#v-stamp").innerHTML=x.createdAt?`<span class="si">🕒</span><span><small>تاريخ ووقت إضافة الشاهد</small><b>${esc(fullT(x.createdAt))}</b></span>${x.updatedAt?`<span class="si">✏️</span><span><small>آخر تعديل</small><b>${esc(fullT(x.updatedAt))}</b></span>`:""}`:"";$("#v-stamp").hidden=!x.createdAt;
   $("#v-tags").innerHTML=(x.checks||[]).map(c=>`<span>✓ ${esc(c)}</span>`).join("");
   $("#v-desc").textContent=x.descr||"";$("#v-desc").style.whiteSpace="pre-line";$("#v-desc").hidden=!x.descr;
-  $("#v-del").hidden=!(adminPin||tPins[x.teacher_id]);$("#v-confirm").hidden=true;$("#v-msg").textContent="";
+  $("#v-del").hidden=!(adminPin||tPins[x.teacher_id]);$("#v-edit").hidden=!tPins[x.teacher_id];$("#v-confirm").hidden=true;$("#v-msg").textContent="";
   const fs=x.files||[];$("#v-tabs").innerHTML=fs.length>1?fs.map((f,i)=>`<button class="ftab" data-i="${i}" aria-pressed="${i===0}">${(AT[kindOf(f)]||AT.image).ic} ${esc(kindOf(f)==="link"?"رابط "+ar(i+1):(f.name||("ملف "+ar(i+1))))}</button>`).join(""):"";
   $("#dlg-view").hidden=false;loadFile(0);
 }
@@ -1758,6 +1761,19 @@ async function loadFile(i){
   }catch(e){if(tok===viewTok)box.innerHTML='<p class="msg">تعذّر عرض الملف هنا. استخدمي زر «فتح / تحميل الملف».</p>';}
 }
 $("#v-del").onclick=()=>{$("#v-confirm").hidden=false;};
+/* ---------- تعديل الشاهد دون حذف مرفقاته ---------- */
+$("#v-edit").onclick=()=>{const x=curItem;if(!x||!tPins[x.teacher_id])return;const d=DM[x.domain];if(!d)return;
+  closeAll();curT=x.teacher_id;curD=x.domain;$("#add-btn").onclick();editItem=x;
+  $("#a-title").textContent="تعديل الشاهد: "+d.name;$("#a-save").textContent="حفظ التعديلات";
+  $("#a-name").value=x.title||"";
+  if(d.kinds){if(x.kind&&!d.kinds.includes(x.kind))$("#a-kind").insertAdjacentHTML("beforeend",`<option>${esc(x.kind)}</option>`);$("#a-kind").value=x.kind||d.kinds[0];}
+  if(d.checks){const cs=new Set(x.checks||[]);document.querySelectorAll("#a-checks input").forEach(i=>i.checked=cs.has(i.value));}
+  if(x.term)$("#a-term").value=x.term;$("#a-date").value=x.date?String(x.date).slice(0,10):"";$("#a-cls").value=x.cls||"";
+  let ds=x.descr||"",tg="";const m=/^🎯 الفئة المستهدفة: ([^\n]*)\n?/.exec(ds);if(m){tg=m[1].trim();ds=ds.slice(m[0].length);}
+  const sel=$("#a-target-s");const has=!!tg&&[...sel.options].some(o=>o.value===tg);sel.value=tg?(has?tg:"أخرى"):"";$("#a-target").value=tg&&!has?tg:"";$("#a-target").style.display=tg&&!has?"":"none";
+  $("#a-desc").value=ds;
+  att=(x.files||[]).map(f=>({kind:AT[kindOf(f)]?kindOf(f):"link",keep:f}));renderAtt();
+  $("#a-msg").className="msg";$("#a-msg").textContent=att.length?"📎 المرفقات والشهادات الحالية محفوظة ولن تُحذف إلا إذا ضغطتِ ✕ بجانبها. ويمكنك إضافة مرفقات جديدة.":"";};
 $("#v-no").onclick=()=>{$("#v-confirm").hidden=true;};
 $("#v-yes").onclick=async()=>{const x=curItem;if(!x)return;$("#v-yes").disabled=true;try{const r=tPins[x.teacher_id]?await rpc("teacher_delete",{tid:x.teacher_id,p:tPins[x.teacher_id],iid:x.id}):await rpc("admin_delete_item",{p:adminPin,iid:x.id});if(!r.ok)throw r;items=items.filter(i=>i.id!==x.id);await removeFiles((x.files||[]).flatMap(f=>[f.path,f.thumb]));closeAll();renderAll();if(adminPin)refreshUsage();}catch(e){$("#v-msg").className="msg err";$("#v-msg").textContent="تعذّر الحذف.";}finally{$("#v-yes").disabled=false;}};
 
