@@ -201,8 +201,10 @@ $('secs').innerHTML=Object.keys(SECTIONS).map(k=>`<button class="btn ghost" data
 $('secs').onclick=async e=>{const b=e.target.closest('[data-s]');if(!b)return;sec=b.dataset.s;document.querySelectorAll('#secs .btn').forEach(x=>x.classList.toggle('sel',x===b));$('nameBox').style.display='block';$('srch').value='';doneSet=new Set();drawNames();
  try{const r=await rpc('q45_names',{p_quiz:QZ,p_sec:sec});doneSet=new Set(r.filter(x=>x.status==='done').map(x=>x.name));drawNames()}catch(e){}};
 $('srch').oninput=drawNames;
+// اختبار الغائبات (الخميس ١٠ ديسمبر): لا تظهر إلا أسماء من لم يختبرن
+const RETAKE=new Set(["تالا احمد العوفي","جود وسيم الجهني","رفيف ناهس الحربي","روز احمد الصاعدي","رولين سلطان العمري","غيداء طارق الغزالي","اسماء زاحم الحربي","زهور فايز الحربي","سخاء حاتم ابوطربوش","ليال فهد الحربي","ليان عبدالرحمن جاري","وريف حمد المطيري","أرياف حسين دليم","اثير منصور الحربي","جورى بندر القحطاني","رنين حمدي الجابري","سدن نواف الحربي","شيخه عبدالله الحربي","الهام عمر سالي","ايلاف فايز الحربي","رزان ياسين هوسه","لين علي المولد","خلود داود الكبودي","راما سلمان الحربي"]);
 function drawNames(){const f=$('srch').value.trim();
- $('names').innerHTML=SECTIONS[sec].filter(n=>!f||n.includes(f)).map(n=>{const d=doneSet.has(n);return `<button class="nm ${d?'done':''}" data-n="${esc(n)}">${esc(n)}${d?' — سلّمت':''}</button>`}).join('')||'<p class="note">لا يوجد اسم مطابق</p>'}
+ $('names').innerHTML=SECTIONS[sec].filter(n=>RETAKE.has(n)&&(!f||n.includes(f))).map(n=>{const d=doneSet.has(n);return `<button class="nm ${d?'done':''}" data-n="${esc(n)}">${esc(n)}${d?' — سلّمت':''}</button>`}).join('')||'<p class="note">لا يوجد اسم مطابق</p>'}
 $('names').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n;
  if(doneSet.has(n)){msg('لا يمكن الدخول','هذا الاسم أنهى الاختبار. إذا لم تحلّيه أنتِ فراجعي معلمتك.');return}
  const dev=LS.get('q45_dev',null);if(dev&&dev!==keyOf(sec,n)){msg('لا يمكن الدخول','تم حل الاختبار من هذا الجهاز باسم طالبة أخرى. كل جهاز يُستخدم لطالبة واحدة فقط.');return}
