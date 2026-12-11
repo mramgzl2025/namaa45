@@ -1929,7 +1929,7 @@ function renderBackup(){const w=$("#bk-when");if(!w)return;const t=LS.get("namaa
 
 /* ---- v14: أقسام «أعمالي» (خاص بالوكيلة) ---- */
 const ASUBS=[
- {id:"stu",name:"متابعة سجلات الطالبات",desc:"جدول: المادة · الصف · اسم الطالبة — مع رفع الملفات",c:"#1F87B8",c2:"#5BC0EB",ic:"stu"},
+ {id:"stu",name:"متابعة سجلات الطالبات",desc:"جدول: اسم المعلمة · المادة · الصف · اسم الطالبة · التوقيع · ملاحظات — مع رفع الملفات",c:"#1F87B8",c2:"#5BC0EB",ic:"stu"},
  {id:"flw",name:"متابعة سجلات المتابعة للمعلمات",desc:"جدول: المتابعة الأولى والثانية بالتاريخ والتوقيع — مع رفع الملفات",c:"#2E9D6A",c2:"#8FD694",ic:"flw"},
  {id:"exam",name:"أعمال الاختبارات",desc:"ارفعي ملفات أعمال الاختبارات: PDF · وورد · درايف · صور",c:"#C0457A",c2:"#F28FB8",ic:"exam"},
  {id:"ayr",name:"متابعة سجل أعمال السنة",desc:"جدول: تاريخ التسليم · التدقيق · مسؤولة التدقيق — مع رفع الملفات",c:"#B88A1E",c2:"#F2C75C",ic:"ayr"},
@@ -1939,7 +1939,7 @@ const ASM=Object.fromEntries(ASUBS.map(x=>[x.id,x]));
 const AUDIT=["أ. ريم الحيسوني","أ. فاطمة فلاتة","أ. نور الراجح"];
 const SIGN=["✔ تم التوقيع"];const TADQ=["تم التدقيق","لم يُدقَّق"];
 const ATBL={
- stu:{title:"متابعة سجلات الطالبات",cols:[["mat","المادة","text"],["cls","الصف","text"],["name","اسم الطالبة","text"]],blank:6},
+ stu:{title:"متابعة سجلات الطالبات",cols:[["tch","اسم المعلمة","teacher"],["mat","المادة","text"],["cls","الصف","text"],["name","اسم الطالبة","text"],["sig","التوقيع","sel",SIGN],["note","ملاحظات","area"]],teachers:true,tkey:"tch"},
  flw:{title:"متابعة سجلات المتابعة للمعلمات",term:true,cols:[["name","اسم المعلمة","teacher"],["d1","التاريخ","date",null,"المتابعة الأولى"],["s1","التوقيع","sel",SIGN,"المتابعة الأولى"],["d2","التاريخ","date",null,"المتابعة الثانية"],["s2","التوقيع","sel",SIGN,"المتابعة الثانية"],["note","ملاحظات","area"]],teachers:true},
  ayr:{title:"متابعة سجل أعمال السنة",cols:[["name","اسم المعلمة","teacher"],["date","تاريخ التسليم","date"],["tadq","التدقيق","sel",TADQ],["who","مسؤولة التدقيق","sel",AUDIT]],teachers:true}};
 var aSub=null,aRows=[],aTerm="";
@@ -1953,7 +1953,7 @@ function aHead(T,ed){const g=T.cols.some(c=>c[4]);if(!g)return `<tr><th>م</th>$
   return `<tr>${r1}${ed?'<th rowspan="2"></th>':""}</tr><tr>${r2}</tr>`;}
 function aBlankRow(k){const r={};ATBL[k].cols.forEach(c=>r[c[0]]="");return r;}
 function aLoad(k){const T=ATBL[k];const it=aItem(k);let rows=null;aTerm="";if(it){try{const d=JSON.parse(it.descr);if(Array.isArray(d.rows))rows=d.rows;aTerm=d.term||"";}catch(e){}}
-  if(!rows)rows=T.teachers?teachers.map(t=>Object.assign(aBlankRow(k),{name:t.name})):Array.from({length:T.blank||3},()=>aBlankRow(k));aRows=rows;}
+  if(!rows)rows=T.teachers?teachers.map(t=>Object.assign(aBlankRow(k),{[T.tkey||"name"]:t.name})):Array.from({length:T.blank||3},()=>aBlankRow(k));aRows=rows;}
 function aCell(k,c,r){const v=r[c[0]]||"";const lab=esc((c[4]?c[4]+" — ":"")+c[1]);
   if(c[2]==="teacher"){const names=teachers.map(t=>t.name);const ns=(!v||names.includes(v))?names:[v,...names];return `<select data-af="${c[0]}" aria-label="${lab}"><option value="">— اختاري —</option>${ns.map(n=>`<option${n===v?" selected":""}>${esc(n)}</option>`).join("")}</select>`;}
   if(c[2]==="date")return `<input type="date" data-af="${c[0]}" value="${esc(v)}" aria-label="${lab}">`;
