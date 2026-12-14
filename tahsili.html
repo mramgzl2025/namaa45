@@ -1505,7 +1505,7 @@ const PASTE_P='نسخنا رسالتكم ✓ في الجروب: اضغطوا م�
 const TG_PARENTS='+kwAfZ7EKGg9iYjQ0';
 function tgGroupGo(a,t,hint,g){tgCopy(t);a.href='https://t.me/'+(g||TG_GROUP);setTimeout(()=>cheer(hint||PASTE_S,'big'),400);}
 
-const TEACHER_NAME='أ. مديحة العبيدي';
+const TEACHER_NAME='أ. مديحه العبيدي';
 const ADMINS=[['أ. فاطمة البدراني','المديرة','👩‍💼'],['أ. ريم الحيسوني','وكيلة شؤون المعلمات','👩‍🏫'],['أ. فاطمة فلاتة','وكيلة شؤون الطالبات','🌷']];
 const ADM_COL=['#ad2b66','#1f6c9a','#1b7f55'];
 const SKEL='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
@@ -1597,7 +1597,7 @@ async function publishStandings(){if(!OWNER)return;const all=allStudents();const
 function msgThread(w){const A=ADMINS[w];const all=(S.myNotes||[]).filter(x=>x.w===w).sort((a,b)=>a.t-b.t);
  const list=h('div',{style:'display:flex;flex-direction:column;gap:10px'},all.length?all.map(x=>h('div',{style:'align-self:flex-start;max-width:92%;background:var(--pink-soft);border-radius:16px 16px 16px 4px;padding:10px 14px'},h('p',{style:'white-space:pre-wrap;margin:0'},x.x),h('small',{class:'muted'},fmtT(x.t)+' · ✈️ أُرسلت'))):h('p',{class:'muted'},'لم ترسلي رسائل بعد. اضغطي ＋ لكتابة رسالتك.'));
  const box=h('div',{hidden:true,style:'display:flex;flex-direction:column;gap:8px'});const ta=h('textarea',{placeholder:'اكتبي رسالتك للمعلمة…',style:'min-height:90px'});
- const AQ=['شكراً لجهودك المميزة يا أستاذة مديحة 🌷','نتائج طالباتك تسعدنا، بارك الله فيكِ 🏆','منصتك التفاعلية إبداع يُحتذى به ✨','نفخر بكِ وبعطائك المستمر ❤️','استمري في التميز، أنتِ قدوة 🌟','جزاكِ الله خيراً على اهتمامك بالطالبات 🤲'];
+ const AQ=['شكراً لجهودك المميزة يا أستاذة مديحه 🌷','نتائج طالباتك تسعدنا، بارك الله فيكِ 🏆','منصتك التفاعلية إبداع يُحتذى به ✨','نفخر بكِ وبعطائك المستمر ❤️','استمري في التميز، أنتِ قدوة 🌟','جزاكِ الله خيراً على اهتمامك بالطالبات 🤲'];
  const qb=h('div',{style:'display:flex;flex-direction:column;gap:6px'},AQ.map(q=>{const b=h('button',{class:'btn',style:'justify-content:flex-start;text-align:right;white-space:normal',onclick:()=>{ta.value=q;[...qb.children].forEach(x=>{x.style.background='';x.style.borderColor='';});b.style.background='var(--ok-soft)';b.style.borderColor='var(--ok)';}},q);return b;}));
  const send=h('a',{class:'btn lg',href:'#',target:'_blank',rel:'noopener',style:'background:#229ED9;border-color:#229ED9;color:#fff;align-self:flex-start',html:ic('send')+'أرسلي للمعلمة 💌'});
  send.onclick=e=>{const x=ta.value.trim();if(!x){e.preventDefault();toast('اختاري عبارة أو اكتبي الرسالة');return;}const o={w,x:x.slice(0,800),t:Date.now()};S.myNotes=(S.myNotes||[]).concat([o]).slice(-50);save();
