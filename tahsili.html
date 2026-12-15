@@ -3,8 +3,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Readex+Pro:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Readex+Pro:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
 <style id="appcss">
+body.lite *,body.lite *::before,body.lite *::after{animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}body.lite #stars{display:none}body.lite #tbody>section{content-visibility:auto;contain-intrinsic-size:auto 420px}
 /* Layout: a "mission control" study platform. Dark command bar, one 1120px column. Chapters are planets on a journey; robot guide "سَنا" bottom-left. Roles: student, teacher (owner), parent, school administration. */
 :root{
   --bg:#f7f3ff; --surface:#ffffff; --surface-2:#efe9ff; --g1:#ffc9e6; --g2:#c9dcff; --g3:#c4f7e4; --g4:#ffe7b8; --ink:#1b1640; --muted:#5d5880; --line:#d9d3f0;
@@ -783,7 +784,9 @@ function flushSync(){if(!DB||!UID||OWNER||LIVE===false||!S.name)return;clearTime
 function refreshLive(){const el=document.getElementById('liveState');if(el)el.replaceWith(liveStateEl());}
 /* ===================== DATABASE: Supabase (namaa45) ===================== */
 const SB_URL='https://fjvtdpiblvunztvlocvy.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZqdnRkcGlibHZ1bnp0dmxvY3Z5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1MTAxNjQsImV4cCI6MjEwODA4NjE2NH0.xbi6NgVfe54NH7-PClPWLCxP-6yvmlSgFUoVBNS_Nes',TPIN_KEY='tahsili-tpin';
-async function sbRpc(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});if(!r.ok){const e=new Error('rpc '+r.status);e.code='net';throw e;}const t=await r.text();return t?JSON.parse(t):null;}
+const SB_READS=['tah_check','tah_all','tah_kv_get','tah_get','tah_board'];
+/* a stalled connection is dropped after a few seconds; reads are tried again, writes are sent once */
+async function sbRpc(fn,args){const read=SB_READS.includes(fn);const tries=read?3:1;let err;for(let i=0;i<tries;i++){const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),read?10000+i*5000:30000);try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',signal:ac.signal,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});if(!r.ok){const e=new Error('rpc '+r.status);e.code='net';e.status=r.status;throw e;}const t=await r.text();return t?JSON.parse(t):null;}catch(e){err=e;if(e.status&&e.status<500)throw e;}finally{clearTimeout(tm);}}err.code='net';throw err;}
 const myK=()=>normCls(S.cls)+'|'+norm(S.name);
 function tPin(){try{return localStorage.getItem(TPIN_KEY)||'';}catch(e){return '';}}
 const KVW={},KVLAST={};let kvT=0;
@@ -805,7 +808,7 @@ function teacherLogin(){const pin=h('input',{class:'tx',type:'password',inputmod
  return h('section',{class:'card panel',style:'max-width:460px;width:100%;margin:20px auto;text-align:center;align-items:center'},h('div',{style:'font-size:3rem'},'🔐'),h('h2',{},'دخول المعلمة'),h('p',{class:'muted small'},'اكتبي الرمز السري للوحة المعلمة. يُحفظ على جهازك فلا تحتاجين كتابته كل مرة.'),pin,h('button',{class:'btn pri lg',onclick:go},'دخول'));}
 async function initCloud(){
  DB=SDB;UID='me';dlFn=null;sampleFn=null;
- const pin=tPin();if(pin){try{OWNER=!!(await sbRpc('tah_check',{pin}));}catch(e){OWNER=false;}}
+ const pin=tPin();if(pin){T_WAIT=true;if(curTab==='teacher')route(true);try{OWNER=!!(await sbRpc('tah_check',{pin}));}catch(e){OWNER=false;}T_WAIT=false;if(!OWNER&&curTab==='teacher')route(true);}
  renderTabs();
  if(OWNER){teacherSubscribe();route(true);}
  DB.doc('classlist/main').onSnapshot(s=>{CLASSLIST=addMissing((s.exists&&s.data().classes)||null);if(!CLASSLIST&&OWNER&&STANDINGS&&STANDINGS.roster&&Object.keys(STANDINGS.roster).length){CLASSLIST=STANDINGS.roster;DB.doc('classlist/main').set({classes:STANDINGS.roster,u:Date.now()}).catch(()=>{});}if(['home','teacher','me'].includes(curTab)&&!document.querySelector('.edit-grid[open],textarea:focus,input:focus'))route(true);});
@@ -832,6 +835,7 @@ function route(keep){cleanups.forEach(f=>{try{f();}catch(e){}});cleanups=[];cons
  saveEX();/* unfinished exam stays saved; a resume card appears on other pages */
  app.innerHTML='';renderTabs();
  const V={home:viewHome,map:viewMap,tests:viewTests,ch:()=>viewChapter(hs[1]),exam:viewExam,me:viewMe,honor:viewHonor,parent:viewParent,admin:viewAdmin,teacher:viewTeacher,honors:viewHonors};
+ document.body.classList.toggle('lite',curTab==='teacher');
  if(curTab==='admin'&&/^[0-2]$/.test(hs[1]||'')){S.admin=true;S.adminWho=+hs[1];save();}
  if(S.admin&&curTab!=='admin')app.append(adminBar());
  if(!OWNER&&!S.admin&&!['parent','admin','teacher'].includes(curTab)&&(!S.name||!S.cls||!S.joined)){viewGate();if(keep)scrollTo(0,y);return;}
@@ -1222,7 +1226,7 @@ function shareStaffBtns(p,i){if(i===0)return h('span',{class:'chip c-pink'},'ص�
 /* ===================== TEACHER ===================== */
 const TLOCAL='tahsili-teacher-v1';
 function teacherSubscribe(){
- DB.collection('students').onSnapshot(s=>{const m={};s.docs.forEach(d=>{const x=d.data();if(x&&x.k)m[d.id]={...x,_doc:d.id};});TCH.live=m;TCH.ready=true;if(curTab==='teacher')renderTeacherBody();},()=>{TCH.ready=true;});
+ DB.collection('students').onSnapshot(s=>{const sig=JSON.stringify(s.docs.map(d=>d.data()));if(TCH.ready&&TCH.sig===sig)return;TCH.sig=sig;const m={};s.docs.forEach(d=>{const x=d.data();if(x&&x.k)m[d.id]={...x,_doc:d.id};});TCH.live=m;TCH.ready=true;if(curTab==='teacher')renderTeacherBody();},()=>{});
  DB.collection('imports').onSnapshot(s=>{const m={};s.docs.forEach(d=>{const x=d.data();if(x&&x.k)m[d.id]=x;});TCH.imp=m;if(curTab==='teacher')renderTeacherBody();},()=>{});}
 function loadLocal(k){try{return JSON.parse(localStorage.getItem(k)||'{}');}catch(e){return {};}}
 function allStudents(){const by={};const add=(r,src)=>{const prev=by[r.k];if(!prev||(r.u||0)>(prev.u||0))by[r.k]={...r,_src:src,_doc:r._doc||(prev&&prev._doc)};else if(r._doc&&!prev._doc)prev._doc=r._doc;};
@@ -1234,7 +1238,9 @@ function rosterJoin(students){const R=CLASSLIST||{};const used=new Set();const a
   if(hit){used.add(hit.k);hit._roster=nm;}else absent.push({k:'absent:'+cls+':'+nm,n:nm,c:cls,_absent:true});}
  return absent;}
 let tF={cls:'',q:'',sort:'ach'};
-function viewTeacher(){if(!OWNER){app.append(teacherLogin());return;}
+let T_WAIT=false;
+function loadCard(t){return h('section',{class:'card panel',id:'loadCard',style:'align-items:center;text-align:center;padding:34px'},h('div',{style:'font-size:2.6rem'},'⏳'),h('h3',{},t),h('p',{class:'muted'},'لحظات من فضلك، لا تغلقي الصفحة.'));}
+function viewTeacher(){if(!OWNER&&T_WAIT){app.append(loadCard('جارٍ فتح لوحة المعلمة…'));return;}if(!OWNER){app.append(teacherLogin());return;}
  app.append(h('div',{class:'sec-h'},h('div',{},h('div',{class:'eyebrow'},'متابعة إنجاز الطالبات لحظة بلحظة'),h('h2',{},'لوحة المعلمة 🛰️')),h('div',{class:'row'},h('span',{class:'chip c-cyan'},'الحفظ التلقائي مفعّل ✓'),h('button',{class:'btn sm soft',onclick:()=>{try{localStorage.removeItem(TPIN_KEY);}catch(e){}location.hash='home';location.reload();}},'خروج المعلمة'))),siteEditor(),h('div',{id:'tbody',style:'display:flex;flex-direction:column;gap:22px'}));renderTeacherBody();}
 function siteEditor(){const T=SITE;const mission=h('textarea',{style:'min-height:120px'});mission.value=T.mission||'';const goals=h('textarea',{style:'min-height:150px'});goals.value=(T.goals||[]).join('\n');const quotes=h('textarea',{style:'min-height:190px'});quotes.value=(T.quotes||[]).join('\n');
  const staffIn=noSA(T.staff||SITE_DEF.staff).map(p=>({e:h('input',{class:'tx',value:p.e,style:'width:60px;text-align:center','aria-label':'الأيقونة'}),n:h('input',{class:'tx',value:p.n,style:'flex:1;min-width:150px','aria-label':'الاسم'}),r:h('input',{class:'tx',value:p.r,style:'flex:1;min-width:120px','aria-label':'الصفة'}),c:p.c}));
@@ -1756,7 +1762,7 @@ new MutationObserver(()=>{clearTimeout(decorate.t);decorate.t=setTimeout(decorat
 (function(){const c=document.createElement('canvas');c.id='stars';document.body.prepend(c);const x=c.getContext('2d');let W,H,P=[];
  const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(160,Math.round(W*H/9000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,v:Math.random()*.25+.04,a:Math.random()*6,c:['#ffffff','#ffffff','#c4b5fd','#f9a8d4','#fde68a','#99f6e4'][Math.floor(Math.random()*6)]}));};rs();addEventListener('resize',rs);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- (function t(){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.a+=.03;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}x.globalAlpha=.45+.45*Math.sin(p.a);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}requestAnimationFrame(t);})();})();
+ (function t(){if(document.body.classList.contains('lite')){setTimeout(t,1000);return;}x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.a+=.03;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}x.globalAlpha=.45+.45*Math.sin(p.a);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}requestAnimationFrame(t);})();})();
 const SN_STOP=new Set('ما ماهو ماهي هو هي في من على عن الى إلى اشرحي اشرح لي ايش وش كيف لماذا ليش هل او أو و يا سنا سَنا عرفي عرف تعريف معنى ممكن ابي ابغى اريد أريد الذي التي يعني شنو مين متى اين وين كم بين الفرق مع عند كل هذا هذه ذلك تلك فيه فيها انا أنا انتي أنتِ'.split(' ').map(w=>norm(w)));
 const snStem=w=>{w=norm(w).replace(/[^ء-يa-z0-9]/gi,'');if(w.length>4&&w.startsWith('ال'))w=w.slice(2);if(w.length>4&&/^(وال|بال|فال|كال|لل)/.test(w))w=w.slice(w.startsWith('لل')?2:3);if(w.length>4&&/(ات|ين|ون|ية|يه)$/.test(w))w=w.slice(0,-2);if(w.length>3&&/[هة]$/.test(w))w=w.slice(0,-1);return w;};
 const snTok=s=>norm(s).split(/[\s،,.؟?!:؛()«»"'\/\-]+/).filter(w=>w&&!SN_STOP.has(w)).map(snStem).filter(w=>w.length>=3);
@@ -1987,7 +1993,7 @@ function xlCard(){const C=entryClasses();const part=(t,d,fn,k,w)=>h('div',{style
  return h('section',{class:'card panel',id:'xlCard',style:'border:2px solid var(--gold)!important'},h('h3',{},'📥 ملفات الإكسل (ملفان لكل شعبة)'),
   part('① الملف الجزئي: الدخول فقط','من دخلت المنصة ومن لم تدخل.',exportEntry,'pri','الجزئي'),
   part('② الملف الكامل: تفاصيل الإنجاز','درجات كل طالبة في كل فصل، والقبلي والبعدي والتجريبي، والمهارات.',exportDetail,'gold','الكامل'));}
-{const _rtbA=renderTeacherBody;renderTeacherBody=function(){_rtbA();const b=document.getElementById('tbody');if(!b)return;const y=scrollY;b.prepend(xlCard(),autoCard());scrollTo({top:y});};}
+{const _rtbA=renderTeacherBody;renderTeacherBody=function(){const b0=document.getElementById('tbody');if(b0&&!TCH.ready){b0.innerHTML='';b0.append(loadCard('جارٍ تحميل بيانات الطالبات…'));return;}_rtbA();const b=document.getElementById('tbody');if(!b)return;const y=scrollY;b.prepend(xlCard(),autoCard());scrollTo({top:y});};}
 /* after every finished quiz the student sees the teacher's encouragement right away */
 {const _feA=finishExam;finishExam=function(){const X=EX;const was=X&&!X.done;_feA();try{if(was&&X.res&&X.res.n>0&&S.name&&!OWNER&&!S.admin){const s=X.res.s,f=first()||'بطلة';const m=X.mode==='blitz'?autoPop('z',f,X.res.c):autoPop(s>=90?'a':s>=75?'b':s>=50?'c':'d',f,s);setTimeout(()=>cheer('💌 '+TEACHER_NAME+': '+m,'big'),5500);}}catch(e){}};}
 
