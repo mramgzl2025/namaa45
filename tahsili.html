@@ -1555,9 +1555,21 @@ function adminBar(){const A=ADMINS[S.adminWho]||ADMINS[0];return h('section',{cl
 /* ---- praise beside names ---- */
 function whoOf(x){return x.w==='t'?[TEACHER_NAME,'المعلمة','👩‍🏫']:(ADMINS[x.w]||ADMINS[0]);}
 function myWho(){return S.admin&&S.adminWho!=null&&ADMINS[S.adminWho]?S.adminWho:(OWNER?'t':0);}
-function praiseFor(c,n){const P=(STANDINGS&&STANDINGS.praise)||[];return P.filter(x=>normCls(x.c)===normCls(c)&&norm(x.n)===norm(n));}
-function praiseBadge(c,n){const L=praiseFor(c,n);return L.length?' '+L.slice(-3).map(x=>x.e||'👏').join('')+(L.length>3?'+'+(L.length-3):''):'';}
-function praiseLine(r){const L=praiseFor(r.c,r.n).filter(x=>x.x);if(!L.length)return null;const x=L[L.length-1];const B=whoOf(x);return h('div',{class:'small',style:'color:var(--pink);font-weight:500;margin-top:2px;white-space:normal'},'💬 '+B[1]+': '+x.x+(L.length>1?' (+'+(L.length-1)+')':''));}
+function praiseManual(c,n){const P=(STANDINGS&&STANDINGS.praise)||[];return P.filter(x=>normCls(x.c)===normCls(c)&&norm(x.n)===norm(n));}
+/* ---- automatic encouragement in the teacher's name: computed from progress, nothing is stored ---- */
+const AUTO_P={
+ a:['👑',['ما شاء الله يا {n}! إنجازك {o}٪، أنتِ من نجمات أحياء ١ وأفتخر بكِ','متميزة يا {n}! وصلتِ {o}٪، حافظي على هذا المستوى الرائع','إبداع يا {n}! إنجازك {o}٪، أنتِ قدوة لزميلاتك']],
+ b:['🌟',['أحسنتِ يا {n}! إنجازك {o}٪، خطوة صغيرة وتصلين للتسعين','رائعة يا {n}! وصلتِ {o}٪، راجعي أخطاءك وبتتفوقين أكثر','جهدك واضح يا {n}، إنجازك {o}٪ وأنتظر منكِ الأعلى']],
+ c:['💪',['تقدّمك جميل يا {n}، إنجازك {o}٪، كمّلي وأنا واثقة فيكِ','أنتِ على الطريق الصحيح يا {n}، {o}٪ وبالتدريب ترتفع درجتك','استمري يا {n}، كل تدريب يقرّبك من هدفك']],
+ d:['🚀',['بداية طيبة يا {n}! كمّلي تدريب الفصل وبتشوفين الفرق','فرحت بمحاولاتك يا {n}، واصلي خطوة خطوة وأنا معكِ','كل سؤال تحلّينه يقوّيكِ يا {n}، لا توقفين']],
+ e:['🌷',['أهلاً بكِ يا {n}! ابدئي بأول تدريب اليوم وأنا أنتظر إنجازك','سعيدة بدخولك يا {n}، جرّبي خمسة أسئلة اليوم وبتتحمسين']]};
+function autoText(lv,n,o){const L=AUTO_P[lv][1];let k=0;for(const ch of norm(n))k=(k*31+ch.charCodeAt(0))>>>0;return L[k%L.length].replace('{n}',String(n).trim().split(' ')[0]).replace('{o}',String(o));}
+function autoLevel(o,p){return o>=90?'a':o>=75?'b':o>=50?'c':(o>0||p>0)?'d':'e';}
+function autoPraise(c,n){const r=((STANDINGS&&STANDINGS.rows)||[]).find(x=>normCls(x.c)===normCls(c)&&norm(x.n)===norm(n));const me=!OWNER&&!S.admin&&S.name&&normCls(S.cls)===normCls(c)&&norm(S.name)===norm(n);if(!r&&!me)return null;
+ const o=Math.max(r?r.o||0:0,me?overall():0),p=Math.max(r?r.p||0:0,me?S.pts||0:0);const lv=autoLevel(o,p);return {n,c,w:'t',e:AUTO_P[lv][0],x:autoText(lv,n,o),t:(r&&r.l)||Date.now(),auto:1};}
+function praiseFor(c,n){const A=autoPraise(c,n);const M=praiseManual(c,n);return A?[A].concat(M.slice(-4)):M;}
+function praiseBadge(c,n){const L=praiseManual(c,n);return L.length?' '+L.slice(-3).map(x=>x.e||'👏').join('')+(L.length>3?'+'+(L.length-3):''):'';}
+function praiseLine(r){const L=praiseManual(r.c,r.n).filter(x=>x.x);if(!L.length)return null;const x=L[L.length-1];const B=whoOf(x);return h('div',{class:'small',style:'color:var(--pink);font-weight:500;margin-top:2px;white-space:normal'},'💬 '+B[1]+': '+x.x+(L.length>1?' (+'+(L.length-1)+')':''));}
 async function selfPublish(data,okMsg){if(!OWNER){toast('النشر متاح من حساب المعلمة');return false;}toast('جارٍ الحفظ… ⏳');try{const d={...data,u:data.u||Date.now()};await DB.doc('standings').set(d);STANDINGS=d;if(okMsg)toast(okMsg);route(true);return true;}catch(e){toast('تعذر الحفظ الآن، حاولي بعد قليل');return false;}}
 async function addPraise(r,em,txt){const o={n:r.n,c:r.c,w:myWho(),e:em||'❤️',x:(txt||'').trim().slice(0,200),t:Date.now()};const D=STANDINGS||{rows:[],roster:{}};return selfPublish({...D,praise:((D.praise)||[]).concat([o]).slice(-400)});}
 const ADM_PHRASES=['أحسنتِ يا بطلة، فخورون بكِ 🌟','إنجاز رائع، استمري في التميّز 🚀','أنتِ قدوة لزميلاتك 👑','جهدك واضح ومميز، بارك الله فيكِ 💐','نجمة الأحياء، واصلي التألق ⭐','تفوقك يسعدنا، إلى الأمام دائماً 🏆','ما شاء الله تبارك الله، عمل متقن ✨','مستقبلك مشرق بإذن الله 🌷','شكراً لاجتهادك والتزامك 🙏','بطلة التحصيلي، نفخر بكِ ❤️'];
@@ -1922,6 +1934,9 @@ function famMsgsCard(){const L=((STANDINGS&&STANDINGS.family)||[]).filter(x=>x&&
   sh.length?sh.map(x=>{const W=who(x);return h('div',{class:'fb warn'},h('span',{style:'font-size:1.5rem'},W[0]),h('div',{},h('b',{},W[1]+' '+String(x.n).split(' ').slice(0,3).join(' ')+' · الشعبة '+x.c),h('span',{class:'x',style:'white-space:pre-wrap'},x.m),h('span',{class:'x small muted'},fmtT(x.t))));}):h('p',{class:'muted small'},'لا توجد رسائل بعد. عندما يرسل لكِ أولياء الأمور رسالة شكر من «ركن ولي الأمر» تظهر هنا.'),
   L.length>15?h('p',{class:'small muted'},'تظهر أحدث ١٥ رسالة.'):null);}
 {const _rtb4=renderTeacherBody;renderTeacherBody=function(){_rtb4();const b=document.getElementById('tbody');if(!b)return;const y=scrollY;b.insertBefore(famMsgsCard(),b.children[1]||null);scrollTo({top:y});};}
+
+/* after every finished quiz the student sees the teacher's encouragement right away */
+{const _feA=finishExam;finishExam=function(){const X=EX;const was=X&&!X.done;_feA();try{if(was&&X.res&&X.res.n>0&&S.name&&!OWNER&&!S.admin){const s=X.res.s,f=first()||'بطلة';const m=X.mode==='blitz'?'تحدٍّ جميل يا '+f+'! '+X.res.c+' إجابات صحيحة، جرّبي تكسرين رقمك ⚡':s>=90?'ممتازة يا '+f+'! '+s+'٪ وأفتخر بكِ 👑':s>=75?'أحسنتِ يا '+f+'! '+s+'٪، قريبة من الامتياز 🌟':s>=50?'جهد جميل يا '+f+'، '+s+'٪، راجعي أخطاءك وأعيديها 💪':'لا بأس يا '+f+'، كل محاولة تعلّمك، أعيديها وأنا واثقة فيكِ 🌷';setTimeout(()=>cheer('💌 '+TEACHER_NAME+': '+m,'big'),5500);}}catch(e){}};}
 
 renderXP();renderSnd();route();save();initCloud();checkBadges();
 </script>
