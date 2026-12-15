@@ -1980,8 +1980,13 @@ function entryBook(list){
   ['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+ws.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+RT+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(ws.length+1)+'" Type="'+RT+'/styles" Target="styles.xml"/></Relationships>'],['xl/styles.xml',st]].concat(ws.map((x,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',x])));}
 const entryClasses=()=>Object.keys(CLASSLIST||{}).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 function exportEntry(cls){const all=entryClasses();if(!Object.keys(TCH.live).length||!all.length){toast('لحظة، البيانات ما زالت تُحمّل… جرّبي بعد ثوانٍ');return;}saveFile('كشف دخول تحصيلي مستقبلي - '+(cls?'اولى '+clsNo(cls):'كل الشعب')+'.xlsx',entryBook(cls?[cls]:all));}
-function xlCard(){const C=entryClasses();return h('section',{class:'card panel',id:'xlCard',style:'border:2px solid var(--gold)!important'},h('h3',{},'📥 ملفات الإكسل: من دخلت ومن لم تدخل'),h('p',{},'اضغطي على الشعبة وينزل كشفها فوراً بآخر البيانات.'),
- h('div',{class:'row'},C.map(c=>h('button',{class:'btn pri',onclick:()=>exportEntry(c)},'📥 أولى '+clsNo(c))),C.length?h('button',{class:'btn gold',onclick:()=>exportEntry('')},'📥 كل الشعب في ملف واحد'):null));}
+function exportDetail(cls){if(!Object.keys(TCH.live).length||!entryClasses().length){toast('لحظة، البيانات ما زالت تُحمّل… جرّبي بعد ثوانٍ');return;}
+ const f=r=>!cls||normCls(r.c)===normCls(cls);const all=allStudents();const ab=rosterJoin(all).filter(f);const P=all.filter(f);const ms=new Map(P.map(r=>[r.k,metrics(r)]));const old=tF.cls;tF.cls=cls?normCls(cls):'';try{exportXLSX(P,ab,ms);}finally{tF.cls=old;}}
+function xlCard(){const C=entryClasses();const part=(t,d,fn,k)=>h('div',{style:'display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--surface-2)'},h('b',{style:'font-size:1.1rem'},t),h('p',{class:'small muted',style:'margin:0'},d),
+  h('div',{class:'row'},C.map(c=>h('button',{class:'btn '+k,onclick:()=>fn(c)},'📥 أولى '+clsNo(c))),C.length?h('button',{class:'btn soft',onclick:()=>fn('')},'📥 كل الشعب'):null));
+ return h('section',{class:'card panel',id:'xlCard',style:'border:2px solid var(--gold)!important'},h('h3',{},'📥 ملفات الإكسل'),
+  part('① كشف الدخول','من دخلت المنصة ومن لم تدخل.',exportEntry,'pri'),
+  part('② تفاصيل الإنجاز','إنجاز كل طالبة في كل فصل، والقبلي والبعدي والتجريبي، والمهارات.',exportDetail,'gold'));}
 {const _rtbA=renderTeacherBody;renderTeacherBody=function(){_rtbA();const b=document.getElementById('tbody');if(!b)return;const y=scrollY;b.prepend(xlCard(),autoCard());scrollTo({top:y});};}
 /* after every finished quiz the student sees the teacher's encouragement right away */
 {const _feA=finishExam;finishExam=function(){const X=EX;const was=X&&!X.done;_feA();try{if(was&&X.res&&X.res.n>0&&S.name&&!OWNER&&!S.admin){const s=X.res.s,f=first()||'بطلة';const m=X.mode==='blitz'?autoPop('z',f,X.res.c):autoPop(s>=90?'a':s>=75?'b':s>=50?'c':'d',f,s);setTimeout(()=>cheer('💌 '+TEACHER_NAME+': '+m,'big'),5500);}}catch(e){}};}
