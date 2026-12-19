@@ -828,7 +828,7 @@ function cardHTML(x,sec){
   return `<article class="card" style="--c:${SECC[sec]}" data-text="${esc(x.t+' '+x.m+' '+x.kind)}">
    <div class="ctop">${ICON[SEC_OF[sec]]}<span class="kind">${esc(x.kind)}</span></div>
    <div class="cb"><h3>${esc(x.t)}</h3><p class="meta">${esc(x.m)}</p>
-   <div class="acts"><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener" data-open="${x.id}" data-title="${esc(x.t)}" data-sec="${sec}">${label}</a>
+   <div class="acts"><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener" data-open="${x.id}" data-title="${esc(x.t)}" data-s="${sec}">${label}</a>
    <button class="btn save" type="button" data-save="${x.id}" aria-pressed="${saved.has(x.id)}">${saved.has(x.id)?'محفوظ ★':'احفظي'}</button></div></div></article>`;
 }
 function secShell(s,inner){return `<section id="${s.id}"><div class="sec" style="--c:${s.c}"><div class="sec-h"><span class="badge">${ICON[s.ic]}</span><div><h2>${s.t}</h2><p>${s.p}</p></div></div>${inner}</div></section>`}
@@ -879,7 +879,7 @@ function openSec(id,scroll){
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-sec]');
   if(t){e.preventDefault();if($('q').value){$('q').value='';applySearch()}openSec(t.dataset.sec,true);try{history.replaceState(null,'','#'+t.dataset.sec)}catch(_){}return}
-  const o=e.target.closest('[data-open]');if(o){track('open',o.dataset.open,o.dataset.title,o.dataset.sec);return}
+  const o=e.target.closest('[data-open]');if(o){track('open',o.dataset.open,o.dataset.title,o.dataset.s);return}
   const v=e.target.closest('[data-vid]');if(v){track('video',v.dataset.vid,v.dataset.title,'videos');return}
   const s=e.target.closest('[data-save]');
   if(s){const id=s.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);store.set('waha-saved',[...saved]);
