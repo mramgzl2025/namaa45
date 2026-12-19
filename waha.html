@@ -355,6 +355,9 @@ footer p{margin:6px 0}
 .dpanel h3{font-size:1.1rem;margin-bottom:10px}
 .d2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .chart{width:100%;height:220px}
+.hb{display:flex;flex-direction:column;gap:10px}.hbr{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;align-items:center;gap:10px}.hbr small{grid-column:2/4;margin-top:-6px;color:var(--muted);font-weight:700;font-size:.82rem}.hbl{font-weight:800}.hbt{height:22px;border-radius:999px;background:#eef5f2;overflow:hidden}.hbt i{display:block;height:100%;border-radius:inherit;min-width:4px;transition:width .6s}.hbr>b{font-weight:900;min-width:52px;text-align:left}
+.bigbar{position:relative;height:38px;border-radius:999px;background:#eef5f2;overflow:hidden}.bigbar i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#12a07a)}.bigbar b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.2rem;font-weight:900;color:#063a2d}
+.pp{display:inline-block;min-width:52px;text-align:center;padding:3px 10px;border-radius:999px;color:#fff;font-weight:900}
 .tbl{width:100%;border-collapse:collapse;font-size:.95rem;min-width:640px}
 .tbl th{position:sticky;top:0;background:#f1f8f4;text-align:start;padding:10px;font-family:var(--fh);font-weight:800;border-bottom:2px solid var(--line);white-space:nowrap}
 .tbl td{padding:9px 10px;border-bottom:1px solid #eef3f0;vertical-align:top}
@@ -961,7 +964,7 @@ function mockStart(){const pool=BANK.map((q,k)=>k).filter(k=>mock.course==='all'
 const mockLeft=()=>Math.max(0,mock.limit-Math.floor((Date.now()-mock.t0)/1000));
 function mockTick(){const el=$('mkTime');if(!el){clearInterval(mock.timer);return}const l=mockLeft();el.textContent=mmss(l);el.classList.toggle('low',l<=60);if(l<=0)mockFinish()}
 function mockFinish(){clearInterval(mock.timer);mock.state='done';const right=mock.qs.filter((k,j)=>mock.ans[j]===BANK[k][4]).length,pct=Math.round(right/mock.qs.length*100);
-  if(pct>store.get('waha-mbest',0))store.set('waha-mbest',pct);track('mock',mock.course,'الاختبار التجريبي · '+(mock.course==='all'?'كل المقررات':COURSES[mock.course]),'mock',right,mock.qs.length);renderMock();renderBadges()}
+  if(pct>store.get('waha-mbest',0))store.set('waha-mbest',pct);(()=>{const by={};mock.qs.forEach((k,j)=>{const c=BANK[k][0];by[c]=by[c]||[0,0];by[c][1]++;if(mock.ans[j]===BANK[k][4])by[c][0]++});track('mock',mock.course,'الاختبار التجريبي · '+(mock.course==='all'?'كل المقررات':COURSES[mock.course])+' #'+Object.entries(by).map(([c,v])=>c+':'+v[0]+'/'+v[1]).join(';'),'mock',right,mock.qs.length)})();renderMock();renderBadges()}
 function renderMock(){
   const box=$('mockBox');
   if(mock.state==='start'){const best=store.get('waha-mbest',null);
@@ -1114,9 +1117,44 @@ function dayChart(V){
   const max=Math.max(1,...Object.values(c)),W=900,H=220,bw=W/30;
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="الزيارات في آخر ٣٠ يومًا">${days.map((d,i)=>{const h=c[d]/max*(H-40);return `<g><rect x="${W-(i+1)*bw+3}" y="${H-22-h}" width="${bw-6}" height="${Math.max(h,1)}" rx="5" fill="${i===29?'#f2b941':'#12a07a'}"><title>${d}: ${c[d]}</title></rect>${c[d]?`<text x="${W-(i+.5)*bw}" y="${H-28-h}" text-anchor="middle" font-size="13" font-weight="800" fill="#063a2d">${AR(c[d])}</text>`:''}${i%5===0||i===29?`<text x="${W-(i+.5)*bw}" y="${H-5}" text-anchor="middle" font-size="12" fill="#56716a">${AR(d.slice(5).replace('-','/'))}</text>`:''}</g>`}).join('')}</svg>`;
 }
+/* ===== نتائج الاختبارات ===== */
+const ttl=t=>String(t||'').split(' #')[0];
+const brk=t=>{const m=String(t||'').split(' #')[1];if(!m)return null;const o={};m.split(';').forEach(p=>{const[c,v]=p.split(':');if(!v)return;const[r,n]=v.split('/').map(Number);o[c]=[r,n]});return o};
+const pctOf=e=>Math.round(e.score/Math.max(1,e.total)*100);
+const pctCol=p=>p>=90?'#0b7a5c':p>=80?'#12a07a':p>=70?'#2563eb':p>=50?'#d97706':'#e11d48';
+function hbars(rows,suf){const mx=Math.max(1,...rows.map(r=>r[1]));return `<div class="hb">${rows.map(([l,v,c,extra])=>`<div class="hbr"><span class="hbl">${esc(l)}</span><div class="hbt"><i style="width:${(suf==='٪'?v:v/mx*100)}%;background:${c||'#12a07a'}"></i></div><b>${AR(v)}${suf||''}</b>${extra?`<small>${extra}</small>`:''}</div>`).join('')}</div>`}
+function resAgg(A,E){
+  const T=E.filter(e=>(e.kind==='mock'||e.kind==='quiz')&&e.total),M=T.filter(e=>e.kind==='mock'),Q=T.filter(e=>e.kind==='quiz');
+  const key=r=>norm(r.name)+'|'+(r.grade||'')+'|'+(r.section||'');
+  const did=new Set(T.filter(e=>e.role==='طالبة').map(key));
+  const bestM=new Map();M.filter(e=>e.role==='طالبة').forEach(e=>{const k=key(e);bestM.set(k,Math.max(bestM.get(k)??0,pctOf(e)))});
+  const crs={};Object.keys(COURSES).forEach(c=>crs[c]=[0,0]);
+  M.forEach(e=>{const b=brk(e.title);if(b)Object.entries(b).forEach(([c,[r,n]])=>{if(crs[c]){crs[c][0]+=r;crs[c][1]+=n}});else if(crs[e.item]){crs[e.item][0]+=e.score;crs[e.item][1]+=e.total}});
+  return {T,M,Q,did,bestM,crs,key};
+}
+function resHTML(A,E){
+  const R=resAgg(A,E),{T,M,Q,did,bestM,crs}=R,ns=A.st.length,done=A.st.filter(s=>did.has(R.key(s))).length;
+  const avgM=M.length?Math.round(M.reduce((a,e)=>a+pctOf(e),0)/M.length):0,avgQ=Q.length?Math.round(Q.reduce((a,e)=>a+pctOf(e),0)/Q.length):0;
+  const ready=[...bestM.values()].filter(p=>p>=80).length,best=M.length?Math.max(...M.map(pctOf)):0,rate=ns?Math.round(done/ns*100):0;
+  const bands=[['٩٠٪ فأكثر',90,101,'#0b7a5c'],['٨٠ – ٨٩٪',80,90,'#12a07a'],['٧٠ – ٧٩٪',70,80,'#2563eb'],['٥٠ – ٦٩٪',50,70,'#d97706'],['أقل من ٥٠٪',0,50,'#e11d48']].map(([l,a,b,c])=>[l,M.filter(e=>{const p=pctOf(e);return p>=a&&p<b}).length,c]);
+  const byG=GR.map(g=>{const L=A.st.filter(s=>s.grade===g),d=L.filter(s=>did.has(R.key(s))).length;return [g,L.length?Math.round(d/L.length*100):0,'#7c3aed',`${AR(d)} من ${AR(L.length)} طالبة`]});
+  const sec=[];GR.forEach(g=>[1,2,3,4,5,6].forEach(n=>{const L=A.st.filter(s=>s.grade===g&&s.section==n);if(!L.length)return;const d=L.filter(s=>did.has(R.key(s))).length;sec.push([g.replace(' الثانوي','')+' / '+AR(n),Math.round(d/L.length*100),'#0891b2',`${AR(d)} من ${AR(L.length)}`])}));
+  const crsR=Object.entries(crs).filter(([c,v])=>v[1]).map(([c,v])=>{const p=Math.round(v[0]/v[1]*100);return [COURSES[c],p,pctCol(p),`${AR(v[0])} صحيحة من ${AR(v[1])} سؤال`]});
+  const f=dF,L=T.filter(e=>(!f.rg||e.grade===f.rg)&&(!f.rs||e.section==f.rs)&&(!f.rk||e.kind===f.rk));
+  const kp=[['نسبة الإنجاز',AR(rate)+'٪','#7c3aed','من الطالبات الزائرات حللن اختبارًا'],['طالبات أنجزن اختبارًا',AR(done)+' / '+AR(ns),'#0b7a5c'],['محاولات الاختبار التجريبي',AR(M.length),'#0f766e'],['متوسط التجريبي',AR(avgM)+'٪','#d97706'],['أعلى نتيجة',AR(best)+'٪','#f2b941'],['جاهزات للتحصيلي (٨٠٪+)',AR(ready),'#12a07a'],['محاولات تحدّي الواحة',AR(Q.length),'#2563eb'],['متوسط التحدّي',AR(avgQ)+'٪','#e11d48']];
+  return `<div class="dkpis">${kp.map(([l,v,c,h])=>`<div class="dk" style="--c:${c}"><b>${v}</b><span>${l}</span>${h?`<small style="display:block;color:var(--muted);font-weight:600;font-size:.8rem">${h}</small>`:''}</div>`).join('')}</div>
+  <div class="dpanel"><h3>نسبة الإنجاز</h3><div class="bigbar"><i style="width:${rate}%"></i><b>${AR(rate)}٪</b></div><p style="color:var(--muted);font-weight:700;margin:8px 0 0">${AR(done)} طالبة حللن اختبارًا واحدًا على الأقل من أصل ${AR(ns)} طالبة دخلن الواحة.</p></div>
+  <div class="d2"><div class="dpanel"><h3>توزيع درجات الاختبار التجريبي</h3>${M.length?hbars(bands,' محاولة'):'<p class="empty">لم تُنجز اختبارات بعد.</p>'}</div>
+  <div class="dpanel"><h3>متوسط الأداء حسب المقرر</h3>${crsR.length?hbars(crsR,'٪'):'<p class="empty">لا يوجد بعد.</p>'}</div></div>
+  <div class="d2"><div class="dpanel"><h3>نسبة الإنجاز حسب الصف</h3>${hbars(byG,'٪')}</div><div class="dpanel"><h3>نسبة الإنجاز حسب الشعبة</h3>${sec.length?hbars(sec,'٪'):'<p class="empty">لا يوجد بعد.</p>'}</div></div>
+  <div class="dpanel"><h3>محاولات الاختبارات في آخر ٣٠ يومًا</h3>${dayChart(T)}</div>
+  <div class="dpanel"><h3>كل المحاولات</h3><div class="filters"><select class="inp" id="rK"><option value="">كل الاختبارات</option><option value="mock"${f.rk==='mock'?' selected':''}>الاختبار التجريبي</option><option value="quiz"${f.rk==='quiz'?' selected':''}>تحدّي الواحة</option></select><select class="inp" id="rG"><option value="">كل الصفوف</option>${GR.map(g=>`<option${f.rg===g?' selected':''}>${g}</option>`).join('')}</select><select class="inp" id="rS"><option value="">كل الشعب</option>${[1,2,3,4,5,6].map(n=>`<option value="${n}"${f.rs==n?' selected':''}>شعبة ${AR(n)}</option>`).join('')}</select></div>
+  <p style="font-weight:800;margin:0 0 8px">${AR(L.length)} محاولة</p>
+  <table class="tbl"><tr><th>#</th><th>الاسم</th><th>الفئة</th><th>الصف</th><th>الشعبة</th><th>الاختبار</th><th>الدرجة</th><th>النسبة</th><th>الوقت</th></tr>${L.map((e,i)=>{const p=pctOf(e);return `<tr><td class="num">${AR(i+1)}</td><td style="font-weight:800">${esc(e.name)}</td><td>${esc(e.role)}</td><td>${esc(e.grade||'')}</td><td class="num">${e.section?AR(e.section):''}</td><td>${esc(e.kind==='quiz'?'تحدّي الواحة':ttl(e.title))}</td><td class="num">${AR(e.score)} / ${AR(e.total)}</td><td><span class="pp" style="background:${pctCol(p)}">${AR(p)}٪</span></td><td>${fmtD(e.created_at)}</td></tr>`}).join('')||'<tr><td colspan="9" class="empty">لا توجد محاولات بعد.</td></tr>'}</table></div>`;
+}
 function renderDash(){
   const A=agg(),V=DD.visits,E=DD.events;
-  const tabs=[['over','نظرة عامة'],['stu','الطالبات ('+AR(A.st.length)+')'],['gst','الزائرات ('+AR(A.gs.length)+')'],['log','سجل الزيارات'],['fb','البصمات ('+AR(DD.feedback.length)+')']];
+  const tabs=[['over','نظرة عامة'],['stu','الطالبات ('+AR(A.st.length)+')'],['res','📊 نتائج الاختبارات'],['gst','الزائرات ('+AR(A.gs.length)+')'],['log','سجل الزيارات'],['fb','البصمات ('+AR(DD.feedback.length)+')']];
   if(DD.who==='tpin')tabs.push(['set','الإعدادات']);
   $('dTabs').innerHTML=tabs.map(([k,t])=>`<button type="button" class="${dTab===k?'on':''}" data-dt="${k}">${t}</button>`).join('');
   $('dTabs').onclick=e=>{const b=e.target.closest('[data-dt]');if(b){dTab=b.dataset.dt;renderDash()}};
@@ -1141,6 +1179,8 @@ function renderDash(){
     $('fQ').oninput=e=>{dF.q=e.target.value;clearTimeout(sT);sT=setTimeout(()=>{renderDash();const f=$('fQ');f.focus();f.setSelectionRange(f.value.length,f.value.length)},350)};
     $('fG').onchange=e=>{dF.g=e.target.value;renderDash()};$('fS').onchange=e=>{dF.s=e.target.value;renderDash()};
   }
+  if(dTab==='res'){B.innerHTML=resHTML(A,E);
+    $('rG').onchange=e=>{dF.rg=e.target.value;renderDash()};$('rS').onchange=e=>{dF.rs=e.target.value;renderDash()};$('rK').onchange=e=>{dF.rk=e.target.value;renderDash()}}
   if(dTab==='gst')B.innerHTML=`<div class="dpanel"><table class="tbl"><tr><th>#</th><th>الاسم</th><th>الصفة</th><th>المدرسة أو الجهة</th><th>الزيارات</th><th>مصادر فُتحت</th><th>أول زيارة</th><th>آخر زيارة</th></tr>${A.gs.map((g,i)=>`<tr><td class="num">${AR(i+1)}</td><td style="font-weight:800">${esc(g.name)}</td><td>${esc(g.type)}</td><td>${esc(g.school)}</td><td class="num">${AR(g.visits)}</td><td class="num">${AR(g.opens)}</td><td>${fmtD(g.first)}</td><td>${fmtD(g.last)}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">لا توجد زائرات بعد.</td></tr>'}</table></div>`;
   if(dTab==='log')B.innerHTML=`<div class="dpanel"><p style="font-weight:800;margin:0 0 8px">آخر ${AR(Math.min(V.length,500))} زيارة</p><table class="tbl"><tr><th>الوقت</th><th>التاريخ الهجري</th><th>الاسم</th><th>الفئة</th><th>الصف / الصفة</th><th>الشعبة</th><th>المدرسة</th></tr>${V.slice(0,500).map(v=>`<tr><td>${fmtD(v.created_at)}</td><td>${fmtH(v.created_at)}</td><td style="font-weight:800">${esc(v.name)}</td><td>${esc(v.role)}</td><td>${esc(v.grade||'')}</td><td class="num">${v.section?AR(v.section):''}</td><td>${esc(v.school||'')}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">لا توجد زيارات بعد.</td></tr>'}</table></div>`;
   if(dTab==='fb'){B.innerHTML=`<div class="dpanel"><p style="font-weight:700;margin:0 0 8px;color:var(--muted)">كل البصمات تظهر في الواحة تلقائيًا، ويمكنك إخفاء أي بصمة بزر «إخفاء».</p><table class="tbl"><tr><th>الوقت</th><th>الاسم</th><th>الصفة</th><th>الجهة</th><th>البصمة</th><th>الظهور</th></tr>${DD.feedback.map(f=>`<tr><td>${fmtD(f.created_at)}</td><td style="font-weight:800">${esc(f.name)}</td><td>${esc(f.role||'')}</td><td>${esc(f.school||'')}</td><td style="min-width:260px">${esc(f.body)}</td><td><button type="button" class="tog${f.shown?'':' off'}" data-fb="${f.id}">${f.shown?'ظاهرة · إخفاء':'مخفية · إظهار'}</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد بصمات بعد.</td></tr>'}</table></div>`;
@@ -1167,7 +1207,8 @@ $('dXlsx').onclick=async()=>{
   add('الزائرات',[['م','الاسم','الصفة','المدرسة أو الجهة','الزيارات','مصادر فُتحت','أول زيارة','آخر زيارة'],...A.gs.map((g,i)=>[i+1,g.name,g.type,g.school,g.visits,g.opens,fmtD(g.first),fmtD(g.last)])],[5,28,16,30,10,12,20,20]);
   add('سجل الزيارات',[['الوقت','التاريخ الهجري','الاسم','الفئة','الصف/الصفة','الشعبة','المدرسة'],...V.map(v=>[fmtD(v.created_at),fmtH(v.created_at),v.name,v.role,v.grade||'',v.section||'',v.school||''])],[20,22,28,10,16,8,28]);
   const KN={open:'فتح مصدر',video:'درس فيديو',quiz:'تحدّي الواحة',mock:'اختبار تجريبي'};
-  add('النشاط',[['الوقت','الاسم','الفئة','الصف','الشعبة','النشاط','العنوان','الدرجة','من'],...E.map(e=>[fmtD(e.created_at),e.name,e.role,e.grade||'',e.section||'',KN[e.kind]||e.kind,e.title||'',e.score??'',e.total??''])],[20,28,10,16,8,14,40,8,8]);
+  add('النشاط',[['الوقت','الاسم','الفئة','الصف','الشعبة','النشاط','العنوان','الدرجة','من'],...E.map(e=>[fmtD(e.created_at),e.name,e.role,e.grade||'',e.section||'',KN[e.kind]||e.kind,ttl(e.title),e.score??'',e.total??''])],[20,28,10,16,8,14,40,8,8]);
+  {const R=resAgg(A,E);add('نتائج الاختبارات',[['م','الاسم','الفئة','الصف','الشعبة','الاختبار','الدرجة','من','النسبة %','الوقت'],...R.T.map((e,i)=>[i+1,e.name,e.role,e.grade||'',e.section?+e.section:'',e.kind==='quiz'?'تحدّي الواحة':ttl(e.title),e.score,e.total,pctOf(e),fmtD(e.created_at)])],[5,28,10,16,8,34,8,8,10,20])}
   add('البصمات',[['الوقت','الاسم','الصفة','الجهة','البصمة','ظاهرة'],...DD.feedback.map(f=>[fmtD(f.created_at),f.name,f.role||'',f.school||'',f.body,f.shown?'نعم':'لا'])],[20,24,24,24,60,8]);
   XLSX.writeFile(wb,'واحة الأحياء - بيانات الزيارات '+todayKey()+'.xlsx');
 };
@@ -1180,6 +1221,7 @@ $('dPrint').onclick=()=>{
    <tr><td>${V.length}</td><td>${A.st.length}</td><td>${A.gs.length}</td><td>${new Set(A.gs.map(g=>norm(g.school||''))).size}</td><td>${E.filter(e=>e.kind==='open'||e.kind==='video').length}</td><td>${mocks.length}</td></tr></table>
    <h2>الطالبات حسب الصف والشعبة</h2><table><tr><th>الصف</th>${[1,2,3,4,5,6].map(s=>`<th>شعبة ${s}</th>`).join('')}<th>المجموع</th></tr>${GR.map(g=>{const L=A.st.filter(s=>s.grade===g);return `<tr><td>${g}</td>${[1,2,3,4,5,6].map(s=>`<td>${L.filter(x=>x.section==s).length}</td>`).join('')}<td>${L.length}</td></tr>`}).join('')}</table>
    <h2>أكثر المصادر استخدامًا</h2><table><tr><th>م</th><th>المصدر</th><th>مرات الفتح</th></tr>${Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t,c],i)=>`<tr><td>${i+1}</td><td>${esc(t)}</td><td>${c}</td></tr>`).join('')}</table>
+   ${(()=>{const R=resAgg(A,E),ns=A.st.length,d=A.st.filter(s=>R.did.has(R.key(s))).length,av=R.M.length?Math.round(R.M.reduce((a,e)=>a+pctOf(e),0)/R.M.length):0;return `<h2>نتائج الاختبارات</h2><table><tr><th>نسبة الإنجاز</th><th>طالبات أنجزن اختبارًا</th><th>محاولات الاختبار التجريبي</th><th>متوسط التجريبي</th><th>جاهزات (٨٠٪+)</th><th>محاولات التحدّي</th></tr><tr><td>${ns?Math.round(d/ns*100):0}٪</td><td>${d} من ${ns}</td><td>${R.M.length}</td><td>${av}٪</td><td>${[...R.bestM.values()].filter(p=>p>=80).length}</td><td>${R.Q.length}</td></tr></table><table><tr><th>الصف</th><th>نسبة الإنجاز</th></tr>${GR.map(g=>{const L=A.st.filter(s=>s.grade===g),x=L.filter(s=>R.did.has(R.key(s))).length;return `<tr><td>${g}</td><td>${L.length?Math.round(x/L.length*100):0}٪ (${x} من ${L.length})</td></tr>`}).join('')}</table>`})()}
    ${A.gs.length?`<h2>المدارس والجهات الزائرة</h2><table><tr><th>المدرسة أو الجهة</th><th>عدد الزائرات</th></tr>${Object.entries(A.gs.reduce((m,g)=>(m[g.school]=(m[g.school]||0)+1,m),{})).map(([s,c])=>`<tr><td>${esc(s)}</td><td>${c}</td></tr>`).join('')}</table>`:''}
    <div class="sig"><span>معلمة المادة: مديحه علي العبيدي<br><br>التوقيع: ..................</span><span>مديرة المدرسة: فاطمة البدراني<br><br>التوقيع: ..................</span></div>`;
   window.print();
