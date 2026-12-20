@@ -4,6 +4,7 @@ const st=document.createElement("style");st.textContent=`.xp{display:flex;flex-w
 const w=document.getElementById("who");if(w&&!document.getElementById("t-export")){w.insertAdjacentHTML("afterend",`<div class="xp" id="t-export"><div class="xp-t"><b>📥 نسخة من شواهدي</b><span>نزّلي ملف إنجازك مرتبًا، أو نسخة كاملة من ملفاتك لتحتفظي بها عندك.</span></div><div class="xp-b"><button type="button" class="btn btn-gold" id="xp-pdf"><svg><use href="#i-down"/></svg>ملف إنجازي PDF</button><button type="button" class="btn btn-primary" id="xp-zip"><svg><use href="#i-down"/></svg>نسخة من ملفاتي</button></div><p class="msg" id="xp-msg" role="status"></p></div>`);}
 })();
 (function(){
+const N=window.N45;if(!N)return;const {tItems,SECTIONS,D,fileUrl,fmtDate,fullT,gDate,cleanDescr,ar,$}=N;
 const XS={};function xLoad(src){if(!XS[src])XS[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{delete XS[src];no(new Error("load"));};document.head.appendChild(s);});return XS[src];}
 const PDFLIB="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js",JSZIPS="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
 const SCHOOL="الثانوية الخامسة والأربعون";
@@ -21,7 +22,7 @@ function imgFromBytes(bytes,type){return new Promise((ok,no)=>{const u=URL.creat
 
 /* ---------- PDF ---------- */
 async function exportPdf(){
-  const t=teachers.find(x=>x.id===curT);if(!t)return;xBusy(true);xMsg("جارٍ تجهيز ملف الإنجاز… قد يستغرق دقيقة أو أكثر، لا تغلقي الصفحة.");
+  const t=N.teachers.find(x=>x.id===N.curT);if(!t)return;xBusy(true);xMsg("جارٍ تجهيز ملف الإنجاز… قد يستغرق دقيقة أو أكثر، لا تغلقي الصفحة.");
   try{
     await xLoad(PDFLIB);try{await document.fonts.load('700 30px "Tajawal"');await document.fonts.load('700 40px "El Messiri"');}catch(e){}
     const {PDFDocument,PDFName,PDFString}=window.PDFLib;const doc=await PDFDocument.create();
@@ -73,7 +74,7 @@ async function exportPdf(){
 
 /* ---------- ZIP ---------- */
 async function exportZip(){
-  const t=teachers.find(x=>x.id===curT);if(!t)return;xBusy(true);xMsg("جارٍ تجميع ملفاتك… لا تغلقي الصفحة.");
+  const t=N.teachers.find(x=>x.id===N.curT);if(!t)return;xBusy(true);xMsg("جارٍ تجميع ملفاتك… لا تغلقي الصفحة.");
   try{await xLoad(JSZIPS);const zip=new window.JSZip();const root=zip.folder("شواهد "+clean(t.name));
     const groups=orderedItems(t.id);const lines=["فهرس شواهد المعلمة: "+t.name,SCHOOL+" · ملتقى نماء المهني","تاريخ التنزيل: "+gDate(Date.now()),""];
     let done=0,fails=0;const total=groups.reduce((n,g)=>n+g.L.reduce((m,it)=>m+(it.files||[]).length,0),0);
