@@ -22,7 +22,7 @@ fab.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><pa
 var nrm=function(s){return String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
 function logged(){return !!N.adminPin||Object.keys(N.tPins).length>0;}
-function upd(){fab.hidden=!logged()||!!document.querySelector(".sov");}
+function upd(){fab.hidden=true;var nb=document.getElementById("nb-srch");if(nb)nb.hidden=!logged();}
 setInterval(upd,800);upd();
 function myTeachers(){return N.adminPin?N.teachers:N.teachers.filter(function(t){return N.tPins[t.id];});}
 function results(q){var t=nrm(q).trim();if(t.length<2)return null;var ws=t.split(/\s+/);var hit=function(h){h=nrm(h);return ws.every(function(w){return h.indexOf(w)>=0;});};
@@ -50,4 +50,9 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 fab.addEventListener("click",open);
 var sb2=document.createElement("style");sb2.textContent=".tsrch{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:12px 16px;border-radius:20px;border:2.5px solid #D9A441;background:var(--surface,#fff);color:var(--muted,#646B8C);font:inherit;font-size:17px;font-weight:700;cursor:pointer;text-align:start;box-shadow:0 6px 18px rgba(217,164,65,.18);transition:transform .15s,box-shadow .15s}.tsrch:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(217,164,65,.3)}.tsrch .tsi{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#F7DFA4,#D9A441 55%,#B9832A);color:#2A1C00}.tsrch .tsi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.tsrch b{display:block;color:var(--ink,#1B2245);font-family:'El Messiri','Tajawal',sans-serif;font-size:19px}.tsrch small{font-size:14px;font-weight:600}";document.head.appendChild(sb2);
 var anchor=document.getElementById("t-export")||document.getElementById("who");if(anchor&&!document.getElementById("t-search")){var tb=document.createElement("button");tb.type="button";tb.className="tsrch";tb.id="t-search";tb.innerHTML='<span class="tsi"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><span><b>ابحثي في شواهدي</b><small>اكتبي كلمة من عنوان الشاهد أو وصفه أو اسم ملفه</small></span>';if(anchor.id==="t-export")anchor.parentNode.insertBefore(tb,anchor);else anchor.insertAdjacentElement("afterend",tb);tb.addEventListener("click",open);}
+/* v16: زر البحث في الشريط السفلي بجانب رجوع وخروج بدل الزر العائم */
+(function(){var nav=document.querySelector("#sbar .snav");if(!nav||document.getElementById("nb-srch"))return;
+var c=document.createElement("style");c.textContent=".nb-srch{background:linear-gradient(135deg,#F7DFA4,#D9A441 55%,#B9832A)!important;border-color:#F7DFA4!important;color:#2A1C00!important}.nb-srch .ni{background:rgba(255,255,255,.45)!important}.nb-srch .ni svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round}";document.head.appendChild(c);
+var b=document.createElement("button");b.type="button";b.className="nb nb-srch";b.id="nb-srch";b.hidden=!logged();b.innerHTML='<span class="ni"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><b>بحث</b>';
+var out=document.getElementById("logout");if(out&&out.parentNode===nav)nav.insertBefore(b,out);else nav.appendChild(b);b.addEventListener("click",open);})();
 })();
