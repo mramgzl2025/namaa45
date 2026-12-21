@@ -22,7 +22,7 @@ fab.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><pa
 var nrm=function(s){return String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
 function logged(){return !!N.adminPin||Object.keys(N.tPins).length>0;}
-function upd(){fab.hidden=!logged()||!!document.querySelector(".sov");}
+function upd(){fab.hidden=!logged()||!!document.querySelector(".sov");var x=document.getElementById("nb-srch");if(x)x.hidden=!logged();}
 setInterval(upd,800);upd();
 function myTeachers(){return N.adminPin?N.teachers:N.teachers.filter(function(t){return N.tPins[t.id];});}
 function results(q){var t=nrm(q).trim();if(t.length<2)return null;var ws=t.split(/\s+/);var hit=function(h){h=nrm(h);return ws.every(function(w){return h.indexOf(w)>=0;});};
@@ -48,4 +48,5 @@ function open(){if(document.querySelector(".sov"))return;var o=document.createEl
   if(b.dataset.d){var my=myTeachers();var tid=N.curT||(my.length===1?my[0].id:null);if(!tid){paint(inp.value);var p=document.getElementById("s-res");p.insertAdjacentHTML("afterbegin",'<p class="se">افتحي ملف المعلمة أولًا ثم ابحثي عن المجال</p>');return;}close();N.setT(tid);N.openDomain(b.dataset.d);}});}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 fab.addEventListener("click",open);
+var nav=document.querySelector("#sbar .snav");if(nav&&!document.getElementById("nb-srch")){var nb=document.createElement("button");nb.type="button";nb.className="nb nb-srch";nb.id="nb-srch";nb.hidden=!logged();nb.innerHTML='<span class="ni">🔍</span><b>بحث</b>';var lo=document.getElementById("logout");nav.insertBefore(nb,lo&&lo.parentNode===nav?lo:null);nb.addEventListener("click",open);}
 })();
