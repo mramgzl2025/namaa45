@@ -2387,7 +2387,7 @@ const st=document.createElement("style");st.textContent=`.exp-bar{display:flex;f
 document.head.appendChild(st);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
 })();
-window.N45={get teachers(){return teachers},get curT(){return curT},tItems,SECTIONS,D,fileUrl,fmtDate,fullT,gDate,cleanDescr,ar,$};
+window.N45={get teachers(){return teachers},get curT(){return curT},get items(){return items},get adminPin(){return adminPin},tPins,openTeacher,openDomain,setT:function(id){curT=id},tItems,SECTIONS,D,fileUrl,fmtDate,fullT,gDate,cleanDescr,ar,$};
 })();
 </script>
 <!-- التقويم الهجري لاختيار التاريخ (أُضيف 23 أكتوبر 2026) -->
@@ -2511,3 +2511,4 @@ window.N45={get teachers(){return teachers},get curT(){return curT},tItems,SECTI
 </html>
 <script src="export.js?v=2"></script>
 <script src="pwa.js?v=1"></script>
+<script src="search.js?v=1"></script>
